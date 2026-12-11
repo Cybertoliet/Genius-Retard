@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#08080a">
+  <title>Confirm email · Genius Retard</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#2b2414 0,#08080a 58%);color:#f3f0e8;font:16px/1.6 Inter,system-ui,sans-serif}
+    main{width:min(100%,520px);padding:32px;border:1px solid #d4af3755;border-radius:18px;background:#111115}
+    .eyebrow{color:#d4af37;font:700 11px ui-monospace,monospace;letter-spacing:.2em}
+    h1{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif}p{color:#aaa69b}
+    button,a{display:inline-block;margin-top:12px;padding:12px 16px;border:0;border-radius:9px;background:#d4af37;color:#08080a;font:700 12px ui-monospace,monospace;letter-spacing:.1em;text-decoration:none;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}.status{min-height:24px;color:#ebd075}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">GENIUS RETARD · EMAIL CONFIRMATION</div>
+    <h1>Confirm your address.</h1>
+    <p>Press the button to confirm you want Genius Retard drop announcements. This one-time link expires after 24 hours.</p>
+    <form id="confirm-form"><button id="submit-button" type="submit">CONFIRM SUBSCRIPTION</button></form>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <a href="/">RETURN TO STOREFRONT</a>
+  </main>
+  <script>
+    const token = new URLSearchParams(location.search).get('token') || '';
+    const form = document.getElementById('confirm-form');
+    const status = document.getElementById('status');
+    if (!token) {
+      form.hidden = true;
+      status.textContent = 'This confirmation link is invalid or expired.';
+    }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('submit-button');
+      button.disabled = true;
+      status.textContent = 'Confirming your address…';
+      try {
+        const response = await fetch('/api/verify-consent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Confirmation could not be completed.');
+        form.hidden = true;
+        status.textContent = result.message;
+      } catch (error) {
+        status.textContent = error.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

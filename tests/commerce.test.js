@@ -24,7 +24,7 @@ test('checkout prices come from server settings and include only configured size
   assert.equal(params.line_items[0].quantity, 3);
   assert.equal(params.shipping_options[0].shipping_rate_data.fixed_amount.amount, 0);
   assert.equal(JSON.parse(params.metadata.cart)[0].syncVariantId, 103);
-  assert.equal(params.metadata.marketing_consent, 'yes');
+  assert.equal(Object.hasOwn(params.metadata, 'marketing_consent'), false);
   assert.equal(params.success_url, 'https://store.example/success.html?session_id={CHECKOUT_SESSION_ID}');
   assert.deepEqual(params.shipping_address_collection.allowed_countries, ['US']);
 });

@@ -15,6 +15,7 @@ test('test mode enables Stripe test checkout without enabling Printful', () => {
   assert.equal(config.checkoutReady, true);
   assert.equal(config.checkoutMode, 'test');
   assert.equal(config.fulfillmentEnabled, false);
+  assert.equal(config.consentVerificationReady, false);
   assert.deepEqual(config.availableSizes, ['S', 'M', 'L']);
 });
 

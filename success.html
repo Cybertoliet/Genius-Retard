@@ -21,12 +21,22 @@
     <h1 id="heading">Checking your payment…</h1>
     <p id="description">Stripe confirms payment securely. Printful production starts only after the verified payment webhook is received.</p>
     <div id="status" class="status" role="status" aria-live="polite">Waiting for the verified order record…</div>
+    <p id="consent-status" hidden></p>
     <a href="/" id="return-link">RETURN TO THE DROP</a>
   </main>
   <script>
     (async function () {
       const sessionId = new URLSearchParams(location.search).get('session_id');
       const status = document.getElementById('status');
+      try {
+        const consentNotice = sessionStorage.getItem('checkout-consent-notice');
+        if (consentNotice) {
+          const consentStatus = document.getElementById('consent-status');
+          consentStatus.textContent = consentNotice;
+          consentStatus.hidden = false;
+          sessionStorage.removeItem('checkout-consent-notice');
+        }
+      } catch { /* Session storage may be disabled by the browser. */ }
       if (!sessionId) {
         document.getElementById('heading').textContent = 'We could not verify this order yet.';
         status.textContent = 'No checkout reference was provided. Check your Stripe receipt before trying again.';

@@ -1,5 +1,6 @@
 const { EMAIL_PATTERN } = require('../lib/commerce');
 const { getStore } = require('../lib/store');
+const { sendConsentVerification, verificationConfigError } = require('../lib/consent');
 
 module.exports = async function newsletter(req, res) {
   if (req.method !== 'POST') {
@@ -15,12 +16,15 @@ module.exports = async function newsletter(req, res) {
     return res.status(400).json({ error: 'Please confirm consent to receive drop announcements.' });
   }
 
+  const configError = verificationConfigError();
+  if (configError) return res.status(503).json({ error: configError });
+
   try {
     const store = await getStore();
-    await store.saveNewsletterSignup({ email, name });
-    return res.status(201).json({ message: 'You are on the dispatch list.' });
+    await sendConsentVerification({ store, email, name, source: 'newsletter_signup' });
+    return res.status(202).json({ message: 'Check your email and confirm the link to join the dispatch list.' });
   } catch (error) {
     console.error('Newsletter signup could not be saved:', error.message);
-    return res.status(503).json({ error: 'Signup could not be saved right now. Please try again.' });
+    return res.status(503).json({ error: 'Verification email could not be sent. You are not subscribed; please try again.' });
   }
 };
