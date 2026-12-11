@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#08080a">
+  <title>Command CRM · Genius Retard</title>
+  <style>
+    :root{color-scheme:dark;--gold:#d4af37;--gold-light:#ebd075;--paper:#f3f0e8;--muted:#aaa69b;--panel:#14141a;--line:#ffffff20}
+    *{box-sizing:border-box}body{margin:0;background:#08080a;color:var(--paper);font:14px/1.5 Inter,system-ui,sans-serif}
+    header{position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line);background:#08080aee;backdrop-filter:blur(16px)}
+    .wrap{width:min(1200px,calc(100% - 32px));margin:0 auto}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+    .brand,.eyebrow{font:700 11px/1.5 ui-monospace,monospace;letter-spacing:.2em;color:var(--gold)}
+    h1,h2{font-family:Georgia,serif}h1{font-size:clamp(28px,5vw,42px);margin:0}h2{font-size:22px;margin:0 0 16px}
+    main{padding:42px 0 80px}.panel{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{border:1px solid var(--line);border-radius:12px;background:#08080a;padding:16px}.metric strong{display:block;color:var(--gold-light);font:700 24px ui-monospace,monospace}
+    label{display:block;margin:10px 0 6px;color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.08em}
+    input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#08080a;color:var(--paper);font:inherit}
+    button,.button{border:1px solid #d4af3780;border-radius:9px;background:var(--gold);color:#08080a;padding:11px 15px;font:700 11px ui-monospace,monospace;letter-spacing:.08em;cursor:pointer}
+    button.secondary{background:transparent;color:var(--gold-light)}button:disabled{opacity:.55;cursor:wait}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted)}.notice{margin:14px 0;padding:12px;border:1px solid #d4af3755;border-radius:10px;color:#e8d59b}
+    .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--gold);font:11px ui-monospace,monospace;letter-spacing:.08em}
+    [hidden]{display:none!important}.status{min-height:22px;margin:12px 0;color:var(--gold-light)}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}.panel{padding:16px}header .wrap{align-items:flex-start;flex-direction:column}main{padding-top:28px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><div><div class="brand">GENIUS RETARD // COMMAND CRM</div><div class="muted">Paid orders · customers · opted-in dispatch</div></div><a class="muted" href="/">← storefront</a></div></header>
+  <main class="wrap">
+    <section id="login-panel" class="panel" aria-labelledby="login-title">
+      <div class="eyebrow">RESTRICTED ACCESS</div><h1 id="login-title">Command center.</h1>
+      <p class="muted">Enter the admin token configured in the Vercel environment. It is held in this browser tab only and is never stored on this device.</p>
+      <form id="login-form"><label for="admin-token">ADMIN API TOKEN</label><div class="row"><input id="admin-token" type="password" autocomplete="current-password" required><button>UNLOCK CRM</button></div></form>
+      <div id="login-status" class="status" role="status" aria-live="polite"></div>
+    </section>
+    <div id="dashboard" hidden>
+      <section class="grid" aria-label="CRM summary">
+        <div class="metric"><span class="muted">CUSTOMERS</span><strong id="customer-count">0</strong></div>
+        <div class="metric"><span class="muted">PAID ORDERS</span><strong id="order-count">0</strong></div>
+        <div class="metric"><span class="muted">OPTED-IN EMAILS</span><strong id="subscriber-count">0</strong></div>
+      </section>
+      <section class="panel"><div class="row" style="justify-content:space-between"><h2>Paid orders</h2><button id="refresh-button" class="secondary" type="button">REFRESH</button></div><div class="scroll"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>ITEMS</th><th>PAID</th><th>FULFILLMENT</th><th>SHIPPING</th></tr></thead><tbody id="orders-body"></tbody></table></div></section>
+      <section class="panel"><h2>Customer CRM</h2><div class="scroll"><table><thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>ADDRESS</th><th>CONSENT</th></tr></thead><tbody id="customers-body"></tbody></table></div></section>
+      <section class="panel"><h2>Dispatch announcement</h2><p class="muted">Sends only to customers who explicitly opted in. Configure a provider-compatible private email gateway before sending; the store does not silently simulate delivery.</p><form id="announce-form"><label for="announcement-subject">SUBJECT</label><input id="announcement-subject" maxlength="150" required><label for="announcement-message">PLAIN-TEXT MESSAGE</label><textarea id="announcement-message" rows="6" minlength="10" maxlength="10000" required></textarea><div class="row" style="margin-top:12px"><button id="send-button">SEND TO OPTED-IN SUBSCRIBERS</button><button id="logout-button" class="secondary" type="button">LOCK CRM</button></div></form></section>
+      <div id="dashboard-status" class="status" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+  <script>
+    let token = '';
+    const loginPanel = document.getElementById('login-panel');
+    const dashboard = document.getElementById('dashboard');
+    const status = document.getElementById('dashboard-status');
+    const element = (id) => document.getElementById(id);
+    function cell(row, text) { const td = document.createElement('td'); td.textContent = text || '—'; row.append(td); }
+    function addressLabel(value) {
+      if (!value) return '—';
+      return [value.line1 || value.address1, value.line2 || value.address2, value.city, value.state || value.state_code, value.postal_code || value.zip, value.country].filter(Boolean).join(', ');
+    }
+    async function request(url, options) {
+      const response = await fetch(url, { ...options, headers: { Authorization: `Bearer ${token}`, ...(options && options.headers || {}) } });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Request failed.');
+      return data;
+    }
+    function addRow(body, values) {
+      const row = document.createElement('tr');
+      values.forEach((value) => cell(row, value));
+      body.append(row);
+    }
+    async function loadDashboard() {
+      status.textContent = 'Loading secure CRM data…';
+      const data = await request('/api/admin', { cache: 'no-store' });
+      element('customer-count').textContent = data.customers.length.toLocaleString();
+      element('order-count').textContent = data.orders.length.toLocaleString();
+      element('subscriber-count').textContent = data.customers.filter((customer) => customer.marketing_consent || customer.marketingConsent).length.toLocaleString();
+      const orders = element('orders-body'); orders.replaceChildren();
+      data.orders.forEach((order) => {
+        const items = (order.items || []).map((item) => `${item.quantity} × BLACK / ${item.size}`).join(', ');
+        const fulfillmentStatus = order.fulfillmentStatus || order.fulfillment_status;
+        const fulfillmentLabel = fulfillmentStatus === 'test_mode_skipped'
+          ? 'TEST ONLY · NOT SENT TO PRINTFUL'
+          : fulfillmentStatus;
+        addRow(orders, [order.stripeSessionId || order.stripe_session_id, order.customerName || order.customer_name || order.customerEmail || order.customer_email, items, new Intl.NumberFormat('en-US', { style: 'currency', currency: String(order.currency || 'usd').toUpperCase() }).format((order.amountTotal || order.amount_total || 0) / 100), fulfillmentLabel, addressLabel(order.shippingAddress || order.shipping_address)]);
+      });
+      const customers = element('customers-body'); customers.replaceChildren();
+      data.customers.forEach((customer) => addRow(customers, [customer.name, customer.email, customer.phone, addressLabel(customer.address), (customer.marketing_consent || customer.marketingConsent) ? `OPTED IN · ${customer.consent_source || customer.consentSource || 'checkout/signup'}` : 'NO MARKETING CONSENT']));
+      status.textContent = 'CRM is up to date. Orders shown here are verified paid orders only.';
+    }
+    element('login-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      token = element('admin-token').value;
+      element('login-status').textContent = 'Checking access…';
+      try {
+        await loadDashboard();
+        loginPanel.hidden = true;
+        dashboard.hidden = false;
+        element('admin-token').value = '';
+      } catch (error) {
+        token = '';
+        element('login-status').textContent = error.message;
+      }
+    });
+    element('refresh-button').addEventListener('click', () => loadDashboard().catch((error) => { status.textContent = error.message; }));
+    element('logout-button').addEventListener('click', () => {
+      token = '';
+      dashboard.hidden = true;
+      loginPanel.hidden = false;
+      element('login-status').textContent = 'CRM locked.';
+    });
+    element('announce-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = element('send-button');
+      button.disabled = true;
+      status.textContent = 'Sending announcement to opted-in subscribers…';
+      try {
+        const result = await request('/api/admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'announce', subject: element('announcement-subject').value, message: element('announcement-message').value })
+        });
+        status.textContent = result.message;
+        element('announce-form').reset();
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

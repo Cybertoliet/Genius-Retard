@@ -1,1 +1,133 @@
+# Genius Retard storefront
 
+A responsive black-and-gold storefront for the Thousand Things oversized tee, backed by Vercel serverless functions. The browser only creates a cart and requests a Stripe Checkout URL; all prices and Printful sync variant IDs are read on the server.
+
+## Step-by-step launch and configuration
+
+The storefront defaults to `COMMERCE_MODE=test`. Test mode requires a Stripe **test** secret key and webhook secret, and it records paid test orders without ever submitting them to Printful. Live fulfillment is enabled only with `COMMERCE_MODE=live`, a matching Stripe **live** key/event, Printful credentials, and a valid server-side variant map. Keep Preview and Production credentials and databases separate.
+
+Never paste credentials into chat, commit them, or put them in HTML, browser JavaScript, URLs, or `NEXT_PUBLIC_*` variables. For local development, store them in the ignored `.env.local`; for deployment, enter each value in the Vercel project’s Environment Variables settings. `.env.example` contains names and safe defaults only.
+
+### 1. Prepare and review the product artwork
+
+The launch product assets are in `assets/`:
+
+| Asset | Use | Dimensions |
+|---|---|---:|
+| `shirt_front_print_ready.png` | Transparent RGBA front chest print artwork | 4500 × 5400 px |
+| `shirt_back_print_ready.png` | Transparent RGBA full-back print artwork | 4500 × 5400 px |
+| `black-oversized-tee-mockup.png` | Customer-facing front/back apparel mockup; not a print input | 1448 × 1086 px |
+
+The storefront separates the model mockup from the front/back print files and lets visitors inspect each print. In Printful, choose the exact black oversized garment, upload the corresponding print PNG to the intended print area, verify scale/placement/colors and the provider’s artwork warnings, then sync the product. Confirm the garment SKU and all intended sizes before taking live orders.
+
+### 2. Create and map the Printful product
+
+1. Connect the intended Printful store and create the black oversized tee.
+2. Upload the **front** PNG to the chest print area and the **back** PNG to the back print area; do not upload the model mockup as printable art.
+3. Review Printful’s placement preview and product variants. Sync/publish the product to the store.
+4. Copy each size’s numeric Printful **sync variant ID** into `PRINTFUL_VARIANTS_JSON`, for example `{"S":123456789,"M":123456790}`. Use the actual IDs from the synced product, not product IDs or the illustrative numbers in this guide.
+5. Test mode needs the variant map to expose sizes but does **not** need a Printful API token and never creates orders. Live mode additionally requires `PRINTFUL_API_TOKEN` and `PRINTFUL_STORE_ID`.
+
+### 3. Run a local Stripe test checkout
+
+1. Install Node.js 20 or newer, run `npm install`, and run `npm test` before deployment.
+2. Copy `.env.example` to `.env.local`. Keep `COMMERCE_MODE=test`; enter a Stripe test secret key (`sk_test_...`) and the Printful size map. Do not use a live Stripe key here.
+3. Start the Vercel-compatible local server with `npm run dev` (normally `http://localhost:3000`).
+4. In a second terminal, start Stripe CLI forwarding: `stripe listen --forward-to http://localhost:3000/api/webhooks/stripe`. Copy the temporary `whsec_...` shown by the CLI into `STRIPE_WEBHOOK_SECRET` in `.env.local`, then restart the local server.
+5. Add the tee to the bag and complete Checkout using Stripe’s test card `4242 4242 4242 4242`, any future expiry, any CVC, and a valid US test shipping address. No real charge is made.
+6. Confirm the signed webhook records the paid test order in the local CRM/admin. Its fulfillment status is `test_mode_skipped`; test-mode payments can never call Printful. The success-page redirect is informational and does not authorize an order.
+7. Without `DATABASE_URL`, local development stores CRM/orders in ignored `.data/store.json`. Generate a local admin token with `node -p "require('node:crypto').randomBytes(32).toString('hex')"` and put the output in `.env.local` as `ADMIN_API_TOKEN`; generate a separate value for `UNSUBSCRIBE_SECRET` if testing announcements.
+
+### 4. Set up persistent CRM storage and email
+
+1. Provision a PostgreSQL database for each environment. Use a separate database for Preview/test and Production/live; do not point both at the same customer/order data.
+2. Add each database connection string as `DATABASE_URL` in the matching Vercel environment. Set `DATABASE_SSL=true` only when the provider requires verified TLS. The application creates its customer/order tables and indexes on first use; Vercel deployments require the hosted database (the local JSON fallback is disabled there).
+3. Set a unique random `ADMIN_API_TOKEN` in the same environment. Open `/admin.html` only for trusted operators; the token is not stored in the repository.
+4. Newsletter capture stores addresses only after explicit consent. To send announcements, configure `EMAIL_API_URL`, `EMAIL_API_KEY`, and `EMAIL_FROM` for an HTTPS email gateway that follows the contract below, plus a random `UNSUBSCRIBE_SECRET`. Keep the gateway’s recipient delivery private and verify unsubscribe links before sending. Email sending is optional; do not configure it until the provider is ready.
+
+### 5. Deploy a test environment to Vercel
+
+1. Import the repository into Vercel and set the project root to this app.
+2. In Vercel Project Settings → Environment Variables, create **Preview** variables with `COMMERCE_MODE=test`, `sk_test_...`, the Stripe test webhook signing secret, a test database URL, and `APP_BASE_URL` set to the canonical HTTPS Preview domain. Add the actual variant map. Do not add a production Printful token to Preview.
+3. Create a Stripe **test-mode** webhook for the Preview URL `https://YOUR_PREVIEW_DOMAIN/api/webhooks/stripe`. Subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`; store its `whsec_...` as the Preview `STRIPE_WEBHOOK_SECRET`.
+4. Deploy a Preview build and repeat the local test checkout. Check `/api/config` reports test mode and that test orders are recorded without a Printful order.
+
+### 6. Enable live payments and fulfillment
+
+1. Confirm the product artwork, Printful garment/size map, prices, shipping, and contact/consent flows. The editable defaults are `$48` per tee, `$6.95` US shipping, and free US shipping at `$120`; set the approved amounts in Vercel if they differ.
+2. Create a separate Stripe **live-mode** webhook for `https://YOUR_PRODUCTION_DOMAIN/api/webhooks/stripe` with the two events above. Copy its live signing secret to Production `STRIPE_WEBHOOK_SECRET`.
+3. In Vercel **Production** only, set `COMMERCE_MODE=live`, a Stripe live secret key (`sk_live_...`), the live webhook secret, the production `DATABASE_URL`, HTTPS `APP_BASE_URL`, real Printful token/store ID/variant map, and a separate admin token. Add email settings only if the gateway is configured.
+4. Review Vercel’s Production and Preview variable scopes, redeploy, and check `/api/config` reports live checkout ready with `checkoutMode: "live"` and `fulfillmentEnabled: true`. Make a controlled live transaction only after the account, fulfillment, address, price, and refund processes are approved. Do not test fulfillment with a live charge without intending to fulfill the order.
+
+### Environment variables
+
+Configure these only in `.env.local` for local work or the matching Vercel environment. Do not commit secret values.
+
+## Vercel deployment
+
+Deploy this repository as a Vercel project using the included `api/` functions. Configure the environment variables below in Vercel Project Settings for **Preview** and **Production** as appropriate. Do not put secret values in HTML, query strings, source control, or `NEXT_PUBLIC_*` variables.
+
+| Variable | Required | Purpose |
+|---|---|---|
+| `COMMERCE_MODE` | Yes in Vercel | `test` (default; test Stripe key, no Printful submissions) or `live` (live Stripe mode and paid-only fulfillment). |
+| `STRIPE_SECRET_KEY` | Yes | Server-only Stripe secret key. `sk_test_...` for test, `sk_live_...` for live; the prefix must match `COMMERCE_MODE`. |
+| `STRIPE_WEBHOOK_SECRET` | Yes | Signing secret for the matching Stripe mode and webhook endpoint below. |
+| `DATABASE_URL` | Yes in Vercel | Environment-specific hosted PostgreSQL connection string for customers and paid orders. The app creates its tables/indexes on first use. |
+| `DATABASE_SSL` | Optional | Set to `true` when the database provider requires verified TLS. |
+| `PRINTFUL_API_TOKEN` | Live only | Printful private API token with access to the target store. Not used in test mode. |
+| `PRINTFUL_STORE_ID` | Live only | Numeric Printful store ID used in the `X-PF-Store-Id` header. |
+| `PRINTFUL_VARIANTS_JSON` | Yes for checkout | JSON map of available sizes to real Printful **sync variant IDs**, e.g. `{"S":123456789,"M":123456790}`. Only `S`, `M`, `L`, `XL`, and `2XL` are supported. |
+| `APP_BASE_URL` | Yes in Vercel | Canonical storefront origin, e.g. `https://shop.example.com`; must be HTTPS in production. |
+| `ADMIN_API_TOKEN` | Yes for CRM | Long random bearer token protecting `/api/admin` and the CRM screen. Keep it private. |
+| `PRODUCT_PRICE_CENTS` | Optional | Server-side tee price in USD cents; defaults to `4800`. |
+| `SHIPPING_PRICE_CENTS` | Optional | US shipping in USD cents; defaults to `695`. |
+| `FREE_SHIPPING_THRESHOLD_CENTS` | Optional | Free-shipping threshold in USD cents; defaults to `12000`. |
+| `EMAIL_API_URL` | Optional | HTTPS endpoint for a provider-compatible outbound email gateway. |
+| `EMAIL_API_KEY` | Optional | Bearer key for the outbound email gateway; server-side only. |
+| `EMAIL_FROM` | Optional | Verified sender address/name passed to the email gateway. |
+| `UNSUBSCRIBE_SECRET` | Required to send announcements | Random secret used to sign individual unsubscribe links. |
+
+`PRINTFUL_VARIANTS_JSON` must contain the actual size-to-sync-variant IDs from your Printful product. The example `{}` is intentionally empty. Test checkout requires the size map and Stripe test credentials; live checkout additionally requires live Stripe, Printful, database, and URL configuration. Never use product IDs or invented/example IDs in this mapping.
+
+## Stripe webhook
+
+After deploying, create a Stripe webhook endpoint at:
+
+`https://YOUR_PRODUCTION_DOMAIN/api/webhooks/stripe`
+
+Subscribe to:
+
+- `checkout.session.completed`
+- `checkout.session.async_payment_succeeded`
+
+Copy the endpoint's `whsec_...` signing secret into `STRIPE_WEBHOOK_SECRET`. The function verifies Stripe's signature against the raw request body and requires the event and Checkout Session `livemode` flags to match `COMMERCE_MODE`. It records an order only when the verified Checkout Session has `payment_status: "paid"`. Test-mode paid orders are recorded as `test_mode_skipped`; they never call Printful. Only a paid live-mode order, received by the live webhook with `COMMERCE_MODE=live`, can reach the Printful handoff. The success page is informational and never authorizes fulfillment. Paid orders that lack valid shipping/product data or encounter an ambiguous Printful handoff remain visible in CRM as `needs_attention`; reconcile them against Printful before any manual retry.
+
+## Printful fulfillment
+
+Link the correct Printful store, create/sync the black tee variants, and copy each size's numeric sync variant ID into `PRINTFUL_VARIANTS_JSON`. In live mode, the webhook creates the order through Printful's official `POST https://api.printful.com/orders` endpoint and sets `confirm: true` only after Stripe confirms a live payment. `createPrintfulOrder` also refuses to run unless `COMMERCE_MODE=live`. Failed/ambiguous submissions are not blindly retried, to avoid duplicate production orders.
+
+## Customer CRM and email
+
+Open `/admin.html` and enter `ADMIN_API_TOKEN` when prompted. The token stays in the current browser tab only; the API compares it server-side. The CRM lists customer name, email, phone, shipping address, consent state, paid order totals, and fulfillment status. Admin access is bearer-token protected; use a strong unique token and restrict it to trusted operators.
+
+Newsletter signups are saved only after explicit consent. Checkout marketing consent is optional and separate from receipts/order updates. Announcements are sent only to opted-in email addresses and require a configured provider-compatible email gateway. The gateway receives one request with this JSON shape:
+
+```json
+{
+  "from": "Genius Retard <drops@example.com>",
+  "recipients": [
+    {
+      "email": "subscriber@example.com",
+      "unsubscribeUrl": "https://shop.example.com/unsubscribe.html?email=..."
+    }
+  ],
+  "subject": "Broadcast 002",
+  "text": "The next drop is live."
+}
+```
+
+The gateway must deliver privately to each recipient (do not expose the recipient list in a shared To/CC header), include each recipient's `unsubscribeUrl`, and return a 2xx response only after accepting the campaign. The app makes no claim that email delivery is configured until these environment variables point to a real gateway. Unsubscribe links use an HMAC token; the confirmation action updates consent in the database.
+
+## Artwork source files
+
+The PNG print files and customer-facing mockup are included under `assets/`. The gallery shows the mockup separately from the print-source files, and front/back controls preview each print file. The mockup is not an uploadable print design. Confirm Printful’s product-specific image/placement requirements before publishing; the included artwork dimensions do not by themselves guarantee a correct print result.

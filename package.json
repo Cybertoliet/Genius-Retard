@@ -1,0 +1,17 @@
+{
+  "name": "genius-retard-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npx vercel dev",
+    "test": "node --test",
+    "start": "npx vercel dev"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "stripe": "^17.5.0"
+  }
+}

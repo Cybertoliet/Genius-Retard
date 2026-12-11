@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GENIUS RETARD // THOUSAND THINGS OVERSIZED TEE</title>
+  <meta name="description" content="Heavy streetwear for minds that never clock out. Discover the Thousand Things oversized black tee by Genius Retard." />
+  <meta name="theme-color" content="#070709" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -217,6 +219,9 @@
               <p class="font-mono text-xs font-semibold tracking-[0.2em] text-goldLight sm:text-sm">
                 THOUSAND THINGS. ONE STATEMENT.
               </p>
+              <p class="font-display text-sm font-bold leading-relaxed text-goldLight sm:text-base">
+                “YOU THINK ABOUT A THOUSAND THINGS EVERYDAY — MAKE SURE THIS IS ONE OF ’EM”
+              </p>
             </div>
 
             <!-- Primary & Secondary CTAs -->
@@ -242,7 +247,7 @@
             <div class="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-charcoal/90 p-3.5 sm:grid-cols-4">
               <div>
                 <div class="font-mono text-[10px] tracking-wider text-stone-400">PRICE STATUS</div>
-                <div id="hero-price-display" class="mt-0.5 font-mono text-xs font-semibold text-goldLight">$--.-- [SET PRICE]</div>
+                <div id="hero-price-display" class="mt-0.5 font-mono text-xs font-semibold text-goldLight">$48.00</div>
               </div>
               <div>
                 <div class="font-mono text-[10px] tracking-wider text-stone-400">COLORWAY</div>
@@ -299,12 +304,13 @@
 
               <!-- Visual Stage -->
               <div id="hero-visual-stage" class="relative overflow-hidden rounded-xl border border-white/10 bg-obsidian">
-                <!-- DUAL MOCKUP VIEW (Uses provided oversized tee dual mockup) -->
+                <!-- Product mockup is separate from the print-ready source files. -->
                 <div id="hero-view-dual" class="relative">
                   <img
-                    src="Black oversized T-shirt with dramatic back print.png"
-                    alt="Thousand Things Oversized Tee in Black showing Front chest typography and Full Back baroque figure print"
-                    class="h-[370px] w-full object-cover object-top sm:h-[460px]"
+                    src="assets/black-oversized-tee-mockup.png"
+                    alt="Black oversized T-shirt mockup on models, showing the slogan on the front and dramatic baroque portrait on the back"
+                    class="h-[370px] w-full object-contain sm:h-[460px]"
+                    fetchpriority="high"
                     onerror="renderDualFallback(this)"
                   />
                   <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-surface/95 px-4 py-2.5 font-mono text-[10px] tracking-[0.14em] text-stone-300 sm:text-[11px]">
@@ -318,15 +324,17 @@
                 <div id="hero-view-front" class="hidden">
                   <div class="flex h-[370px] flex-col items-center justify-center bg-black p-6 text-center sm:h-[460px]">
                     <img
-                      src="shirt_front_print_ready.jpg"
-                      alt="Front print artwork: YOU THINK ABOUT A THOUSAND THINGS EVERYDAY MAKE SURE THIS IS ONE OF 'EM"
+                      src="assets/shirt_front_print_ready.png"
+                      alt="Print-ready front graphic with antique-gold typography: You think about a thousand things everyday; make sure this is one of 'em"
                       class="max-h-full w-auto object-contain rounded-lg"
+                      loading="lazy"
+                      decoding="async"
                       onerror="renderFrontFallback(this)"
                     />
                   </div>
                   <div class="flex items-center justify-between border-t border-white/10 bg-surface/95 px-4 py-2.5 font-mono text-[11px] text-champagne">
                     <span>FRONT CHEST PRINT // GOLD TYPOGRAPHY + FILIGREE</span>
-                    <span class="text-gold">DTG READY</span>
+                    <span class="text-gold">4500 × 5400 PX PNG</span>
                   </div>
                 </div>
 
@@ -334,15 +342,17 @@
                 <div id="hero-view-back" class="hidden">
                   <div class="flex h-[370px] flex-col items-center justify-center bg-black p-6 text-center sm:h-[460px]">
                     <img
-                      src="shirt_back_print_ready.jpg"
-                      alt="Back print artwork: Dramatic baroque figure in gold brocade jacket holding a rifle against classical fresco backdrop"
+                      src="assets/shirt_back_print_ready.png"
+                      alt="Print-ready full-back artwork depicting a figure in ornate gold brocade holding a rifle before classical frescoes"
                       class="max-h-full w-auto object-contain rounded-lg"
+                      loading="lazy"
+                      decoding="async"
                       onerror="renderBackFallback(this)"
                     />
                   </div>
                   <div class="flex items-center justify-between border-t border-white/10 bg-surface/95 px-4 py-2.5 font-mono text-[11px] text-champagne">
                     <span>FULL BACK PRINT // BAROQUE AUTHORITY</span>
-                    <span class="text-gold">DTG READY</span>
+                    <span class="text-gold">4500 × 5400 PX PNG</span>
                   </div>
                 </div>
               </div>
@@ -446,14 +456,16 @@
             <div class="rounded-2xl border border-white/10 bg-surface p-3 sm:col-span-2">
               <div class="overflow-hidden rounded-xl bg-black">
                 <img
-                  src="Black oversized T-shirt with dramatic back print.png"
-                  alt="Editorial view of Thousand Things Oversized Tee front and back on black tee"
-                  class="h-64 w-full object-cover object-top sm:h-72"
+                  src="assets/black-oversized-tee-mockup.png"
+                  alt="Black oversized tee mockup, showing the front typography and full-back portrait print on models"
+                  class="h-64 w-full object-contain sm:h-72"
+                  loading="lazy"
+                  decoding="async"
                   onerror="renderDualFallback(this)"
                 />
               </div>
               <div class="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-stone-400">
-                <span>LIFESTYLE &amp; FIT REFERENCE // BLACK</span>
+                <span>LAUNCH MOCKUP // FRONT + FULL BACK</span>
                 <span class="text-gold">001 FLAGSHIP</span>
               </div>
             </div>
@@ -461,30 +473,34 @@
             <div class="rounded-2xl border border-white/10 bg-surface p-3">
               <div class="flex h-52 items-center justify-center overflow-hidden rounded-xl bg-black p-3">
                 <img
-                  src="shirt_front_print_ready.jpg"
-                  alt="Front print artwork close-up"
+                  src="assets/shirt_front_print_ready.png"
+                  alt="Front print-ready artwork: antique-gold Thousand Things slogan and filigree"
                   class="max-h-full w-auto object-contain"
+                  loading="lazy"
+                  decoding="async"
                   onerror="renderFrontFallback(this)"
                 />
               </div>
               <div class="mt-2.5 px-1">
-                <div class="font-mono text-[10px] tracking-wider text-gold">FRONT PRINT ARTWORK</div>
-                <div class="text-xs font-medium text-stone-200">Thousand Things Typography &amp; Filigree</div>
+                <div class="font-mono text-[10px] tracking-wider text-gold">FRONT PRINT FILE</div>
+                <div class="text-xs font-medium text-stone-200">4500 × 5400 px PNG</div>
               </div>
             </div>
 
             <div class="rounded-2xl border border-white/10 bg-surface p-3">
               <div class="flex h-52 items-center justify-center overflow-hidden rounded-xl bg-black p-3">
                 <img
-                  src="shirt_back_print_ready.jpg"
-                  alt="Back print artwork close-up"
+                  src="assets/shirt_back_print_ready.png"
+                  alt="Full-back print-ready artwork showing the baroque portrait in gold brocade"
                   class="max-h-full w-auto object-contain"
+                  loading="lazy"
+                  decoding="async"
                   onerror="renderBackFallback(this)"
                 />
               </div>
               <div class="mt-2.5 px-1">
-                <div class="font-mono text-[10px] tracking-wider text-gold">FULL BACK ARTWORK</div>
-                <div class="text-xs font-medium text-stone-200">Brocade Suit, Rifle &amp; Classical Fresco</div>
+                <div class="font-mono text-[10px] tracking-wider text-gold">BACK PRINT FILE</div>
+                <div class="text-xs font-medium text-stone-200">4500 × 5400 px PNG</div>
               </div>
             </div>
           </div>
@@ -569,16 +585,18 @@
               >
                 <img
                   id="inspect-image"
-                  src="shirt_back_print_ready.jpg"
-                  alt="Inspectable Thousand Things Oversized Tee artwork"
+                  src="assets/shirt_back_print_ready.png"
+                  alt="Print-ready full-back artwork of the gold-brocade figure"
                   class="max-h-full max-w-full object-contain transition-opacity duration-200"
+                  loading="lazy"
+                  decoding="async"
                   onerror="handleInspectImageError(this)"
                 />
                 <div id="loupe-lens" aria-hidden="true"></div>
               </div>
 
               <div class="mt-3 flex items-center justify-between font-mono text-[11px] text-stone-400">
-                <span id="inspect-caption">BACK PRINT // BAROQUE FIGURE + GOLD BROCADE + RIFLE</span>
+                <span id="inspect-caption">BACK PRINT FILE // 4500 × 5400 PX PNG</span>
                 <span class="text-gold/80">2.2X MAGNIFICATION</span>
               </div>
             </div>
@@ -616,18 +634,18 @@
             <div class="rounded-xl border border-gold/30 bg-surface p-4">
               <div class="flex items-start justify-between gap-2">
                 <div class="font-mono text-[11px] font-semibold tracking-wider text-goldLight">
-                  PRINTFUL SPEC &amp; PRICE SYNC
+                  ARTWORK SOURCE NOTE
                 </div>
                 <button
                   type="button"
                   onclick="scrollToPurchase()"
                   class="font-mono text-[11px] text-gold underline underline-offset-2 hover:text-goldLight"
                 >
-                  CONFIGURE →
+                  SHOP THE DROP →
                 </button>
               </div>
               <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-                Fabric weight (GSM), exact SKU IDs, and final retail pricing are pulled directly from your active Printful product variant setup—no unverified specs or fabricated prices are invented here.
+                The front and back print files are included as 4500 × 5400 px PNGs; the model image is a product mockup, not a print source. Confirm each file's placement, scale, color, and print area on the selected Printful garment before enabling live orders.
               </p>
             </div>
           </div>
@@ -656,9 +674,11 @@
               <div class="flex h-72 items-center justify-center overflow-hidden rounded-xl bg-black">
                 <img
                   id="purchase-preview-img"
-                  src="Black oversized T-shirt with dramatic back print.png"
-                  alt="Thousand Things Oversized Tee preview"
-                  class="h-full w-full object-cover object-top"
+                  src="assets/black-oversized-tee-mockup.png"
+                  alt="Black oversized tee launch mockup showing the front slogan and dramatic back print"
+                  class="h-full w-full object-contain"
+                  loading="lazy"
+                  decoding="async"
                   onerror="renderDualFallback(this)"
                 />
               </div>
@@ -675,61 +695,19 @@
               </div>
             </div>
 
-            <!-- Store Owner Printful Price & Variant Mapping Helper (No Invented Prices) -->
+            <!-- Server-owned product configuration status -->
             <div class="rounded-2xl border border-gold/25 bg-surface p-4">
               <div class="flex items-center justify-between">
                 <span class="font-mono text-[11px] font-semibold tracking-wider text-gold">
-                  PRINTFUL VARIANT &amp; PRICE MAPPER
+                  FLAGSHIP DROP // US / USD
                 </span>
-                <span id="price-status-pill" class="rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300">
-                  UNSET / CONFIGURABLE
+                <span id="price-status-pill" class="rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300" role="status">
+                  CHECKING STORE
                 </span>
               </div>
-              <p class="mt-1.5 text-xs text-stone-400">
-                Enter your exact Printful retail price or Printful Sync Variant ID below so live pricing displays across the page and checkout.
+              <p id="checkout-mode-note" class="mt-1.5 text-xs text-stone-400">
+                Prices, availability, shipping, and Printful variant IDs are controlled on the server. Test mode never sends orders to Printful; live fulfillment requires a verified live Stripe payment and live Printful configuration.
               </p>
-              <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <div>
-                  <label for="config-price-input" class="block font-mono text-[10px] text-stone-300">
-                    RETAIL PRICE (USD)
-                  </label>
-                  <input
-                    id="config-price-input"
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    placeholder="e.g. 48.00"
-                    class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 font-mono text-xs text-white placeholder-stone-500 focus:border-gold focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label for="config-variant-id" class="block font-mono text-[10px] text-stone-300">
-                    PRINTFUL SYNC VARIANT ID
-                  </label>
-                  <input
-                    id="config-variant-id"
-                    type="text"
-                    placeholder="e.g. pf_var_001_blk"
-                    class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 font-mono text-xs text-white placeholder-stone-500 focus:border-gold focus:outline-none"
-                  />
-                </div>
-              </div>
-              <div class="mt-2.5 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  onclick="applyPrintfulConfig()"
-                  class="rounded-lg border border-gold/50 bg-gold/15 px-3 py-1.5 font-mono text-[11px] font-semibold text-goldLight transition hover:bg-gold hover:text-obsidian"
-                >
-                  APPLY PRINTFUL VALUES
-                </button>
-                <button
-                  type="button"
-                  onclick="clearPrintfulConfig()"
-                  class="font-mono text-[11px] text-stone-400 underline hover:text-stone-200"
-                >
-                  Reset Unset
-                </button>
-              </div>
             </div>
           </div>
 
@@ -744,7 +722,7 @@
                 <span id="selected-color-label" class="font-mono text-xs text-gold">Black (Primary)</span>
               </div>
 
-              <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2" id="color-options">
+              <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:max-w-sm" id="color-options">
                 <button
                   type="button"
                   data-color="Black (Primary)"
@@ -757,21 +735,6 @@
                   <div>
                     <div class="text-sm font-semibold text-white">Black</div>
                     <div class="font-mono text-[10px] text-gold">PRIMARY PRINTFUL VARIANT</div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  data-color="Additional Printful Color Slot"
-                  data-swatch="#262522"
-                  data-variant-note="Map Extra Printful Variant in Dashboard"
-                  onclick="selectColor(this)"
-                  class="color-btn flex items-center gap-3 rounded-xl border border-white/15 bg-surface/60 px-4 py-3 text-left transition hover:border-gold/50"
-                >
-                  <span class="h-5 w-5 rounded-full border border-dashed border-gold/60 bg-stone-800"></span>
-                  <div>
-                    <div class="text-sm font-semibold text-stone-200">Extra Printful Variant Slot</div>
-                    <div class="font-mono text-[10px] text-stone-400">OPTIONAL MAPPED VARIANT</div>
                   </div>
                 </button>
               </div>
@@ -856,7 +819,7 @@
                   <span>PRINTFUL FULFILLMENT &amp; SHIPPING</span>
                 </div>
                 <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-                  Printed on demand via Printful after order placement. Shipping rates and transit windows follow your Printful shipping profile and destination at checkout—no artificial delivery claims made.
+                  Printed on demand only after Stripe confirms payment. US shipping is shown at secure checkout; orders over $120 ship free.
                 </p>
               </div>
 
@@ -865,7 +828,7 @@
                   <span>SECURE STRIPE CHECKOUT</span>
                 </div>
                 <p class="mt-1.5 text-xs leading-relaxed text-stone-300">
-                  Simulated Stripe checkout drawer included below for testing flow. Connect your live Stripe publishable/secret keys and Printful order webhook before accepting live payments.
+                  Card details are entered on Stripe’s hosted checkout page. This storefront never handles or stores card numbers.
                 </p>
               </div>
             </div>
@@ -1007,15 +970,6 @@
             </h2>
           </div>
 
-          <!-- Store Owner Preview Mode Toggle (Off by default so no fake reviews appear) -->
-          <button
-            type="button"
-            id="review-preview-toggle"
-            onclick="toggleReviewPreviewMode()"
-            class="self-start rounded-lg border border-white/15 bg-surface px-3.5 py-2 font-mono text-[11px] text-stone-300 transition hover:border-gold/50 hover:text-gold sm:self-auto"
-          >
-            OWNER PREVIEW LAYOUT: <span id="review-preview-state" class="font-bold text-stone-400">OFF (EMPTY STATE)</span>
-          </button>
         </div>
 
         <!-- Default Authentic Empty / Coming-Soon State -->
@@ -1046,32 +1000,6 @@
           </div>
         </div>
 
-        <!-- Optional Store Owner Layout Preview (Clearly Labeled as Layout Preview Only) -->
-        <div id="reviews-preview-state" class="mt-8 hidden space-y-4">
-          <div class="rounded-xl border border-amber-400/40 bg-amber-500/10 px-4 py-2.5 font-mono text-xs text-amber-200">
-            PREVIEW MODE ACTIVE // SAMPLE LAYOUT STRUCTURE FOR STORE OWNER ONLY — REPLACE WITH VERIFIED BUYER SUBMISSIONS ONCE ORDERS DELIVER.
-          </div>
-          <div class="grid gap-4 md:grid-cols-2">
-            <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-              <div class="flex items-center justify-between font-mono text-xs text-gold">
-                <span>VERIFIED BUYER SLOT #1</span>
-                <span>SIZE L • BLACK</span>
-              </div>
-              <p class="mt-3 text-sm italic text-stone-400">
-                "[Verified customer review text will appear here once an order is fulfilled and reviewed.]"
-              </p>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-obsidian p-5">
-              <div class="flex items-center justify-between font-mono text-xs text-gold">
-                <span>VERIFIED BUYER SLOT #2</span>
-                <span>SIZE XL • BLACK</span>
-              </div>
-              <p class="mt-3 text-sm italic text-stone-400">
-                "[Verified customer review text will appear here once an order is fulfilled and reviewed.]"
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1091,19 +1019,23 @@
             Right now, Genius Retard is 100% locked onto the <strong class="text-white">THOUSAND THINGS OVERSIZED TEE</strong>. Drop your email below to receive direct alerts when future releases or restock waves go live.
           </p>
 
-          <form id="drop-list-form" onsubmit="handleDropSignup(event)" class="mx-auto mt-6 flex max-w-lg flex-col gap-3 sm:flex-row">
+          <form id="drop-list-form" onsubmit="handleDropSignup(event)" class="mx-auto mt-6 flex max-w-lg flex-col gap-3">
+            <label for="drop-name" class="sr-only">Name (optional)</label>
+            <input id="drop-name" type="text" maxlength="120" autocomplete="name" placeholder="Name (optional)" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3.5 font-mono text-xs text-white placeholder-stone-500 focus:border-gold focus:outline-none sm:text-sm" />
             <label for="drop-email" class="sr-only">Email address</label>
             <input
               id="drop-email"
               type="email"
               required
+              autocomplete="email"
               placeholder="enter@your-email.com"
               class="flex-1 rounded-xl border border-white/15 bg-obsidian px-4 py-3.5 font-mono text-xs text-white placeholder-stone-500 focus:border-gold focus:outline-none sm:text-sm"
             />
-            <button
-              type="submit"
-              class="rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 px-6 py-3.5 font-mono text-xs font-bold tracking-[0.16em] text-obsidian transition hover:brightness-110"
-            >
+            <label class="flex items-start gap-2 text-left text-xs leading-relaxed text-stone-400">
+              <input id="drop-consent" type="checkbox" required class="mt-0.5 accent-amber-400" />
+              <span>I agree to receive email announcements about future Genius Retard drops. I can unsubscribe at any time.</span>
+            </label>
+            <button type="submit" class="rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 px-6 py-3.5 font-mono text-xs font-bold tracking-[0.16em] text-obsidian transition hover:brightness-110">
               JOIN LIST
             </button>
           </form>
@@ -1126,7 +1058,7 @@
         </p>
       </div>
       <div class="font-mono text-[11px] text-stone-400">
-        ONE MIND. A THOUSAND THINGS.
+        ONE MIND. A THOUSAND THINGS. · <a href="/admin.html" class="text-gold underline underline-offset-4">COMMAND CRM</a>
       </div>
     </div>
   </footer>
@@ -1196,19 +1128,24 @@
           <span>PRINTFUL ON-DEMAND</span>
         </div>
         <div class="flex justify-between text-stone-400">
-          <span>SHIPPING</span>
-          <span>CALCULATED PER PRINTFUL PROFILE</span>
+          <span>US SHIPPING</span>
+          <span id="cart-shipping">$6.95</span>
         </div>
         <div class="flex justify-between border-t border-white/10 pt-2 text-sm font-bold text-white">
           <span>SUBTOTAL</span>
           <span id="cart-subtotal" class="text-goldLight">$--.--</span>
+        </div>
+        <div class="flex justify-between border-t border-white/10 pt-2 text-sm font-bold text-white">
+          <span>ESTIMATED TOTAL</span>
+          <span id="cart-total" class="text-goldLight">$--.--</span>
         </div>
       </div>
 
       <button
         type="button"
         onclick="openStripeCheckoutModal()"
-        class="w-full rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 py-3.5 font-mono text-xs font-bold tracking-[0.18em] text-obsidian transition hover:brightness-110"
+        id="cart-checkout-button"
+        class="w-full rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 py-3.5 font-mono text-xs font-bold tracking-[0.18em] text-obsidian transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
       >
         PROCEED TO STRIPE CHECKOUT
       </button>
@@ -1216,14 +1153,14 @@
   </aside>
 
   <!-- =====================================================================
-       SIMULATED STRIPE CHECKOUT MODAL
+       SECURE STRIPE CHECKOUT HANDOFF
        ===================================================================== -->
   <div id="stripe-modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
     <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-gold/35 bg-charcoal p-6 gold-border-glow">
       <div class="flex items-start justify-between border-b border-white/10 pb-4">
         <div>
           <div class="inline-flex items-center gap-2 rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-indigo-300">
-            STRIPE CHECKOUT SIMULATION (TEST / DEMO)
+            SECURE CHECKOUT HANDOFF
           </div>
           <h3 class="mt-1.5 font-display text-xl font-bold text-white">
             GENIUS RETARD CHECKOUT
@@ -1239,7 +1176,7 @@
         </button>
       </div>
 
-      <form id="stripe-sim-form" onsubmit="handleSimulatedStripeSubmit(event)" class="mt-5 space-y-4">
+      <form id="stripe-checkout-form" onsubmit="handleStripeCheckout(event)" class="mt-5 space-y-4">
         <div class="rounded-xl border border-white/10 bg-obsidian p-3.5 font-mono text-xs">
           <div class="flex justify-between text-stone-300">
             <span>ORDER ITEMS</span>
@@ -1253,53 +1190,42 @@
 
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label class="block font-mono text-[11px] text-stone-300">FULL NAME</label>
-            <input type="text" required placeholder="Alex Mercer" class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
+            <label for="checkout-name" class="block font-mono text-[11px] text-stone-300">FULL NAME</label>
+            <input id="checkout-name" type="text" name="name" autocomplete="name" maxlength="120" required placeholder="Alex Mercer" class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
           </div>
           <div>
-            <label class="block font-mono text-[11px] text-stone-300">EMAIL FOR RECEIPT</label>
-            <input type="email" required placeholder="buyer@example.com" class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
+            <label for="checkout-email" class="block font-mono text-[11px] text-stone-300">EMAIL FOR RECEIPT</label>
+            <input id="checkout-email" type="email" name="email" autocomplete="email" maxlength="254" required placeholder="buyer@example.com" class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="checkout-phone" class="block font-mono text-[11px] text-stone-300">PHONE FOR SHIPPING UPDATES</label>
+            <input id="checkout-phone" type="tel" name="phone" autocomplete="tel" maxlength="20" required placeholder="+1 212 555 0123" class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
           </div>
         </div>
 
         <div>
-          <label class="block font-mono text-[11px] text-stone-300">SHIPPING ADDRESS</label>
-          <input type="text" required placeholder="123 Underground Way, Suite 4B, City, State, ZIP" class="mt-1 w-full rounded-lg border border-white/15 bg-obsidian px-3 py-2 text-xs text-white focus:border-gold focus:outline-none" />
+          <p class="rounded-lg border border-white/10 bg-obsidian p-3 font-mono text-[11px] leading-relaxed text-stone-300">
+            Stripe’s hosted checkout collects your US shipping address, phone number, and payment details. Card information never passes through this storefront.
+          </p>
         </div>
 
         <div>
-          <label class="block font-mono text-[11px] text-stone-300">CARD DETAILS (SIMULATED TEST INPUT)</label>
-          <div class="mt-1 grid grid-cols-12 gap-2">
-            <input type="text" required placeholder="4242 •••• •••• 4242" class="col-span-7 rounded-lg border border-white/15 bg-obsidian px-3 py-2 font-mono text-xs text-white focus:border-gold focus:outline-none" />
-            <input type="text" required placeholder="MM/YY" class="col-span-3 rounded-lg border border-white/15 bg-obsidian px-3 py-2 font-mono text-xs text-white focus:border-gold focus:outline-none" />
-            <input type="text" required placeholder="CVC" class="col-span-2 rounded-lg border border-white/15 bg-obsidian px-3 py-2 font-mono text-xs text-white focus:border-gold focus:outline-none" />
-          </div>
+          <label class="flex items-start gap-2 text-xs leading-relaxed text-stone-400">
+            <input id="checkout-marketing-consent" type="checkbox" class="mt-0.5 accent-amber-400" />
+            <span>Send me future drop announcements by email. This is optional and separate from order updates.</span>
+          </label>
         </div>
 
-        <p class="rounded-lg border border-white/10 bg-surface/70 p-2.5 font-mono text-[10px] leading-relaxed text-stone-400">
-          Deployment Note: This checkout screen simulates the Stripe payment experience in-browser. Connect live Stripe Checkout/PaymentIntent APIs and Printful order creation webhooks on your production backend.
-        </p>
+        <p id="checkout-error" class="hidden rounded-lg border border-red-400/40 bg-red-950/40 p-3 font-mono text-xs text-red-200" role="alert"></p>
 
         <button
           type="submit"
           class="w-full rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 py-3.5 font-mono text-xs font-bold tracking-[0.18em] text-obsidian transition hover:brightness-110"
         >
-          AUTHORIZE TEST ORDER
+          CONTINUE TO SECURE STRIPE CHECKOUT
         </button>
       </form>
 
-      <div id="stripe-sim-success" class="hidden mt-5 rounded-xl border border-gold/40 bg-gold/10 p-5 text-center">
-        <div class="font-mono text-xs font-bold tracking-wider text-gold">SIMULATED ORDER LOGGED</div>
-        <h4 class="mt-1.5 font-display text-lg font-bold text-white">THOUSAND THINGS OVERSIZED TEE</h4>
-        <p id="stripe-success-summary" class="mt-2 text-xs leading-relaxed text-stone-200"></p>
-        <button
-          type="button"
-          onclick="closeStripeCheckoutModal()"
-          class="mt-4 rounded-lg border border-gold/50 bg-obsidian px-4 py-2 font-mono text-xs font-semibold text-goldLight hover:bg-gold hover:text-obsidian"
-        >
-          DONE
-        </button>
-      </div>
     </div>
   </div>
 
@@ -1310,13 +1236,18 @@
     /**
      * Central Storefront State
      * Strictly scoped to the sole flagship product: THOUSAND THINGS OVERSIZED TEE.
-     * Price is left configurable (null by default) so unverified prices are never invented.
+     * Cart details stay local; all pricing and fulfillment identifiers are confirmed server-side.
      */
     const state = {
       productName: 'THOUSAND THINGS OVERSIZED TEE',
       brandName: 'GENIUS RETARD',
-      unitPrice: null, // Number when configured by owner, null when unset
-      printfulVariantId: '',
+      unitPrice: 48,
+      shippingCents: 695,
+      freeShippingThresholdCents: 12000,
+      availableSizes: ['S', 'M', 'L', 'XL', '2XL'],
+      checkoutReady: false,
+      checkoutMode: 'test',
+      fulfillmentEnabled: false,
       selectedColor: 'Black (Primary)',
       selectedSize: 'L',
       quantity: 1,
@@ -1325,8 +1256,9 @@
       fitStyle: 'standard',
       inspectArtwork: 'back',
       loupeEnabled: true,
-      reviewPreviewEnabled: false
+      checkoutInProgress: false
     };
+    const CART_STORAGE_KEY = 'genius-retard-cart-v1';
 
     // Oversized Tee measurement table (Inches base, converted to CM dynamically)
     const SIZE_CHART_IN = [
@@ -1359,19 +1291,19 @@
     // Inspection artwork metadata
     const INSPECT_ASSETS = {
       back: {
-        src: 'shirt_back_print_ready.jpg',
-        alt: 'Full back print artwork showing baroque figure in gold brocade holding a rifle',
-        caption: 'BACK PRINT // BAROQUE FIGURE + GOLD BROCADE + RIFLE'
+        src: 'assets/shirt_back_print_ready.png',
+        alt: 'Print-ready 4500 by 5400 pixel full-back artwork of a gold-brocade figure before classical frescoes',
+        caption: 'BACK PRINT FILE // 4500 × 5400 PX PNG'
       },
       front: {
-        src: 'shirt_front_print_ready.jpg',
-        alt: 'Front print artwork reading YOU THINK ABOUT A THOUSAND THINGS EVERYDAY MAKE SURE THIS IS ONE OF EM',
-        caption: 'FRONT PRINT // THOUSAND THINGS TYPOGRAPHY & FILIGREE'
+        src: 'assets/shirt_front_print_ready.png',
+        alt: 'Print-ready 4500 by 5400 pixel front typography and filigree artwork',
+        caption: 'FRONT PRINT FILE // 4500 × 5400 PX PNG'
       },
       mockup: {
-        src: 'Black oversized T-shirt with dramatic back print.png',
-        alt: 'Oversized black t-shirt front and back placement mockup',
-        caption: 'FULL TEE MOCKUP // BLACK • OVERSIZED • DTG • FRONT & FULL BACK'
+        src: 'assets/black-oversized-tee-mockup.png',
+        alt: 'Black oversized tee mockup worn front and back, showing both print placements',
+        caption: 'APPAREL MOCKUP // FRONT + BACK'
       }
     };
 
@@ -1415,46 +1347,74 @@
     }
 
     /* -----------------------------------------------------------------------
-       Price Formatting & Printful Configuration
+       Server-owned product configuration and price display
        ----------------------------------------------------------------------- */
     function formatUnitPrice() {
-      if (typeof state.unitPrice === 'number' && !Number.isNaN(state.unitPrice) && state.unitPrice > 0) {
-        return '$' + state.unitPrice.toFixed(2);
-      }
-      return '$--.-- [SET PRICE]';
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(state.unitPrice);
     }
 
     function formatShortPrice() {
-      if (typeof state.unitPrice === 'number' && !Number.isNaN(state.unitPrice) && state.unitPrice > 0) {
-        return '$' + state.unitPrice.toFixed(2);
-      }
-      return '$--.--';
+      return formatUnitPrice();
     }
 
-    function applyPrintfulConfig() {
-      const priceInput = document.getElementById('config-price-input').value.trim();
-      const variantInput = document.getElementById('config-variant-id').value.trim();
+    function formatMoney(cents) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
+    }
 
-      if (priceInput !== '') {
-        const parsed = parseFloat(priceInput);
-        if (!Number.isNaN(parsed) && parsed >= 0) {
-          state.unitPrice = parsed;
+    function syncSizeAvailability() {
+      document.querySelectorAll('.size-btn').forEach((btn) => {
+        const available = state.availableSizes.includes(btn.dataset.size);
+        btn.disabled = !available;
+        btn.setAttribute('aria-disabled', String(!available));
+        btn.title = available ? `Select size ${btn.dataset.size}` : 'This size is not configured for checkout yet.';
+        btn.classList.toggle('opacity-40', !available);
+        btn.classList.toggle('cursor-not-allowed', !available);
+      });
+    }
+
+    async function loadStoreConfig() {
+      const pill = document.getElementById('price-status-pill');
+      const modeNote = document.getElementById('checkout-mode-note');
+      try {
+        const response = await fetch('/api/config', { cache: 'no-store' });
+        const config = await response.json();
+        if (!response.ok) throw new Error(config.error || 'Store configuration is unavailable.');
+        state.unitPrice = config.priceCents / 100;
+        state.shippingCents = config.shippingCents;
+        state.freeShippingThresholdCents = config.freeShippingThresholdCents;
+        state.availableSizes = config.availableSizes;
+        state.checkoutMode = config.checkoutMode;
+        state.fulfillmentEnabled = config.fulfillmentEnabled;
+        state.checkoutReady = config.checkoutReady && state.availableSizes.length > 0;
+        if (modeNote) {
+          modeNote.textContent = state.checkoutMode === 'test'
+            ? 'Stripe test checkout records test orders for CRM verification only; it never creates Printful orders.'
+            : state.fulfillmentEnabled
+              ? 'Live orders are sent to Printful only after a signed webhook confirms a paid live Stripe session.'
+              : 'Live checkout is disabled until Stripe, Printful, database, and product settings are complete.';
+        }
+        if (pill) {
+          pill.textContent = !state.checkoutReady
+            ? 'CHECKOUT SETUP REQUIRED'
+            : state.checkoutMode === 'test' ? 'STRIPE TEST MODE' : 'LIVE CHECKOUT READY';
+          pill.className = state.checkoutReady
+            ? 'rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300'
+            : 'rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300';
+        }
+      } catch (error) {
+        state.checkoutReady = false;
+        if (modeNote) modeNote.textContent = 'Checkout is disabled until the server has valid mode-matched Stripe settings and product variants.';
+        if (pill) {
+          pill.textContent = 'STORE STATUS UNAVAILABLE';
+          pill.className = 'rounded bg-red-500/15 px-2 py-0.5 font-mono text-[10px] text-red-300';
         }
       }
-      state.printfulVariantId = variantInput;
+      syncSizeAvailability();
+      if (state.availableSizes.length && !state.availableSizes.includes(state.selectedSize)) {
+        selectSize(state.availableSizes[0]);
+      }
+      renderSizeGuideTable();
       syncPriceDisplays();
-      showPurchaseFeedback(
-        `Printful settings updated: Price ${formatUnitPrice()}${state.printfulVariantId ? ' • Variant ID: ' + state.printfulVariantId : ''}.`
-      );
-    }
-
-    function clearPrintfulConfig() {
-      state.unitPrice = null;
-      state.printfulVariantId = '';
-      document.getElementById('config-price-input').value = '';
-      document.getElementById('config-variant-id').value = '';
-      syncPriceDisplays();
-      showPurchaseFeedback('Reset price to unconfigured state ($--.--).');
     }
 
     function syncPriceDisplays() {
@@ -1468,13 +1428,12 @@
       if (mobilePrice) mobilePrice.textContent = formatShortPrice();
 
       if (pill) {
-        if (typeof state.unitPrice === 'number' && state.unitPrice > 0) {
-          pill.textContent = 'PRICE CONFIGURED';
-          pill.className = 'rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300';
-        } else {
-          pill.textContent = 'UNSET / CONFIGURABLE';
-          pill.className = 'rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300';
-        }
+        pill.textContent = !state.checkoutReady
+          ? 'CHECKOUT SETUP REQUIRED'
+          : state.checkoutMode === 'test' ? 'STRIPE TEST MODE' : 'LIVE CHECKOUT READY';
+        pill.className = state.checkoutReady
+          ? 'rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300'
+          : 'rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300';
       }
       renderCartDrawer();
     }
@@ -1614,7 +1573,7 @@
     }
 
     /* -----------------------------------------------------------------------
-       Purchase Selection, Cart Drawer & Simulated Stripe Checkout
+       Purchase Selection, Persistent Cart & Stripe Checkout
        ----------------------------------------------------------------------- */
     function scrollToPurchase() {
       const el = document.getElementById('purchase');
@@ -1635,6 +1594,7 @@
     }
 
     function selectSize(size) {
+      if (!state.availableSizes.includes(size)) return;
       state.selectedSize = size;
       document.querySelectorAll('.size-btn').forEach((btn) => {
         const active = btn.dataset.size === size;
@@ -1646,7 +1606,7 @@
     }
 
     function adjustQuantity(delta) {
-      state.quantity = Math.max(1, Math.min(25, state.quantity + delta));
+      state.quantity = Math.max(1, Math.min(10, state.quantity + delta));
       document.getElementById('quantity-value').textContent = String(state.quantity);
     }
 
@@ -1663,103 +1623,131 @@
       box.classList.remove('hidden');
     }
 
-    function addCurrentSelectionToCart(openCheckoutImmediately) {
-      const existingIndex = state.cart.findIndex(
-        (item) => item.color === state.selectedColor && item.size === state.selectedSize
-      );
+    function persistCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart.map(({ size, qty }) => ({ size, qty }))));
+      } catch {
+        showPurchaseFeedback('Your bag is available for this visit, but this browser cannot save it for later.');
+      }
+    }
 
+    function restoreCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
+        if (!Array.isArray(saved)) throw new Error('Invalid saved bag.');
+        const quantities = new Map();
+        saved.forEach((item) => {
+          if (!item || !['S', 'M', 'L', 'XL', '2XL'].includes(item.size) || !Number.isInteger(item.qty) || item.qty < 1) return;
+          quantities.set(item.size, Math.min(10, (quantities.get(item.size) || 0) + item.qty));
+        });
+        state.cart = Array.from(quantities, ([size, qty]) => ({
+          id: size,
+          name: state.productName,
+          color: 'Black',
+          size,
+          qty
+        }));
+      } catch {
+        try { localStorage.removeItem(CART_STORAGE_KEY); } catch { /* Storage may be disabled by the browser. */ }
+        state.cart = [];
+      }
+    }
+
+    function addCurrentSelectionToCart(openCheckoutImmediately) {
+      const existingIndex = state.cart.findIndex((item) => item.size === state.selectedSize);
       if (existingIndex > -1) {
+        if (state.cart[existingIndex].qty + state.quantity > 10) {
+          showPurchaseFeedback('Maximum quantity is 10 per size.');
+          return;
+        }
         state.cart[existingIndex].qty += state.quantity;
       } else {
+        if (state.cart.length >= 5) {
+          showPurchaseFeedback('Your bag already contains every available size.');
+          return;
+        }
         state.cart.push({
-          id: `${state.selectedColor}-${state.selectedSize}`,
+          id: state.selectedSize,
           name: state.productName,
-          color: state.selectedColor,
+          color: 'Black',
           size: state.selectedSize,
-          qty: state.quantity,
-          variantId: state.printfulVariantId || 'PRINTFUL-001'
+          qty: state.quantity
         });
       }
 
+      persistCart();
       renderCartDrawer();
-      showPurchaseFeedback(
-        `Added ${state.quantity} × ${state.productName} (${state.selectedColor}, Size ${state.selectedSize}) to bag.`
-      );
+      showPurchaseFeedback(`Added ${state.quantity} × ${state.productName} (Black, Size ${state.selectedSize}) to bag.`);
 
-      if (openCheckoutImmediately) {
-        openStripeCheckoutModal();
-      } else {
-        toggleCartDrawer(true);
-      }
+      if (openCheckoutImmediately) openStripeCheckoutModal();
+      else toggleCartDrawer(true);
     }
 
     function updateCartItemQty(index, delta) {
       if (!state.cart[index]) return;
       const nextQty = state.cart[index].qty + delta;
-      if (nextQty <= 0) {
-        state.cart.splice(index, 1);
-      } else {
-        state.cart[index].qty = nextQty;
-      }
+      if (nextQty <= 0) state.cart.splice(index, 1);
+      else state.cart[index].qty = Math.min(10, nextQty);
+      persistCart();
       renderCartDrawer();
+    }
+
+    function cartSubtotalCents() {
+      return state.cart.reduce((sum, item) => sum + Math.round(state.unitPrice * 100) * item.qty, 0);
+    }
+
+    function cartShippingCents() {
+      const subtotal = cartSubtotalCents();
+      return subtotal > 0 && subtotal < state.freeShippingThresholdCents ? state.shippingCents : 0;
     }
 
     function renderCartDrawer() {
       const container = document.getElementById('cart-items-container');
       const badge = document.getElementById('cart-count-badge');
       const subtotalEl = document.getElementById('cart-subtotal');
-
+      const shippingEl = document.getElementById('cart-shipping');
+      const totalEl = document.getElementById('cart-total');
+      const checkoutButton = document.getElementById('cart-checkout-button');
       const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
       badge.textContent = String(totalCount);
+      checkoutButton.disabled = totalCount === 0;
 
       if (state.cart.length === 0) {
         container.innerHTML = `
           <div class="rounded-xl border border-dashed border-white/15 bg-obsidian p-6 text-center">
             <div class="font-mono text-xs text-stone-400">YOUR BAG IS EMPTY</div>
-            <p class="mt-1.5 text-xs text-stone-500">
-              Add the Thousand Things Oversized Tee to begin your acquisition.
-            </p>
+            <p class="mt-1.5 text-xs text-stone-500">Choose a size to begin your acquisition.</p>
           </div>
         `;
-        subtotalEl.textContent = formatShortPrice();
+        subtotalEl.textContent = formatMoney(0);
+        shippingEl.textContent = formatMoney(0);
+        totalEl.textContent = formatMoney(0);
         return;
       }
 
-      container.innerHTML = state.cart
-        .map((item, idx) => {
-          const linePrice =
-            typeof state.unitPrice === 'number' && state.unitPrice > 0
-              ? '$' + (state.unitPrice * item.qty).toFixed(2)
-              : '$--.-- [SET PRICE]';
-          return `
-            <div class="rounded-xl border border-white/10 bg-obsidian p-3.5">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <div class="font-display text-xs font-bold text-white">${item.name}</div>
-                  <div class="mt-0.5 font-mono text-[11px] text-gold">${item.color} • SIZE ${item.size}</div>
-                  <div class="font-mono text-[10px] text-stone-500">REF: ${item.variantId}</div>
-                </div>
-                <div class="font-mono text-xs font-bold text-goldLight">${linePrice}</div>
-              </div>
-              <div class="mt-3 flex items-center justify-between">
-                <span class="font-mono text-[10px] text-stone-400">QUANTITY</span>
-                <div class="inline-flex items-center rounded-lg border border-white/15 bg-surface">
-                  <button type="button" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 font-mono text-xs text-white hover:text-gold">−</button>
-                  <span class="px-2 font-mono text-xs font-bold text-goldLight">${item.qty}</span>
-                  <button type="button" onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 font-mono text-xs text-white hover:text-gold">+</button>
-                </div>
-              </div>
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="rounded-xl border border-white/10 bg-obsidian p-3.5">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-display text-xs font-bold text-white">${state.productName}</div>
+              <div class="mt-0.5 font-mono text-[11px] text-gold">BLACK • SIZE ${item.size}</div>
             </div>
-          `;
-        })
-        .join('');
-
-      if (typeof state.unitPrice === 'number' && state.unitPrice > 0) {
-        const total = state.unitPrice * totalCount;
-        subtotalEl.textContent = '$' + total.toFixed(2);
-      } else {
-        subtotalEl.textContent = '$--.-- [SET PRICE]';
-      }
+            <div class="font-mono text-xs font-bold text-goldLight">${formatMoney(Math.round(state.unitPrice * 100) * item.qty)}</div>
+          </div>
+          <div class="mt-3 flex items-center justify-between">
+            <span class="font-mono text-[10px] text-stone-400">QUANTITY</span>
+            <div class="inline-flex items-center rounded-lg border border-white/15 bg-surface">
+              <button type="button" aria-label="Remove one ${item.size} tee" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 font-mono text-xs text-white hover:text-gold">−</button>
+              <span class="px-2 font-mono text-xs font-bold text-goldLight">${item.qty}</span>
+              <button type="button" aria-label="Add one ${item.size} tee" ${item.qty >= 10 ? 'disabled' : ''} onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 font-mono text-xs text-white hover:text-gold disabled:cursor-not-allowed disabled:opacity-40">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      subtotalEl.textContent = formatMoney(cartSubtotalCents());
+      const shipping = cartShippingCents();
+      shippingEl.textContent = shipping ? formatMoney(shipping) : 'FREE';
+      totalEl.textContent = formatMoney(cartSubtotalCents() + shipping);
     }
 
     function toggleCartDrawer(open) {
@@ -1775,29 +1763,31 @@
     }
 
     function openStripeCheckoutModal() {
-      // Ensure at least current selection is included if user clicked Buy Now
+      // Include the selected tee when Buy Now is used from the product section.
       if (state.cart.length === 0) {
         state.cart.push({
-          id: `${state.selectedColor}-${state.selectedSize}`,
+          id: state.selectedSize,
           name: state.productName,
-          color: state.selectedColor,
+          color: 'Black',
           size: state.selectedSize,
-          qty: state.quantity,
-          variantId: state.printfulVariantId || 'PRINTFUL-001'
+          qty: state.quantity
         });
+        persistCart();
         renderCartDrawer();
       }
 
       toggleCartDrawer(false);
       const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById('checkout-item-count').textContent = `${totalCount} × ${state.productName}`;
-      document.getElementById('checkout-total-display').textContent =
-        typeof state.unitPrice === 'number' && state.unitPrice > 0
-          ? '$' + (state.unitPrice * totalCount).toFixed(2)
-          : '$--.-- [SET PRICE]';
-
-      document.getElementById('stripe-sim-form').classList.remove('hidden');
-      document.getElementById('stripe-sim-success').classList.add('hidden');
+      document.getElementById('checkout-total-display').textContent = formatMoney(cartSubtotalCents() + cartShippingCents());
+      document.getElementById('checkout-error').classList.add('hidden');
+      document.getElementById('stripe-checkout-form').classList.remove('hidden');
+      document.getElementById('stripe-checkout-form').reset();
+      const submit = document.querySelector('#stripe-checkout-form button[type="submit"]');
+      submit.disabled = false;
+      submit.textContent = state.checkoutMode === 'test'
+        ? 'CONTINUE TO STRIPE TEST CHECKOUT'
+        : 'CONTINUE TO SECURE STRIPE CHECKOUT';
       const modal = document.getElementById('stripe-modal-backdrop');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1809,17 +1799,49 @@
       modal.classList.remove('flex');
     }
 
-    function handleSimulatedStripeSubmit(e) {
+    async function handleStripeCheckout(e) {
       e.preventDefault();
-      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      const summaryLines = state.cart
-        .map((i) => `${i.qty}× ${i.color} (${i.size})`)
-        .join(', ');
+      if (state.checkoutInProgress) return;
+      const errorBox = document.getElementById('checkout-error');
+      const submit = document.querySelector('#stripe-checkout-form button[type="submit"]');
+      if (!state.checkoutReady) {
+        errorBox.textContent = 'Secure checkout is unavailable until the Stripe mode, webhook secret, product variant map, and server settings are configured.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
 
-      document.getElementById('stripe-sim-form').classList.add('hidden');
-      document.getElementById('stripe-sim-success').classList.remove('hidden');
-      document.getElementById('stripe-success-summary').textContent =
-        `Simulated Stripe session recorded for ${totalCount} item(s): ${summaryLines}. Connect live Stripe & Printful webhooks to process real orders.`;
+      state.checkoutInProgress = true;
+      submit.disabled = true;
+      submit.textContent = 'CONNECTING TO STRIPE…';
+      errorBox.classList.add('hidden');
+      try {
+        const response = await fetch('/api/checkout', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            items: state.cart.map((item) => ({ size: item.size, quantity: item.qty })),
+            name: document.getElementById('checkout-name').value.trim(),
+            email: document.getElementById('checkout-email').value.trim(),
+            phone: document.getElementById('checkout-phone').value.trim(),
+            marketingConsent: document.getElementById('checkout-marketing-consent').checked
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Checkout could not be started.');
+        const checkoutUrl = new URL(result.url);
+        if (checkoutUrl.protocol !== 'https:' || checkoutUrl.hostname !== 'checkout.stripe.com') {
+          throw new Error('Stripe returned an unexpected checkout destination.');
+        }
+        window.location.assign(checkoutUrl.href);
+      } catch (error) {
+        errorBox.textContent = error.message || 'Secure checkout could not be started. Please try again.';
+        errorBox.classList.remove('hidden');
+        state.checkoutInProgress = false;
+        submit.disabled = false;
+        submit.textContent = state.checkoutMode === 'test'
+          ? 'CONTINUE TO STRIPE TEST CHECKOUT'
+          : 'CONTINUE TO SECURE STRIPE CHECKOUT';
+      }
     }
 
     /* -----------------------------------------------------------------------
@@ -1862,10 +1884,11 @@
           <td class="px-4 py-3">
             <button
               type="button"
+              ${state.availableSizes.includes(row.size) ? '' : 'disabled aria-disabled="true"'}
               onclick="selectSize('${row.size}'); scrollToPurchase();"
-              class="rounded border border-gold/40 px-2.5 py-1 font-mono text-[11px] text-gold transition hover:bg-gold hover:text-obsidian"
+              class="rounded border border-gold/40 px-2.5 py-1 font-mono text-[11px] text-gold transition hover:bg-gold hover:text-obsidian disabled:cursor-not-allowed disabled:opacity-40"
             >
-              PICK ${row.size}
+              ${state.availableSizes.includes(row.size) ? `PICK ${row.size}` : 'UNAVAILABLE'}
             </button>
           </td>
         </tr>
@@ -1913,33 +1936,37 @@
     }
 
     /* -----------------------------------------------------------------------
-       Reviews Empty State & Store Owner Preview Toggle
-       ----------------------------------------------------------------------- */
-    function toggleReviewPreviewMode() {
-      state.reviewPreviewEnabled = !state.reviewPreviewEnabled;
-      const emptyEl = document.getElementById('reviews-empty-state');
-      const previewEl = document.getElementById('reviews-preview-state');
-      const stateLabel = document.getElementById('review-preview-state');
-
-      emptyEl.classList.toggle('hidden', state.reviewPreviewEnabled);
-      previewEl.classList.toggle('hidden', !state.reviewPreviewEnabled);
-      stateLabel.textContent = state.reviewPreviewEnabled ? 'ON (LAYOUT PREVIEW)' : 'OFF (EMPTY STATE)';
-      stateLabel.className = state.reviewPreviewEnabled ? 'font-bold text-gold' : 'font-bold text-stone-400';
-    }
-
-    /* -----------------------------------------------------------------------
        Drop List Signup Form
        ----------------------------------------------------------------------- */
-    function handleDropSignup(e) {
+    async function handleDropSignup(e) {
       e.preventDefault();
-      const input = document.getElementById('drop-email');
+      const form = e.currentTarget;
       const conf = document.getElementById('drop-list-confirmation');
-      const email = input.value.trim();
-      if (!email) return;
-
-      conf.textContent = `REGISTERED // ${email} is logged for future Genius Retard drop alerts. Current active release: THOUSAND THINGS OVERSIZED TEE.`;
+      const emailInput = document.getElementById('drop-email');
+      const nameInput = document.getElementById('drop-name');
+      const consent = document.getElementById('drop-consent');
+      const button = e.currentTarget.querySelector('button[type="submit"]');
+      if (!consent.checked) return;
+      button.disabled = true;
+      button.textContent = 'REGISTERING…';
       conf.classList.remove('hidden');
-      input.value = '';
+      conf.textContent = 'Saving your opt-in…';
+      try {
+        const response = await fetch('/api/newsletter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: emailInput.value.trim(), name: nameInput.value.trim(), consent: consent.checked })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Signup could not be saved.');
+        conf.textContent = 'REGISTERED // You are on the Genius Retard drop dispatch list.';
+        form.reset();
+      } catch (error) {
+        conf.textContent = error.message || 'Signup could not be saved. Please try again.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'JOIN LIST';
+      }
     }
 
     /* -----------------------------------------------------------------------
@@ -1961,12 +1988,18 @@
 
     // Initial Render
     document.addEventListener('DOMContentLoaded', () => {
+      restoreCart();
       syncPriceDisplays();
       syncSelectionLabels();
       renderSizeGuideTable();
       updateFitRecommendation();
       renderCartDrawer();
       syncLoupeBackground();
+      loadStoreConfig();
+      if (new URLSearchParams(window.location.search).get('checkout') === 'cancelled') {
+        showPurchaseFeedback('CHECKOUT CANCELED // Your bag is still here if you want to try again.');
+        scrollToPurchase();
+      }
     });
   </script>
 </body>

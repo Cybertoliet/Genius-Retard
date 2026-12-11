@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#08080a">
+  <title>Email preferences · Genius Retard</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#2b2414 0,#08080a 58%);color:#f3f0e8;font:16px/1.6 Inter,system-ui,sans-serif}
+    main{width:min(100%,520px);padding:32px;border:1px solid #d4af3755;border-radius:18px;background:#111115}
+    .eyebrow{color:#d4af37;font:700 11px ui-monospace,monospace;letter-spacing:.2em}
+    h1{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif}p{color:#aaa69b}
+    button,a{display:inline-block;margin-top:12px;padding:12px 16px;border:0;border-radius:9px;background:#d4af37;color:#08080a;font:700 12px ui-monospace,monospace;letter-spacing:.1em;text-decoration:none;cursor:pointer}
+    .status{min-height:24px;color:#ebd075}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">GENIUS RETARD · EMAIL PREFERENCES</div>
+    <h1>Drop dispatch.</h1>
+    <p id="copy">Confirm below to stop future drop announcements. Order and shipping updates are not affected.</p>
+    <form id="unsubscribe-form"><button id="submit-button">UNSUBSCRIBE</button></form>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <a href="/" style="background:transparent;color:#ebd075">RETURN TO STOREFRONT</a>
+  </main>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const email = query.get('email') || '';
+    const token = query.get('token') || '';
+    const form = document.getElementById('unsubscribe-form');
+    const status = document.getElementById('status');
+    if (!email || !/^[a-f0-9]{64}$/i.test(token)) {
+      form.hidden = true;
+      status.textContent = 'This unsubscribe link is invalid.';
+    }
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('submit-button');
+      button.disabled = true;
+      status.textContent = 'Updating preferences…';
+      try {
+        const response = await fetch('/api/unsubscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, token })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Preferences could not be updated.');
+        form.hidden = true;
+        status.textContent = result.message;
+      } catch (error) {
+        status.textContent = error.message;
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
