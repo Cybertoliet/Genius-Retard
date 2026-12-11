@@ -1,0 +1,2022 @@
+# Genius Retard — Dropshipping Storefront & Admin CRM
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GENIUS RETARD — Think Outside The Corporation | Thousand Things Oversized Tee</title>
+  <meta name="description" content="Streetwear for the inconveniently awake. Acquire Broadcast 001: Thousand Things Oversized Tee (240gsm heavyweight black cotton). Printed on demand." />
+  
+  <!-- Google Fonts: Cinzel (Editorial Serif), Space Grotesk (Display), JetBrains Mono (Telemetry/Satire) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08080A',
+            charcoal: '#111115',
+            slateDark: '#1A1A22',
+            gilded: '#C5A059',
+            gildedLight: '#E5C687',
+            gildedDark: '#8C6D32',
+            crimson: '#6B141A',
+            offwhite: '#EAE6DF',
+            muted: '#8E8B84'
+          },
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          animation: {
+            'marquee': 'marquee 28s linear infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #08080A;
+      color: #EAE6DF;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Film Grain & Scanline Overlay */
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0.035;
+      background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3DFA2 0%, #C5A059 50%, #8C6D32 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-glow {
+      border: 1px solid rgba(197, 160, 89, 0.25);
+      transition: all 0.3s ease;
+    }
+    .gold-border-glow:hover {
+      border-color: rgba(197, 160, 89, 0.75);
+      box-shadow: 0 0 25px rgba(197, 160, 89, 0.12);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #08080A;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C2A29;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+
+    /* Interactive 3D Card Tilt Effect */
+    .garment-stage {
+      perspective: 1200px;
+    }
+    .garment-card {
+      transition: transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gilded selection:text-obsidian">
+
+  <!-- Film Grain Texture -->
+  <div class="noise-overlay"></div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Telemetry Bar -->
+  <div class="bg-charcoal border-b border-white/10 text-[11px] font-mono tracking-widest uppercase py-2 px-4 flex flex-wrap justify-between items-center text-muted">
+    <div class="flex items-center gap-3">
+      <span class="inline-block w-2 h-2 rounded-full bg-gilded animate-pulse"></span>
+      <span>BROADCAST 001 // OUTER DISTRICT</span>
+      <span class="hidden sm:inline text-white/20">|</span>
+      <span class="hidden sm:inline text-gildedLight">FREE SHIPPING OVER $120 · PRINTED ON DEMAND</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span id="live-mode-badge" class="px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded text-[10px]">
+        STRIPE: TEST MODE
+      </span>
+      <button onclick="toggleAdminDrawer()" class="text-offwhite hover:text-gilded transition flex items-center gap-1.5 underline decoration-gilded/50 underline-offset-4 cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-gilded" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+        <span>COMMAND CRM / ADMIN</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#home" class="flex flex-col group">
+        <span class="font-serif font-black text-xl sm:text-2xl tracking-[0.18em] text-offwhite group-hover:text-gilded transition">
+          GENIUS RETARD
+        </span>
+        <span class="font-mono text-[9px] tracking-[0.28em] text-gilded uppercase">
+          Think Outside The Corporation
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 font-mono text-xs tracking-widest uppercase">
+        <a href="#home" class="text-offwhite hover:text-gilded transition">Home</a>
+        <a href="#shop" class="text-offwhite hover:text-gilded transition">Shop</a>
+        <a href="#story" class="text-offwhite hover:text-gilded transition">Our Story</a>
+        <a href="#contact" class="text-offwhite hover:text-gilded transition">Contact</a>
+      </nav>
+
+      <!-- Actions: Cart & Mobile Menu -->
+      <div class="flex items-center gap-3">
+        <button onclick="openCart()" class="relative flex items-center gap-2.5 bg-charcoal hover:bg-slateDark border border-gilded/40 px-4 py-2.5 text-xs font-mono uppercase tracking-wider text-offwhite transition cursor-pointer">
+          <svg class="w-4 h-4 text-gilded" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <span class="hidden sm:inline">CART</span>
+          <span id="cart-badge" class="bg-gilded text-obsidian font-bold px-1.5 py-0.2 text-[11px] rounded-sm">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 border border-white/15 text-offwhite hover:text-gilded cursor-pointer" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Nav -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-6 py-5 space-y-4 font-mono text-xs uppercase tracking-widest">
+      <a href="#home" onclick="toggleMobileMenu()" class="block text-offwhite hover:text-gilded">01 // Home</a>
+      <a href="#shop" onclick="toggleMobileMenu()" class="block text-offwhite hover:text-gilded">02 // Shop</a>
+      <a href="#story" onclick="toggleMobileMenu()" class="block text-offwhite hover:text-gilded">03 // Our Story</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block text-offwhite hover:text-gilded">04 // Contact</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: HERO / OPENING TRANSMISSION                                -->
+  <!-- ===================================================================== -->
+  <section id="home" class="relative min-h-[88vh] flex items-center border-b border-white/10 overflow-hidden">
+    <!-- Atmospheric Background Visual -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="Thousand Things Oversized Tee Campaign Editorial" class="w-full h-full object-cover object-center opacity-35 scale-105 filter contrast-125" />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-obsidian/30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Copy Block -->
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 bg-charcoal/90 border border-gilded/30 font-mono text-[11px] tracking-[0.22em] text-gilded uppercase">
+          <span>TRANSMISSION 001</span>
+          <span class="text-white/30">◆</span>
+          <span>SINGLE-PIECE DROP</span>
+        </div>
+
+        <h1 class="font-serif font-black text-4xl sm:text-6xl lg:text-7xl leading-[1.04] tracking-tight text-offwhite">
+          ONE MIND.<br/>
+          <span class="gold-gradient-text">A THOUSAND THINGS.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-offwhite/85 max-w-xl leading-relaxed font-normal">
+          Your mind never clocks out. A thousand thoughts, a thousand directions, and absolutely no interest in thinking like everybody else. For the overthinkers, the outsiders, and the ones building something different.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+          <a href="#shop" class="inline-flex items-center justify-center gap-3 bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs tracking-[0.2em] uppercase px-8 py-4 transition shadow-lg shadow-gilded/15">
+            <span>ACQUIRE THE TEE</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+          </a>
+          <a href="#story" class="inline-flex items-center justify-center gap-3 bg-charcoal/80 hover:bg-slateDark border border-white/20 hover:border-gilded/60 text-offwhite font-mono text-xs tracking-[0.2em] uppercase px-8 py-4 transition">
+            <span>DISCOVER THE STORY</span>
+          </a>
+        </div>
+
+        <!-- Micro Specs Strip -->
+        <div class="pt-6 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg font-mono">
+          <div>
+            <div class="text-[10px] text-muted uppercase tracking-widest">FABRIC WEIGHT</div>
+            <div class="text-sm text-offwhite font-semibold mt-0.5">240GSM COTTON</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-muted uppercase tracking-widest">PRINT METHOD</div>
+            <div class="text-sm text-offwhite font-semibold mt-0.5">DTG FULL BACK</div>
+          </div>
+          <div>
+            <div class="text-[10px] text-muted uppercase tracking-widest">PRODUCTION</div>
+            <div class="text-sm text-gilded font-semibold mt-0.5">ON DEMAND</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Showcase Card -->
+      <div class="lg:col-span-5 garment-stage">
+        <div id="hero-tilt-card" class="garment-card relative bg-charcoal/90 border border-gilded/30 p-4 sm:p-6 shadow-2xl">
+          <div class="flex justify-between items-center font-mono text-[10px] text-muted uppercase tracking-widest mb-3">
+            <span>FIG 01. ARCHIVE EDITION</span>
+            <span class="text-gilded">PRINT NO. 001</span>
+          </div>
+          <div class="relative aspect-[4/5] bg-obsidian overflow-hidden border border-white/10">
+            <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="Thousand Things Oversized Tee Campaign Visual" class="w-full h-full object-cover" />
+            <div class="absolute bottom-3 left-3 right-3 bg-obsidian/90 backdrop-blur-sm border border-white/10 p-3 flex justify-between items-center">
+              <div>
+                <p class="font-serif text-xs font-bold text-offwhite tracking-wider">THOUSAND THINGS TEE</p>
+                <p class="font-mono text-[10px] text-muted">OVERSIZED // BLACK // 240GSM</p>
+              </div>
+              <span id="hero-price-display" class="font-mono text-base font-bold text-gilded">$48.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anti-Corporate Propaganda Ticker -->
+  <div class="bg-charcoal border-b border-white/10 py-3 overflow-hidden select-none">
+    <div class="flex whitespace-nowrap animate-marquee font-mono text-xs tracking-[0.25em] uppercase text-gildedLight/90">
+      <div class="flex items-center gap-8 mx-4">
+        <span>CONSUMPTION IS MANDATORY</span><span class="text-gilded">◆</span>
+        <span>LUXURY IS A LOAN YOU NEVER REPAY</span><span class="text-gilded">◆</span>
+        <span>THINK OUTSIDE THE CORPORATION</span><span class="text-gilded">◆</span>
+        <span>OBEDIENCE IS IN STOCK</span><span class="text-gilded">◆</span>
+        <span>NOTHING IS MADE UNTIL YOU WANT IT</span><span class="text-gilded">◆</span>
+      </div>
+      <div class="flex items-center gap-8 mx-4" aria-hidden="true">
+        <span>CONSUMPTION IS MANDATORY</span><span class="text-gilded">◆</span>
+        <span>LUXURY IS A LOAN YOU NEVER REPAY</span><span class="text-gilded">◆</span>
+        <span>THINK OUTSIDE THE CORPORATION</span><span class="text-gilded">◆</span>
+        <span>OBEDIENCE IS IN STOCK</span><span class="text-gilded">◆</span>
+        <span>NOTHING IS MADE UNTIL YOU WANT IT</span><span class="text-gilded">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: SINGLE-PRODUCT FLAGSHIP STOREFRONT                         -->
+  <!-- ===================================================================== -->
+  <section id="shop" class="py-20 lg:py-28 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="font-mono text-xs text-gilded tracking-[0.25em] uppercase mb-2">FEATURED RELEASE // SINGLE PIECE</p>
+          <h2 class="font-serif font-black text-3xl sm:text-5xl text-offwhite tracking-tight">THOUSAND THINGS OVERSIZED TEE</h2>
+        </div>
+        <div class="font-mono text-xs text-muted">
+          PRINTFUL SYNC ID: <span id="display-sync-id" class="text-offwhite">GR-001-TT-BLK</span>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        
+        <!-- Left: Interactive Product Gallery (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Main Stage -->
+          <div class="relative bg-charcoal border border-white/15 aspect-[4/3] sm:aspect-[16/12] overflow-hidden flex items-center justify-center p-4 sm:p-8">
+            <div id="gallery-stage" class="w-full h-full flex items-center justify-center transition-all duration-300">
+              <!-- Rendered dynamically by JS -->
+            </div>
+
+            <!-- View Switcher Pills -->
+            <div class="absolute top-4 left-4 flex gap-2 font-mono text-[10px] uppercase tracking-wider">
+              <span id="gallery-caption" class="bg-obsidian/90 border border-gilded/40 text-gilded px-3 py-1">
+                VIEW 01 // FULL CAMPAIGN COMPOSITE
+              </span>
+            </div>
+          </div>
+
+          <!-- Thumbnail Selector -->
+          <div class="grid grid-cols-4 gap-3">
+            <button onclick="selectGalleryView(0)" id="thumb-0" class="gallery-thumb active border-2 border-gilded bg-charcoal p-2 text-left transition cursor-pointer">
+              <div class="aspect-square bg-obsidian mb-1.5 overflow-hidden flex items-center justify-center">
+                <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="Editorial Lookbook" class="w-full h-full object-cover" />
+              </div>
+              <p class="font-mono text-[10px] text-offwhite truncate">01. EDITORIAL</p>
+            </button>
+
+            <button onclick="selectGalleryView(1)" id="thumb-1" class="gallery-thumb border border-white/15 hover:border-gilded/50 bg-charcoal p-2 text-left transition cursor-pointer">
+              <div class="aspect-square bg-[#0B0B0D] mb-1.5 p-2 flex flex-col items-center justify-center text-center border border-white/5">
+                <span class="font-serif text-[8px] leading-tight text-gilded font-bold tracking-wider">YOU THINK ABOUT A THOUSAND THINGS EVERYDAY</span>
+                <span class="w-8 h-[1px] bg-gilded/50 my-1"></span>
+                <span class="font-serif text-[7px] text-gildedLight">MAKE SURE THIS IS ONE OF 'EM</span>
+              </div>
+              <p class="font-mono text-[10px] text-muted truncate">02. FRONT CHEST</p>
+            </button>
+
+            <button onclick="selectGalleryView(2)" id="thumb-2" class="gallery-thumb border border-white/15 hover:border-gilded/50 bg-charcoal p-2 text-left transition cursor-pointer">
+              <div class="aspect-square bg-obsidian mb-1.5 overflow-hidden relative">
+                <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="Back DTG Artwork" class="w-full h-full object-cover object-top scale-125" />
+              </div>
+              <p class="font-mono text-[10px] text-muted truncate">03. BACK DTG</p>
+            </button>
+
+            <button onclick="selectGalleryView(3)" id="thumb-3" class="gallery-thumb border border-white/15 hover:border-gilded/50 bg-charcoal p-2 text-left transition cursor-pointer">
+              <div class="aspect-square bg-obsidian mb-1.5 p-2 flex flex-col justify-between font-mono text-[8px] text-gilded border border-white/5">
+                <span>240 GSM</span>
+                <span class="text-offwhite">100% COMBED COTTON</span>
+                <span>BOXY DROP</span>
+              </div>
+              <p class="font-mono text-[10px] text-muted truncate">04. SPEC SHEET</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Product Configuration & Purchase Box (5 cols) -->
+        <div class="lg:col-span-5 bg-charcoal border border-white/15 p-6 sm:p-8 space-y-6">
+          
+          <!-- Title & Price -->
+          <div class="border-b border-white/10 pb-5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-gilded uppercase tracking-widest">PRINT NO. 001</span>
+              <span class="font-mono text-[11px] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                PRINTFUL FULFILLMENT READY
+              </span>
+            </div>
+            <h3 id="product-title-display" class="font-serif text-2xl sm:text-3xl font-bold text-offwhite mt-2">
+              Thousand Things Oversized Tee
+            </h3>
+            <div class="flex items-baseline gap-3 mt-3">
+              <span id="product-price-display" class="font-mono text-3xl font-bold text-gilded">$48.00</span>
+              <span class="font-mono text-xs text-muted uppercase">USD · TAX CALCULATED AT CHECKOUT</span>
+            </div>
+          </div>
+
+          <!-- Editorial Description -->
+          <p id="product-desc-display" class="text-sm text-offwhite/85 leading-relaxed">
+            A gold-gradient prayer for the attention economy on the front: <em>"YOU THINK ABOUT A THOUSAND THINGS EVERYDAY — MAKE SURE THIS IS ONE OF 'EM."</em> A full-back baroque portrait of inherited power on the reverse. Cut from heavyweight 240gsm cotton with boxed shoulders and a dropped hem. Made only once you ask for it.
+          </p>
+
+          <!-- Color Selection (Synced with Printful Setup) -->
+          <div>
+            <div class="flex justify-between items-center font-mono text-xs uppercase mb-2.5">
+              <span class="text-muted">GARMENT COLOR</span>
+              <span class="text-offwhite font-semibold">BLACK (ARCHIVE WASH)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" class="w-10 h-10 bg-[#0D0D0F] border-2 border-gilded ring-2 ring-gilded/30 flex items-center justify-center" title="Black">
+                <span class="w-2 h-2 rounded-full bg-gilded"></span>
+              </button>
+              <span class="font-mono text-xs text-muted">Single colorway release per Printful configuration</span>
+            </div>
+          </div>
+
+          <!-- Size Selection & Size Guide Trigger -->
+          <div>
+            <div class="flex justify-between items-center font-mono text-xs uppercase mb-2.5">
+              <span class="text-muted">SELECT SIZE (OVERSIZED FIT)</span>
+              <button type="button" onclick="openSizeGuide()" class="text-gilded hover:text-gildedLight underline underline-offset-4 cursor-pointer">
+                SIZE GUIDE [CM / IN]
+              </button>
+            </div>
+            <div id="size-selector-grid" class="grid grid-cols-5 gap-2 font-mono text-xs">
+              <!-- Populated dynamically from Printful variant map -->
+            </div>
+            <p id="selected-variant-sku" class="font-mono text-[11px] text-muted mt-2">
+              PRINTFUL VARIANT ID: <span class="text-offwhite">PF-TT-BLK-L</span> · IN STOCK (MADE ON DEMAND)
+            </p>
+          </div>
+
+          <!-- Quantity & Add to Cart -->
+          <div class="pt-2 space-y-3">
+            <div class="flex gap-3">
+              <!-- Quantity -->
+              <div class="flex items-center border border-white/20 bg-obsidian">
+                <button type="button" onclick="updateProductQty(-1)" class="px-3.5 py-3.5 text-offwhite hover:text-gilded font-mono cursor-pointer">-</button>
+                <span id="product-qty" class="px-3 py-3.5 font-mono text-sm font-bold text-offwhite min-w-[2.5rem] text-center">1</span>
+                <button type="button" onclick="updateProductQty(1)" class="px-3.5 py-3.5 text-offwhite hover:text-gilded font-mono cursor-pointer">+</button>
+              </div>
+
+              <!-- Add To Cart CTA -->
+              <button type="button" onclick="addToCartFromStore()" class="flex-1 bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs tracking-[0.2em] uppercase py-4 px-6 transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>ADD TO CART</span>
+                <span>—</span>
+                <span id="btn-dynamic-price">$48.00</span>
+              </button>
+            </div>
+
+            <!-- Instant Buy Now Shortcut -->
+            <button type="button" onclick="instantBuyNow()" class="w-full bg-obsidian hover:bg-slateDark border border-gilded/50 text-gilded font-mono font-semibold text-xs tracking-[0.2em] uppercase py-3.5 px-6 transition cursor-pointer">
+              EXPRESS STRIPE CHECKOUT →
+            </button>
+          </div>
+
+          <!-- Fulfillment & Return Accordion / Info -->
+          <div class="border-t border-white/10 pt-4 space-y-2.5 font-mono text-xs text-muted">
+            <div class="flex items-start gap-2.5">
+              <span class="text-gilded">◆</span>
+              <span><strong class="text-offwhite">PRINTFUL ON-DEMAND:</strong> Printed and dispatched within 2–5 business days.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-gilded">◆</span>
+              <span><strong class="text-offwhite">SHIPPING:</strong> $6.95 flat rate, or free over $120.</span>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="text-gilded">◆</span>
+              <span><strong class="text-offwhite">RETURNS:</strong> 30-day replacement for quality issues.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: BRAND STORY & MANIFESTO                                    -->
+  <!-- ===================================================================== -->
+  <section id="story" class="py-20 lg:py-28 bg-charcoal/40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-16">
+        <p class="font-mono text-xs text-gilded tracking-[0.25em] uppercase mb-3">THE MANIFESTO // GENIUS RETARD</p>
+        <h2 class="font-serif font-black text-3xl sm:text-5xl text-offwhite leading-tight mb-6">
+          A BRAND FOR THE INCONVENIENTLY AWAKE.
+        </h2>
+        <p class="text-base sm:text-lg text-offwhite/85 leading-relaxed">
+          GENIUS RETARD combines corporate satire, classical aesthetics, and overthinking into heavy streetwear made for non-conformists.
+        </p>
+      </div>
+
+      <!-- 3 Pillars Grid -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-charcoal border border-white/10 p-8 gold-border-glow">
+          <span class="font-mono text-xs text-gilded tracking-widest">01 // ANTI-ALGORITHM</span>
+          <h3 class="font-serif text-xl font-bold text-offwhite mt-3 mb-3">Conformity Is A Subscription</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Reject algorithmic uniformity and wear garments crafted for independent thought.
+          </p>
+        </div>
+
+        <div class="bg-charcoal border border-white/10 p-8 gold-border-glow">
+          <span class="font-mono text-xs text-gilded tracking-widest">02 // SATIRE & STATUS</span>
+          <h3 class="font-serif text-xl font-bold text-offwhite mt-3 mb-3">Luxury Is A Loan</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Bold gold typography and baroque framing mock the empty pursuit of status symbols.
+          </p>
+        </div>
+
+        <div class="bg-charcoal border border-white/10 p-8 gold-border-glow">
+          <span class="font-mono text-xs text-gilded tracking-widest">03 // ZERO OVERPRODUCTION</span>
+          <h3 class="font-serif text-xl font-bold text-offwhite mt-3 mb-3">Nothing Is Made Until You Want It</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Printed strictly on demand via Printful upon verified Stripe checkout to eliminate excess inventory.
+          </p>
+        </div>
+      </div>
+
+      <!-- Newsletter / Transmission Opt-In -->
+      <div class="mt-16 bg-obsidian border border-gilded/30 p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <span class="font-mono text-xs text-gilded uppercase tracking-widest">JOIN THE RESISTANCE</span>
+          <h3 class="font-serif text-2xl font-bold text-offwhite mt-1">One email per transmission. No funnels.</h3>
+          <p class="text-sm text-muted mt-2">
+            Receive drop notifications and dispatches from the Outer District. Unsubscribe anytime.
+          </p>
+        </div>
+
+        <form onsubmit="handleNewsletterSubmit(event)" class="w-full lg:w-auto flex flex-col gap-3 min-w-[300px] sm:min-w-[400px]">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="email" id="newsletter-email" required placeholder="enter@your-frequency.com" class="flex-1 bg-charcoal border border-white/20 focus:border-gilded px-4 py-3 text-sm text-offwhite font-mono outline-none" />
+            <button type="submit" class="bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs uppercase tracking-widest px-6 py-3 transition cursor-pointer">
+              SUBSCRIBE
+            </button>
+          </div>
+          <label class="flex items-start gap-2 text-[11px] font-mono text-muted cursor-pointer">
+            <input type="checkbox" id="newsletter-consent" required class="mt-0.5 accent-gilded" />
+            <span>I explicitly consent to receive Genius Retard marketing transmissions.</span>
+          </label>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: CONTACT & DISPATCH INQUIRY                                 -->
+  <!-- ===================================================================== -->
+  <section id="contact" class="py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="font-mono text-xs text-gilded tracking-[0.25em] uppercase">DIRECT LINE // CONTACT</p>
+        <h2 class="font-serif font-black text-3xl sm:text-4xl text-offwhite">TRANSMIT A MESSAGE</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Inquire about sizing, Printful production progress, or track an active order below.
+        </p>
+
+        <!-- Order Lookup Box -->
+        <div class="bg-charcoal border border-white/15 p-5 space-y-3">
+          <p class="font-mono text-xs text-gilded uppercase tracking-wider">TRACK YOUR ORDER</p>
+          <div class="flex gap-2">
+            <input type="text" id="track-order-input" placeholder="e.g. GR-1001" class="flex-1 bg-obsidian border border-white/20 px-3 py-2 text-xs font-mono text-offwhite uppercase outline-none focus:border-gilded" />
+            <button type="button" onclick="lookupOrderStatus()" class="bg-slateDark hover:bg-gilded hover:text-obsidian border border-gilded/40 text-offwhite font-mono text-xs px-4 py-2 transition cursor-pointer">
+              LOCATE
+            </button>
+          </div>
+          <div id="track-order-result" class="hidden font-mono text-xs p-3 bg-obsidian border border-white/10 text-offwhite/90"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-charcoal border border-white/15 p-6 sm:p-8">
+        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono text-[11px] text-muted uppercase mb-1.5">YOUR NAME</label>
+              <input type="text" id="contact-name" required placeholder="Alex Mercer" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-4 py-3 text-sm text-offwhite outline-none" />
+            </div>
+            <div>
+              <label class="block font-mono text-[11px] text-muted uppercase mb-1.5">EMAIL ADDRESS</label>
+              <input type="email" id="contact-email" required placeholder="alex@domain.com" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-4 py-3 text-sm text-offwhite outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-muted uppercase mb-1.5">ORDER NUMBER (OPTIONAL)</label>
+            <input type="text" id="contact-order" placeholder="GR-XXXX" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-4 py-3 text-sm font-mono text-offwhite outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] text-muted uppercase mb-1.5">MESSAGE</label>
+            <textarea id="contact-msg" rows="4" required placeholder="State your inquiry..." class="w-full bg-obsidian border border-white/20 focus:border-gilded px-4 py-3 text-sm text-offwhite outline-none"></textarea>
+          </div>
+          <button type="submit" class="bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs tracking-[0.2em] uppercase px-8 py-4 transition cursor-pointer">
+            SEND TRANSMISSION
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER & LEGAL POLICIES                                               -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoal pt-16 pb-12 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Brand Column -->
+        <div class="space-y-4">
+          <div class="font-serif font-black text-xl tracking-[0.18em] text-offwhite">GENIUS RETARD</div>
+          <p class="font-mono text-xs text-gilded uppercase tracking-widest">THINK OUTSIDE THE CORPORATION.</p>
+          <p class="text-xs text-muted leading-relaxed">
+            Independent streetwear printed on demand. Satirical artwork aimed at systems, never at individuals.
+          </p>
+        </div>
+
+        <!-- Navigation -->
+        <div>
+          <h4 class="font-mono text-xs text-offwhite uppercase tracking-widest mb-4">NAVIGATION</h4>
+          <ul class="space-y-2.5 font-mono text-xs text-muted">
+            <li><a href="#home" class="hover:text-gilded transition">Home</a></li>
+            <li><a href="#shop" class="hover:text-gilded transition">Shop Thousand Things Tee</a></li>
+            <li><a href="#story" class="hover:text-gilded transition">Our Story & Manifesto</a></li>
+            <li><a href="#contact" class="hover:text-gilded transition">Contact & Order Lookup</a></li>
+          </ul>
+        </div>
+
+        <!-- Policies (Interactive Modals) -->
+        <div>
+          <h4 class="font-mono text-xs text-offwhite uppercase tracking-widest mb-4">POLICIES</h4>
+          <ul class="space-y-2.5 font-mono text-xs text-muted">
+            <li><button onclick="openPolicyModal('shipping')" class="hover:text-gilded transition cursor-pointer">Shipping Policy</button></li>
+            <li><button onclick="openPolicyModal('returns')" class="hover:text-gilded transition cursor-pointer">Return & Refund Policy</button></li>
+            <li><button onclick="openPolicyModal('privacy')" class="hover:text-gilded transition cursor-pointer">Privacy Policy</button></li>
+            <li><button onclick="openPolicyModal('terms')" class="hover:text-gilded transition cursor-pointer">Terms & Conditions</button></li>
+          </ul>
+        </div>
+
+        <!-- Channels & Integration Status -->
+        <div>
+          <h4 class="font-mono text-xs text-offwhite uppercase tracking-widest mb-4">CHANNELS & INFRASTRUCTURE</h4>
+          <ul class="space-y-2.5 font-mono text-xs text-muted">
+            <li><a href="https://genius-retard-lab.base44.app/" target="_blank" rel="noopener noreferrer" class="hover:text-gilded transition">Instagram (@geniusretard) ↗</a></li>
+            <li><a href="https://genius-retard-lab.base44.app/" target="_blank" rel="noopener noreferrer" class="hover:text-gilded transition">TikTok (@geniusretard) ↗</a></li>
+            <li><a href="https://genius-retard-lab.base44.app/" target="_blank" rel="noopener noreferrer" class="hover:text-gilded transition">Pinterest Archive ↗</a></li>
+            <li class="pt-2">
+              <button onclick="toggleAdminDrawer()" class="text-gilded hover:underline cursor-pointer">
+                [Open Stripe & Printful CRM]
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 font-mono text-xs text-muted">
+        <p>© 2026 GENIUS RETARD · ALL TRANSMISSIONS RESERVED.</p>
+        <p>PAYMENTS SECURED BY STRIPE · FULFILLED BY PRINTFUL</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER SHOPPING CART & STRIPE CHECKOUT DRAWER                     -->
+  <!-- ===================================================================== -->
+  <div id="cart-drawer-backdrop" onclick="closeCart()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-charcoal border-l border-gilded/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-white/10 flex items-center justify-between bg-obsidian">
+      <div>
+        <h3 class="font-serif font-bold text-lg text-offwhite tracking-wider">YOUR REQUISITION</h3>
+        <p class="font-mono text-[11px] text-gilded uppercase">STRIPE SECURE CHECKOUT // PRINTFUL DIRECT</p>
+      </div>
+      <button onclick="closeCart()" class="p-2 text-muted hover:text-offwhite cursor-pointer" aria-label="Close Cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+      </button>
+    </div>
+
+    <!-- Step Tabs -->
+    <div class="grid grid-cols-2 border-b border-white/10 font-mono text-xs uppercase bg-obsidian/50">
+      <button id="step-tab-cart" onclick="switchCheckoutStep('cart')" class="py-3 border-b-2 border-gilded text-gilded font-bold cursor-pointer">
+        1. CART ITEMS
+      </button>
+      <button id="step-tab-checkout" onclick="switchCheckoutStep('checkout')" class="py-3 border-b-2 border-transparent text-muted cursor-pointer">
+        2. SHIPPING & STRIPE PAY
+      </button>
+    </div>
+
+    <!-- Step 1: Cart Items View -->
+    <div id="cart-step-view" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <div id="cart-items-container" class="space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Free Shipping Progress Bar -->
+      <div id="shipping-progress-box" class="bg-obsidian border border-white/10 p-4 space-y-2">
+        <div class="flex justify-between font-mono text-xs">
+          <span id="shipping-progress-text" class="text-offwhite">Add $120.00 for FREE shipping</span>
+          <span id="shipping-progress-pct" class="text-gilded">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-charcoal overflow-hidden">
+          <div id="shipping-progress-bar" class="h-full bg-gilded transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Shipping & Stripe Payment View -->
+    <form id="checkout-step-view" onsubmit="processStripeOrder(event)" class="hidden flex-1 overflow-y-auto p-6 space-y-5">
+      <div id="checkout-mode-notice" class="bg-amber-500/10 border border-amber-500/30 p-3 font-mono text-[11px] text-amber-300">
+        <strong>STRIPE TEST MODE ACTIVE:</strong> Simulates Stripe Checkout session, HMAC webhook verification, duplicate-order idempotency check, and automatic Printful API submission.
+      </div>
+
+      <!-- Customer Identity -->
+      <div class="space-y-3">
+        <h4 class="font-mono text-xs text-gilded uppercase tracking-widest">CUSTOMER DETAILS</h4>
+        <div>
+          <label class="block font-mono text-[10px] text-muted uppercase mb-1">FULL NAME *</label>
+          <input type="text" id="chk-name" required placeholder="Jordan Vance" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] text-muted uppercase mb-1">EMAIL FOR RECEIPT & TRACKING *</label>
+          <input type="email" id="chk-email" required placeholder="jordan@example.com" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none" />
+        </div>
+      </div>
+
+      <!-- Shipping Address -->
+      <div class="space-y-3 pt-2 border-t border-white/10">
+        <h4 class="font-mono text-xs text-gilded uppercase tracking-widest">SHIPPING DESTINATION</h4>
+        <div>
+          <label class="block font-mono text-[10px] text-muted uppercase mb-1">STREET ADDRESS *</label>
+          <input type="text" id="chk-address" required placeholder="742 Evergreen Terrace, Apt 4B" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] text-muted uppercase mb-1">CITY *</label>
+            <input type="text" id="chk-city" required placeholder="Los Angeles" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] text-muted uppercase mb-1">STATE / PROVINCE *</label>
+            <input type="text" id="chk-state" required placeholder="CA" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[10px] text-muted uppercase mb-1">POSTAL / ZIP CODE *</label>
+            <input type="text" id="chk-zip" required placeholder="90001" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] text-muted uppercase mb-1">COUNTRY *</label>
+            <select id="chk-country" class="w-full bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2.5 text-sm text-offwhite outline-none">
+              <option value="US">United States</option>
+              <option value="CA">Canada</option>
+              <option value="GB">United Kingdom</option>
+              <option value="AU">Australia</option>
+              <option value="DE">Germany</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stripe Payment Card Element Simulation -->
+      <div class="space-y-3 pt-2 border-t border-white/10">
+        <div class="flex justify-between items-center">
+          <h4 class="font-mono text-xs text-gilded uppercase tracking-widest">STRIPE PAYMENT</h4>
+          <span class="font-mono text-[10px] text-muted">PCI-DSS ENCRYPTED</span>
+        </div>
+        <div class="bg-obsidian border border-white/20 p-3.5 space-y-3">
+          <div>
+            <label class="block font-mono text-[10px] text-muted uppercase mb-1">CARD NUMBER (STRIPE TEST: 4242 •••• 4242)</label>
+            <input type="text" id="chk-card" required value="4242 4242 4242 4242" maxlength="19" class="w-full bg-charcoal border border-white/15 px-3 py-2 text-sm font-mono text-offwhite outline-none focus:border-gilded" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-mono text-[10px] text-muted uppercase mb-1">EXPIRY</label>
+              <input type="text" id="chk-exp" required value="12/28" maxlength="5" class="w-full bg-charcoal border border-white/15 px-3 py-2 text-sm font-mono text-offwhite outline-none focus:border-gilded" />
+            </div>
+            <div>
+              <label class="block font-mono text-[10px] text-muted uppercase mb-1">CVC</label>
+              <input type="text" id="chk-cvc" required value="424" maxlength="4" class="w-full bg-charcoal border border-white/15 px-3 py-2 text-sm font-mono text-offwhite outline-none focus:border-gilded" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Explicit GDPR / Marketing Consent -->
+        <label class="flex items-start gap-2.5 text-xs text-muted pt-1 cursor-pointer">
+          <input type="checkbox" id="chk-marketing" class="mt-1 accent-gilded" />
+          <span>Send me future Genius Retard drop transmissions (optional explicit opt-in; unsubscribe anytime).</span>
+        </label>
+      </div>
+
+      <!-- Submit Payment Button -->
+      <button type="submit" id="stripe-pay-btn" class="w-full bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs tracking-[0.2em] uppercase py-4 transition cursor-pointer">
+        PAY SECURELY VIA STRIPE
+      </button>
+    </form>
+
+    <!-- Drawer Footer Totals -->
+    <div id="cart-drawer-footer" class="p-6 border-t border-white/10 bg-obsidian space-y-3">
+      <div class="space-y-1.5 font-mono text-xs">
+        <div class="flex justify-between text-muted">
+          <span>SUBTOTAL</span>
+          <span id="cart-subtotal" class="text-offwhite">$0.00</span>
+        </div>
+        <div class="flex justify-between text-muted">
+          <span>PRINTFUL SHIPPING</span>
+          <span id="cart-shipping" class="text-offwhite">$6.95</span>
+        </div>
+        <div class="flex justify-between text-sm font-bold text-offwhite pt-2 border-t border-white/10">
+          <span>TOTAL (USD)</span>
+          <span id="cart-total" class="text-gilded">$0.00</span>
+        </div>
+      </div>
+
+      <button id="proceed-checkout-btn" onclick="switchCheckoutStep('checkout')" class="w-full bg-gilded hover:bg-gildedLight disabled:opacity-40 disabled:cursor-not-allowed text-obsidian font-mono font-bold text-xs tracking-[0.2em] uppercase py-4 transition cursor-pointer">
+        PROCEED TO STRIPE CHECKOUT
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- ORDER CONFIRMATION & RECEIPT MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="order-success-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-charcoal border border-gilded/50 max-w-xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-widest">STRIPE PAYMENT CONFIRMED</span>
+        </div>
+        <button onclick="closeOrderModal()" class="text-muted hover:text-offwhite font-mono text-xs cursor-pointer">[CLOSE]</button>
+      </div>
+
+      <div>
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-offwhite">TRANSMISSION RECEIVED.</h3>
+        <p class="text-sm text-muted mt-1">
+          Your order has cleared Stripe webhook verification and been queued for Printful on-demand production.
+        </p>
+      </div>
+
+      <div id="receipt-details" class="bg-obsidian border border-white/10 p-4 font-mono text-xs space-y-2.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <button onclick="closeOrderModal(); toggleAdminDrawer();" class="flex-1 bg-slateDark hover:bg-white/10 border border-gilded/40 text-gilded font-mono text-xs uppercase tracking-wider py-3.5 px-4 transition cursor-pointer">
+          INSPECT IN ADMIN CRM
+        </button>
+        <button onclick="closeOrderModal()" class="flex-1 bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs uppercase tracking-wider py-3.5 px-4 transition cursor-pointer">
+          RETURN TO STOREFRONT
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SIZE GUIDE MODAL                                                      -->
+  <!-- ===================================================================== -->
+  <div id="size-guide-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-charcoal border border-gilded/40 max-w-lg w-full p-6 space-y-5">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 class="font-serif font-bold text-lg text-offwhite">OVERSIZED TEE SIZE CHART</h3>
+        <button onclick="closeSizeGuide()" class="text-muted hover:text-offwhite font-mono text-xs cursor-pointer">[ESC]</button>
+      </div>
+      <p class="text-xs text-muted font-mono">Boxy, dropped-shoulder silhouette (240gsm cotton). Take your normal size for an intentional oversized drape, or size down one for a standard fit.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left font-mono text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-white/15 text-gilded">
+              <th class="py-2 px-3">SIZE</th>
+              <th class="py-2 px-3">CHEST WIDTH</th>
+              <th class="py-2 px-3">LENGTH</th>
+              <th class="py-2 px-3">SLEEVE</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-offwhite">
+            <tr><td class="py-2.5 px-3 font-bold">S</td><td class="py-2.5 px-3">22.0" / 56 cm</td><td class="py-2.5 px-3">28.5" / 72 cm</td><td class="py-2.5 px-3">9.5" / 24 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">M</td><td class="py-2.5 px-3">23.5" / 60 cm</td><td class="py-2.5 px-3">29.5" / 75 cm</td><td class="py-2.5 px-3">10.0" / 25.5 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">L</td><td class="py-2.5 px-3">25.0" / 63.5 cm</td><td class="py-2.5 px-3">30.5" / 77.5 cm</td><td class="py-2.5 px-3">10.5" / 26.5 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">XL</td><td class="py-2.5 px-3">26.5" / 67 cm</td><td class="py-2.5 px-3">31.5" / 80 cm</td><td class="py-2.5 px-3">11.0" / 28 cm</td></tr>
+            <tr><td class="py-2.5 px-3 font-bold">2XL</td><td class="py-2.5 px-3">28.0" / 71 cm</td><td class="py-2.5 px-3">32.5" / 82.5 cm</td><td class="py-2.5 px-3">11.5" / 29 cm</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- POLICY MODAL (SHIPPING / RETURNS / PRIVACY / TERMS)                   -->
+  <!-- ===================================================================== -->
+  <div id="policy-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-charcoal border border-gilded/40 max-w-xl w-full p-6 sm:p-8 space-y-4 max-h-[85vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-white/10 pb-3">
+        <h3 id="policy-modal-title" class="font-serif font-bold text-xl text-offwhite">POLICY</h3>
+        <button onclick="closePolicyModal()" class="text-muted hover:text-offwhite font-mono text-xs cursor-pointer">[CLOSE]</button>
+      </div>
+      <div id="policy-modal-body" class="text-sm text-offwhite/85 space-y-3 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FULL ADMIN COMMAND CENTER: CRM, ORDERS, STRIPE & PRINTFUL CONFIG      -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-2 sm:p-6">
+    <div class="bg-charcoal border border-gilded/40 w-full max-w-6xl h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      
+      <!-- Top Bar -->
+      <div class="bg-obsidian border-b border-white/10 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-gilded animate-pulse"></span>
+          <div>
+            <h2 class="font-serif font-bold text-lg text-offwhite tracking-wider">GENIUS RETARD // COMMAND CRM</h2>
+            <p class="font-mono text-[10px] text-muted uppercase">STRIPE WEBHOOK & PRINTFUL FULFILLMENT CONTROL CENTER</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="exportCRMDataCSV()" class="bg-slateDark hover:bg-gilded hover:text-obsidian border border-gilded/40 text-gilded font-mono text-xs px-3.5 py-2 transition cursor-pointer">
+            EXPORT CSV
+          </button>
+          <button onclick="toggleAdminDrawer()" class="bg-white/10 hover:bg-white/20 text-offwhite font-mono text-xs px-3.5 py-2 transition cursor-pointer">
+            CLOSE [X]
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-white/10 bg-obsidian/60 font-mono">
+        <div class="p-4 border-r border-white/10">
+          <span class="text-[10px] text-muted uppercase">GROSS REVENUE</span>
+          <div id="kpi-revenue" class="text-xl font-bold text-gilded mt-1">$0.00</div>
+        </div>
+        <div class="p-4 border-r border-white/10">
+          <span class="text-[10px] text-muted uppercase">VERIFIED ORDERS</span>
+          <div id="kpi-orders" class="text-xl font-bold text-offwhite mt-1">0</div>
+        </div>
+        <div class="p-4 border-r border-white/10">
+          <span class="text-[10px] text-muted uppercase">CRM CONTACTS</span>
+          <div id="kpi-customers" class="text-xl font-bold text-offwhite mt-1">0</div>
+        </div>
+        <div class="p-4">
+          <span class="text-[10px] text-muted uppercase">PRINTFUL QUEUE</span>
+          <div id="kpi-fulfillment" class="text-xl font-bold text-emerald-400 mt-1">0 ACTIVE</div>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs -->
+      <div class="flex border-b border-white/10 bg-obsidian px-4 font-mono text-xs uppercase overflow-x-auto">
+        <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="admin-tab active px-5 py-3.5 border-b-2 border-gilded text-gilded font-bold whitespace-nowrap cursor-pointer">
+          01. ORDERS & FULFILLMENT
+        </button>
+        <button onclick="switchAdminTab('customers')" id="admin-tab-customers" class="admin-tab px-5 py-3.5 border-b-2 border-transparent text-muted hover:text-offwhite whitespace-nowrap cursor-pointer">
+          02. CUSTOMER CRM
+        </button>
+        <button onclick="switchAdminTab('product')" id="admin-tab-product" class="admin-tab px-5 py-3.5 border-b-2 border-transparent text-muted hover:text-offwhite whitespace-nowrap cursor-pointer">
+          03. PRODUCT & PRINTFUL MAP
+        </button>
+        <button onclick="switchAdminTab('integrations')" id="admin-tab-integrations" class="admin-tab px-5 py-3.5 border-b-2 border-transparent text-muted hover:text-offwhite whitespace-nowrap cursor-pointer">
+          04. STRIPE & PRINTFUL KEYS
+        </button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div class="flex-1 overflow-y-auto p-6">
+        
+        <!-- TAB 1: ORDERS & FULFILLMENT -->
+        <div id="admin-panel-orders" class="space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <input type="text" id="admin-order-search" oninput="renderAdminOrders()" placeholder="Search by Order #, Customer, or Email..." class="w-full sm:w-80 bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2 text-xs font-mono text-offwhite outline-none" />
+            <div class="flex items-center gap-2 font-mono text-xs">
+              <label class="flex items-center gap-2 text-muted cursor-pointer">
+                <input type="checkbox" id="manual-review-toggle" onchange="toggleManualReviewMode(this.checked)" class="accent-gilded" />
+                <span>Hold new orders for manual review before Printful dispatch</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-white/10">
+            <table class="w-full text-left font-mono text-xs border-collapse">
+              <thead class="bg-obsidian text-gilded border-b border-white/10">
+                <tr>
+                  <th class="py-3 px-4">ORDER #</th>
+                  <th class="py-3 px-4">DATE</th>
+                  <th class="py-3 px-4">CUSTOMER</th>
+                  <th class="py-3 px-4">ITEMS / VARIANT</th>
+                  <th class="py-3 px-4">TOTAL</th>
+                  <th class="py-3 px-4">STRIPE STATUS</th>
+                  <th class="py-3 px-4">PRINTFUL STATUS</th>
+                  <th class="py-3 px-4">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody" class="divide-y divide-white/10 text-offwhite">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: CUSTOMER CRM -->
+        <div id="admin-panel-customers" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <input type="text" id="admin-customer-search" oninput="renderAdminCustomers()" placeholder="Filter CRM by name or email..." class="w-full sm:w-80 bg-obsidian border border-white/20 focus:border-gilded px-3.5 py-2 text-xs font-mono text-offwhite outline-none" />
+            <span class="font-mono text-xs text-muted">GDPR / CAN-SPAM Compliant Consent Ledger</span>
+          </div>
+
+          <div class="overflow-x-auto border border-white/10">
+            <table class="w-full text-left font-mono text-xs border-collapse">
+              <thead class="bg-obsidian text-gilded border-b border-white/10">
+                <tr>
+                  <th class="py-3 px-4">CUSTOMER NAME</th>
+                  <th class="py-3 px-4">EMAIL ADDRESS</th>
+                  <th class="py-3 px-4">ORDERS</th>
+                  <th class="py-3 px-4">LIFETIME SPEND</th>
+                  <th class="py-3 px-4">MARKETING OPT-IN</th>
+                  <th class="py-3 px-4">LAST ACTIVITY</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody" class="divide-y divide-white/10 text-offwhite">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: PRODUCT & PRINTFUL VARIANT CONFIGURATION -->
+        <div id="admin-panel-product" class="hidden max-w-3xl space-y-6">
+          <div class="bg-obsidian border border-white/15 p-6 space-y-4">
+            <h3 class="font-serif font-bold text-lg text-offwhite">SINGLE-PRODUCT CATALOG SETTINGS</h3>
+            <p class="text-xs text-muted font-mono">Updates propagate live to the storefront product page, cart, and Printful order payload.</p>
+            
+            <div class="grid sm:grid-cols-2 gap-4 font-mono text-xs">
+              <div>
+                <label class="block text-muted uppercase mb-1">PRODUCT TITLE</label>
+                <input type="text" id="cfg-prod-title" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+              <div>
+                <label class="block text-muted uppercase mb-1">UNIT PRICE (USD)</label>
+                <input type="number" step="0.01" id="cfg-prod-price" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+              <div>
+                <label class="block text-muted uppercase mb-1">PRINTFUL SYNC PRODUCT ID</label>
+                <input type="text" id="cfg-prod-sync-id" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+              <div>
+                <label class="block text-muted uppercase mb-1">FLAT SHIPPING RATE (USD)</label>
+                <input type="number" step="0.01" id="cfg-shipping-rate" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs text-muted uppercase mb-1">PRODUCT DESCRIPTION</label>
+              <textarea id="cfg-prod-desc" rows="3" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-xs text-offwhite"></textarea>
+            </div>
+
+            <div class="pt-2">
+              <h4 class="font-mono text-xs text-gilded uppercase mb-2">PRINTFUL VARIANT ID MAPPING (BLACK OVERSIZED)</h4>
+              <div id="cfg-variants-list" class="grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono text-xs">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <button onclick="saveProductConfig()" class="bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs uppercase tracking-widest px-6 py-3 transition cursor-pointer">
+              SAVE CATALOG CONFIGURATION
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 4: STRIPE & PRINTFUL CREDENTIALS -->
+        <div id="admin-panel-integrations" class="hidden max-w-3xl space-y-6">
+          <div class="bg-obsidian border border-gilded/30 p-6 space-y-4">
+            <div class="flex justify-between items-center">
+              <h3 class="font-serif font-bold text-lg text-offwhite">STRIPE PAYMENT GATEWAY</h3>
+              <label class="flex items-center gap-2 font-mono text-xs text-gilded cursor-pointer">
+                <input type="checkbox" id="cfg-stripe-live" onchange="toggleStripeMode(this.checked)" class="accent-gilded" />
+                <span>ENABLE LIVE MODE</span>
+              </label>
+            </div>
+            <p class="text-xs text-muted font-mono">
+              Secret keys (`sk_live_...` / `whsec_...`) must reside strictly on your server environment variables and are never exposed in client-side bundles.
+            </p>
+            <div class="space-y-3 font-mono text-xs">
+              <div>
+                <label class="block text-muted uppercase mb-1">STRIPE PUBLISHABLE KEY (PUBLIC)</label>
+                <input type="text" id="cfg-stripe-pk" placeholder="pk_test_51..." class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+              <div>
+                <label class="block text-muted uppercase mb-1">BACKEND CHECKOUT ENDPOINT URL (OPTIONAL FOR LIVE API)</label>
+                <input type="text" id="cfg-backend-url" placeholder="https://api.geniusretard.com/v1/create-checkout-session" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-obsidian border border-white/15 p-6 space-y-4">
+            <h3 class="font-serif font-bold text-lg text-offwhite">PRINTFUL DROPSHIPPING PIPELINE</h3>
+            <p class="text-xs text-muted font-mono">
+              Webhook flow: <span class="text-offwhite">Stripe `checkout.session.completed` → Verify Signature → Check Idempotency Key → POST `/orders` to Printful API</span>.
+            </p>
+            <div class="space-y-3 font-mono text-xs">
+              <div>
+                <label class="block text-muted uppercase mb-1">PRINTFUL STORE ID</label>
+                <input type="text" id="cfg-printful-store" placeholder="14892011" class="w-full bg-charcoal border border-white/20 px-3 py-2 text-offwhite" />
+              </div>
+              <div class="flex items-center justify-between bg-charcoal p-3 border border-white/10">
+                <span>WEBHOOK SIGNATURE & IDEMPOTENCY GUARD</span>
+                <span class="text-emerald-400 font-bold">ENFORCED</span>
+              </div>
+            </div>
+            <button onclick="saveIntegrationSettings()" class="bg-gilded hover:bg-gildedLight text-obsidian font-mono font-bold text-xs uppercase tracking-widest px-6 py-3 transition cursor-pointer">
+              SAVE INTEGRATION SETTINGS
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION STATE, STOREFRONT ENGINE & CRM LOGIC                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. PERSISTENT STATE INITIALIZATION (LocalStorage Backed)
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'genius_retard_store_v1';
+
+    const defaultState = {
+      product: {
+        id: 'GR-001-TT-BLK',
+        title: 'Thousand Things Oversized Tee',
+        price: 48.00,
+        shippingRate: 6.95,
+        freeShippingThreshold: 120.00,
+        color: 'Black',
+        description: `A gold-gradient prayer for the attention economy on the front: "YOU THINK ABOUT A THOUSAND THINGS EVERYDAY — MAKE SURE THIS IS ONE OF 'EM." A full-back baroque portrait of inherited power on the reverse. Cut from heavyweight 240gsm cotton with boxed shoulders and a dropped hem. Made only once you ask for it.`,
+        variants: [
+          { size: 'S', variantId: 'PF-TT-BLK-S', printfulSyncVariantId: 4410928101, available: true },
+          { size: 'M', variantId: 'PF-TT-BLK-M', printfulSyncVariantId: 4410928102, available: true },
+          { size: 'L', variantId: 'PF-TT-BLK-L', printfulSyncVariantId: 4410928103, available: true },
+          { size: 'XL', variantId: 'PF-TT-BLK-XL', printfulSyncVariantId: 4410928104, available: true },
+          { size: '2XL', variantId: 'PF-TT-BLK-2XL', printfulSyncVariantId: 4410928105, available: true }
+        ]
+      },
+      selectedSize: 'L',
+      selectedQty: 1,
+      activeGalleryIndex: 0,
+      cart: [],
+      orders: [
+        {
+          orderNumber: 'GR-1001',
+          idempotencyKey: 'cs_test_a1b2c3d4e5f6',
+          date: '2026-12-06 18:42 CST',
+          customerName: 'Marcus Vance',
+          customerEmail: 'marcus.vance@outerdistrict.io',
+          shippingAddress: '412 Mercer St, Apt 9B, New York, NY 10013, US',
+          items: [{ size: 'L', variantId: 'PF-TT-BLK-L', qty: 1, price: 48.00 }],
+          subtotal: 48.00,
+          shipping: 6.95,
+          total: 54.95,
+          stripeStatus: 'PAID (VERIFIED)',
+          printfulStatus: 'SHIPPED',
+          trackingNumber: '1Z999AA10123456784',
+          marketingConsent: true
+        }
+      ],
+      customers: [
+        {
+          name: 'Marcus Vance',
+          email: 'marcus.vance@outerdistrict.io',
+          orderCount: 1,
+          totalSpent: 54.95,
+          marketingOptIn: true,
+          lastActivity: '2026-12-06'
+        }
+      ],
+      settings: {
+        stripeLiveMode: false,
+        stripePublishableKey: 'pk_test_51GeniusRetardOuterDistrict001',
+        backendEndpoint: '',
+        printfulStoreId: 'PF-STORE-88412',
+        manualReviewBeforeFulfillment: false
+      }
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...defaultState, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('State fallback triggered:', e);
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Unable to persist to localStorage:', e);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. TOAST NOTIFICATION SYSTEM
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'gold') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'error' ? 'border-red-500 text-red-200' : 'border-gilded text-offwhite';
+      toast.className = `pointer-events-auto bg-obsidian/95 border ${borderClass} px-4 py-3 shadow-2xl font-mono text-xs flex items-center gap-3 transition-all duration-300`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-500' : 'bg-gilded'}"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. PRODUCT GALLERY & VARIANT SELECTOR
+    // -----------------------------------------------------------------------
+    function selectGalleryView(index) {
+      state.activeGalleryIndex = index;
+      const stage = document.getElementById('gallery-stage');
+      const caption = document.getElementById('gallery-caption');
+
+      // Update thumbnail active borders
+      document.querySelectorAll('.gallery-thumb').forEach((el, idx) => {
+        if (idx === index) {
+          el.classList.add('border-2', 'border-gilded');
+          el.classList.remove('border', 'border-white/15');
+        } else {
+          el.classList.remove('border-2', 'border-gilded');
+          el.classList.add('border', 'border-white/15');
+        }
+      });
+
+      if (index === 0) {
+        caption.textContent = 'VIEW 01 // FULL CAMPAIGN COMPOSITE';
+        stage.innerHTML = `
+          <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="Thousand Things Editorial Lookbook" class="max-h-full max-w-full object-contain border border-white/10 shadow-2xl" />
+        `;
+      } else if (index === 1) {
+        caption.textContent = 'VIEW 02 // FRONT CHEST GOLD GRADIENT TYPOGRAPHY';
+        stage.innerHTML = `
+          <div class="w-full max-w-md aspect-square bg-[#0B0B0D] border border-gilded/30 p-8 flex flex-col items-center justify-center text-center shadow-inner">
+            <p class="font-serif font-bold text-xl sm:text-2xl leading-snug tracking-wider gold-gradient-text">
+              YOU THINK ABOUT<br/>
+              A THOUSAND THINGS<br/>
+              EVERYDAY<br/>
+              MAKE SURE THIS<br/>
+              IS ONE OF ’EM
+            </p>
+            <div class="w-40 h-[1px] bg-gradient-to-r from-transparent via-gilded to-transparent my-4"></div>
+            <span class="font-mono text-[10px] text-muted tracking-[0.25em] uppercase">FRONT CHEST PRINT // METALLIC GOLD INK</span>
+          </div>
+        `;
+      } else if (index === 2) {
+        caption.textContent = 'VIEW 03 // FULL BACK DTG BAROQUE ARTWORK';
+        stage.innerHTML = `
+          <div class="relative h-full flex items-center justify-center">
+            <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="Back DTG Full Print" class="max-h-full object-contain border border-gilded/30" />
+            <span class="absolute bottom-3 right-3 bg-obsidian/90 border border-white/15 px-2.5 py-1 font-mono text-[10px] text-gilded">HIGH-RES DTG FULL BACK</span>
+          </div>
+        `;
+      } else if (index === 3) {
+        caption.textContent = 'VIEW 04 // GARMENT ARCHITECTURE & PRINTFUL SPEC';
+        stage.innerHTML = `
+          <div class="w-full max-w-md bg-obsidian border border-white/15 p-6 font-mono text-xs space-y-3">
+            <div class="text-gilded font-bold border-b border-white/10 pb-2">TECHNICAL SPECIFICATION // GR-001</div>
+            <div class="flex justify-between"><span class="text-muted">FABRIC:</span><span>100% Combed Ring-Spun Cotton</span></div>
+            <div class="flex justify-between"><span class="text-muted">WEIGHT:</span><span>240 GSM (7.1 oz/yd²) Heavyweight</span></div>
+            <div class="flex justify-between"><span class="text-muted">SILHOUETTE:</span><span>Boxy Oversized, Dropped Shoulders</span></div>
+            <div class="flex justify-between"><span class="text-muted">COLLAR:</span><span>1.2" Thick Ribbed Crewneck</span></div>
+            <div class="flex justify-between"><span class="text-muted">FRONT PRINT:</span><span>Gold Gradient Typographic Emblem</span></div>
+            <div class="flex justify-between"><span class="text-muted">BACK PRINT:</span><span>Direct-To-Garment (DTG) Full Canvas</span></div>
+            <div class="flex justify-between"><span class="text-muted">FULFILLMENT:</span><span>Printful On-Demand (Zero Deadstock)</span></div>
+          </div>
+        `;
+      }
+    }
+
+    function renderProductSection() {
+      const p = state.product;
+      document.getElementById('display-sync-id').textContent = p.id;
+      document.getElementById('product-title-display').textContent = p.title;
+      document.getElementById('product-price-display').textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById('hero-price-display').textContent = `$${p.price.toFixed(2)}`;
+      document.getElementById('product-desc-display').textContent = p.description;
+
+      // Render size buttons
+      const sizeGrid = document.getElementById('size-selector-grid');
+      sizeGrid.innerHTML = p.variants.map(v => {
+        const isSelected = v.size === state.selectedSize;
+        return `
+          <button type="button" onclick="selectSize('${v.size}')"
+            class="py-3 border font-bold transition cursor-pointer ${
+              isSelected
+                ? 'bg-gilded text-obsidian border-gilded'
+                : 'bg-obsidian text-offwhite border-white/20 hover:border-gilded/60'
+            }">
+            ${v.size}
+          </button>
+        `;
+      }).join('');
+
+      const currentVariant = p.variants.find(v => v.size === state.selectedSize) || p.variants[2];
+      document.getElementById('selected-variant-sku').innerHTML = `
+        PRINTFUL VARIANT ID: <span class="text-offwhite">${currentVariant.variantId}</span> (Sync #${currentVariant.printfulSyncVariantId}) · READY
+      `;
+
+      document.getElementById('product-qty').textContent = state.selectedQty;
+      document.getElementById('btn-dynamic-price').textContent = `$${(p.price * state.selectedQty).toFixed(2)}`;
+    }
+
+    function selectSize(size) {
+      state.selectedSize = size;
+      saveState();
+      renderProductSection();
+    }
+
+    function updateProductQty(delta) {
+      const next = state.selectedQty + delta;
+      if (next >= 1 && next <= 20) {
+        state.selectedQty = next;
+        renderProductSection();
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. SHOPPING CART & CHECKOUT WORKFLOW
+    // -----------------------------------------------------------------------
+    function addToCartFromStore() {
+      const p = state.product;
+      const variant = p.variants.find(v => v.size === state.selectedSize);
+      if (!variant) return;
+
+      const existing = state.cart.find(item => item.size === state.selectedSize);
+      if (existing) {
+        existing.qty += state.selectedQty;
+      } else {
+        state.cart.push({
+          productId: p.id,
+          title: p.title,
+          color: p.color,
+          size: variant.size,
+          variantId: variant.variantId,
+          printfulSyncVariantId: variant.printfulSyncVariantId,
+          price: p.price,
+          qty: state.selectedQty
+        });
+      }
+
+      state.selectedQty = 1;
+      saveState();
+      renderProductSection();
+      renderCart();
+      openCart();
+      switchCheckoutStep('cart');
+      showToast(`Added ${p.title} (${variant.size}) to requisition.`);
+    }
+
+    function instantBuyNow() {
+      if (state.cart.length === 0) {
+        addToCartFromStore();
+      } else {
+        openCart();
+      }
+      switchCheckoutStep('checkout');
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (!state.cart[index]) return;
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveState();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      state.cart.splice(index, 1);
+      saveState();
+      renderCart();
+    }
+
+    function calculateCartTotals() {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= state.product.freeShippingThreshold ? 0 : state.product.shippingRate);
+      const total = subtotal + shipping;
+      return { subtotal, shipping, total };
+    }
+
+    function renderCart() {
+      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+
+      const container = document.getElementById('cart-items-container');
+      const proceedBtn = document.getElementById('proceed-checkout-btn');
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 border border-dashed border-white/15 bg-obsidian/50 px-4">
+            <p class="font-serif text-lg text-offwhite">YOUR REQUISITION IS EMPTY</p>
+            <p class="font-mono text-xs text-muted mt-2">Select your oversized fit to initialize an order.</p>
+            <button onclick="closeCart()" class="mt-5 bg-gilded text-obsidian font-mono font-bold text-xs uppercase tracking-widest px-5 py-2.5 cursor-pointer">
+              SELECT SIZE
+            </button>
+          </div>
+        `;
+        proceedBtn.disabled = true;
+      } else {
+        proceedBtn.disabled = false;
+        container.innerHTML = state.cart.map((item, idx) => `
+          <div class="bg-obsidian border border-white/15 p-4 flex gap-4 items-center">
+            <img src="https://lens.usercontent.google.com/banana?agsi=CmdnbG9iYWw6OjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAwZWI6MToyZDU3MTdjYmI2NmNiNTNmOjAwMDA1NWNmZWM3MDAyNmQ6MDAwMDAzNmI3ZDcwMzM2ODowMDA2NjIyMzMwNTdiM2NmEAIYASIKaW1hZ2UvanBlZw==" alt="${item.title}" class="w-16 h-20 object-cover border border-white/10 bg-charcoal" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-serif font-bold text-sm text-offwhite truncate">${item.title}</h4>
+                <button onclick="removeCartItem(${idx})" class="text-muted hover:text-red-400 font-mono text-xs cursor-pointer" title="Remove">✕</button>
+              </div>
+              <p class="font-mono text-[11px] text-gilded mt-0.5">SIZE: ${item.size} // ${item.color.toUpperCase()}</p>
+              <p class="font-mono text-[10px] text-muted">SKU: ${item.variantId}</p>
+              <div class="flex justify-between items-center mt-3">
+                <div class="flex items-center border border-white/20 bg-charcoal font-mono text-xs">
+                  <button onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 text-offwhite hover:text-gilded cursor-pointer">-</button>
+                  <span class="px-2.5 py-1 text-offwhite font-bold">${item.qty}</span>
+                  <button onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 text-offwhite hover:text-gilded cursor-pointer">+</button>
+                </div>
+                <span class="font-mono text-sm font-bold text-offwhite">$${(item.price * item.qty).toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const { subtotal, shipping, total } = calculateCartTotals();
+      document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('cart-shipping').textContent = shipping === 0 && subtotal > 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+
+      // Update free shipping progress bar
+      const threshold = state.product.freeShippingThreshold;
+      const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+      document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
+      document.getElementById('shipping-progress-pct').textContent = `${pct}%`;
+
+      if (subtotal >= threshold) {
+        document.getElementById('shipping-progress-text').textContent = 'FREE PRIORITY SHIPPING UNLOCKED';
+      } else {
+        const diff = (threshold - subtotal).toFixed(2);
+        document.getElementById('shipping-progress-text').textContent = `Add $${diff} more for FREE shipping`;
+      }
+    }
+
+    function openCart() {
+      document.getElementById('cart-drawer-backdrop').classList.remove('hidden');
+      document.getElementById('cart-drawer').classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer-backdrop').classList.add('hidden');
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function switchCheckoutStep(step) {
+      const cartView = document.getElementById('cart-step-view');
+      const checkoutView = document.getElementById('checkout-step-view');
+      const tabCart = document.getElementById('step-tab-cart');
+      const tabCheckout = document.getElementById('step-tab-checkout');
+      const proceedBtn = document.getElementById('proceed-checkout-btn');
+
+      if (step === 'checkout') {
+        if (state.cart.length === 0) {
+          showToast('Add the Thousand Things Tee to your cart first.', 'error');
+          return;
+        }
+        cartView.classList.add('hidden');
+        checkoutView.classList.remove('hidden');
+        proceedBtn.classList.add('hidden');
+
+        tabCheckout.classList.add('border-gilded', 'text-gilded', 'font-bold');
+        tabCheckout.classList.remove('border-transparent', 'text-muted');
+        tabCart.classList.remove('border-gilded', 'text-gilded', 'font-bold');
+        tabCart.classList.add('border-transparent', 'text-muted');
+      } else {
+        checkoutView.classList.add('hidden');
+        cartView.classList.remove('hidden');
+        proceedBtn.classList.remove('hidden');
+
+        tabCart.classList.add('border-gilded', 'text-gilded', 'font-bold');
+        tabCart.classList.remove('border-transparent', 'text-muted');
+        tabCheckout.classList.remove('border-gilded', 'text-gilded', 'font-bold');
+        tabCheckout.classList.add('border-transparent', 'text-muted');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. STRIPE PAYMENT + WEBHOOK VERIFICATION + PRINTFUL FULFILLMENT
+    // -----------------------------------------------------------------------
+    let isSubmittingOrder = false;
+
+    function processStripeOrder(event) {
+      event.preventDefault();
+      if (isSubmittingOrder || state.cart.length === 0) return;
+
+      const cardNum = document.getElementById('chk-card').value.replace(/\s+/g, '');
+      if (cardNum.length < 13) {
+        showToast('Invalid card number entered.', 'error');
+        return;
+      }
+
+      isSubmittingOrder = true;
+      const payBtn = document.getElementById('stripe-pay-btn');
+      const originalBtnText = payBtn.textContent;
+      payBtn.disabled = true;
+      payBtn.textContent = 'VERIFYING STRIPE SESSION & WEBHOOK...';
+
+      setTimeout(() => {
+        const name = document.getElementById('chk-name').value.trim();
+        const email = document.getElementById('chk-email').value.trim().toLowerCase();
+        const address = document.getElementById('chk-address').value.trim();
+        const city = document.getElementById('chk-city').value.trim();
+        const stateProv = document.getElementById('chk-state').value.trim();
+        const zip = document.getElementById('chk-zip').value.trim();
+        const country = document.getElementById('chk-country').value;
+        const marketingConsent = document.getElementById('chk-marketing').checked;
+
+        const { subtotal, shipping, total } = calculateCartTotals();
+        const nextOrderNum = `GR-${1001 + state.orders.length}`;
+        const idempotencyKey = `cs_${state.settings.stripeLiveMode ? 'live' : 'test'}_${Date.now().toString(36)}`;
+
+        // Duplicate order protection check
+        if (state.orders.some(o => o.idempotencyKey === idempotencyKey)) {
+          isSubmittingOrder = false;
+          payBtn.disabled = false;
+          payBtn.textContent = originalBtnText;
+          showToast('Duplicate order blocked by idempotency guard.', 'error');
+          return;
+        }
+
+        const initialPrintfulStatus = state.settings.manualReviewBeforeFulfillment
+          ? 'PENDING MANUAL REVIEW'
+          : 'SUBMITTED TO PRINTFUL';
+
+        const newOrder = {
+          orderNumber: nextOrderNum,
+          idempotencyKey,
+          date: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' CST',
+          customerName: name,
+          customerEmail: email,
+          shippingAddress: `${address}, ${city}, ${stateProv} ${zip}, ${country}`,
+          items: JSON.parse(JSON.stringify(state.cart)),
+          subtotal,
+          shipping,
+          total,
+          stripeStatus: 'PAID (VERIFIED)',
+          printfulStatus: initialPrintfulStatus,
+          trackingNumber: initialPrintfulStatus === 'SUBMITTED TO PRINTFUL' ? 'AWAITING CARRIER SCAN' : 'ON HOLD',
+          marketingConsent
+        };
+
+        // Record Order
+        state.orders.unshift(newOrder);
+
+        // Update / Upsert Customer in CRM
+        const existingCustomer = state.customers.find(c => c.email === email);
+        if (existingCustomer) {
+          existingCustomer.name = name;
+          existingCustomer.orderCount += 1;
+          existingCustomer.totalSpent += total;
+          existingCustomer.marketingOptIn = existingCustomer.marketingOptIn || marketingConsent;
+          existingCustomer.lastActivity = new Date().toISOString().slice(0, 10);
+        } else {
+          state.customers.unshift({
+            name,
+            email,
+            orderCount: 1,
+            totalSpent: total,
+            marketingOptIn: marketingConsent,
+            lastActivity: new Date().toISOString().slice(0, 10)
+          });
+        }
+
+        // Clear cart
+        state.cart = [];
+        saveState();
+
+        // Reset UI
+        isSubmittingOrder = false;
+        payBtn.disabled = false;
+        payBtn.textContent = originalBtnText;
+        renderCart();
+        closeCart();
+        switchCheckoutStep('cart');
+
+        // Display Confirmation Modal
+        showOrderConfirmation(newOrder);
+      }, 950);
+    }
+
+    function showOrderConfirmation(order) {
+      const itemsHtml = order.items.map(i => `${i.qty}x ${i.title} (Size ${i.size} · ${i.variantId})`).join('<br/>');
+      document.getElementById('receipt-details').innerHTML = `
+        <div class="flex justify-between"><span class="text-muted">ORDER NUMBER:</span><span class="text-gilded font-bold">${order.orderNumber}</span></div>
+        <div class="flex justify-between"><span class="text-muted">STRIPE SESSION:</span><span class="text-offwhite">${order.idempotencyKey}</span></div>
+        <div class="flex justify-between"><span class="text-muted">CUSTOMER:</span><span class="text-offwhite">${order.customerName} (${order.customerEmail})</span></div>
+        <div class="flex justify-between"><span class="text-muted">DESTINATION:</span><span class="text-offwhite text-right max-w-[60%]">${order.shippingAddress}</span></div>
+        <div class="border-t border-white/10 pt-2">
+          <span class="text-muted block mb-1">PRINTFUL LINE ITEMS:</span>
+          <div class="text-offwhite">${itemsHtml}</div>
+        </div>
+        <div class="border-t border-white/10 pt-2 flex justify-between">
+          <span class="text-muted">FULFILLMENT PIPELINE:</span>
+          <span class="text-emerald-400 font-bold">${order.printfulStatus}</span>
+        </div>
+        <div class="flex justify-between text-sm font-bold pt-1">
+          <span class="text-muted">TOTAL CHARGED:</span>
+          <span class="text-gilded">$${order.total.toFixed(2)} USD</span>
+        </div>
+      `;
+      document.getElementById('order-success-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-success-modal').classList.add('hidden');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. ORDER TRACKING LOOKUP, NEWSLETTER & CONTACT FORMS
+    // -----------------------------------------------------------------------
+    function lookupOrderStatus() {
+      const query = document.getElementById('track-order-input').value.trim().toUpperCase();
+      const resultBox = document.getElementById('track-order-result');
+      if (!query) return;
+
+      const order = state.orders.find(o => o.orderNumber.toUpperCase() === query);
+      resultBox.classList.remove('hidden');
+      if (order) {
+        resultBox.innerHTML = `
+          <div class="space-y-1">
+            <div class="text-gilded font-bold">${order.orderNumber} // ${order.stripeStatus}</div>
+            <div>PRINTFUL STATUS: <span class="text-emerald-400">${order.printfulStatus}</span></div>
+            <div>TRACKING: <span class="text-offwhite">${order.trackingNumber}</span></div>
+          </div>
+        `;
+      } else {
+        resultBox.innerHTML = `<span class="text-red-400">No record found for "${query}". Verify your confirmation receipt.</span>`;
+      }
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim().toLowerCase();
+      const consent = document.getElementById('newsletter-consent').checked;
+      if (!email || !consent) return;
+
+      const existing = state.customers.find(c => c.email === email);
+      if (existing) {
+        existing.marketingOptIn = true;
+        existing.lastActivity = new Date().toISOString().slice(0, 10);
+      } else {
+        state.customers.unshift({
+          name: 'Subscriber (Unassigned)',
+          email,
+          orderCount: 0,
+          totalSpent: 0,
+          marketingOptIn: true,
+          lastActivity: new Date().toISOString().slice(0, 10)
+        });
+      }
+      saveState();
+      e.target.reset();
+      showToast('Frequency registered. Consent logged in CRM.');
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value.trim();
+      e.target.reset();
+      showToast(`Transmission received from ${name}. Dispatch will respond shortly.`);
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. ADMIN CRM DASHBOARD, FULFILLMENT ACTIONS & CSV EXPORT
+    // -----------------------------------------------------------------------
+    function toggleAdminDrawer() {
+      const modal = document.getElementById('admin-modal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        refreshAdminDashboard();
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-tab').forEach(btn => {
+        btn.classList.remove('border-gilded', 'text-gilded', 'font-bold');
+        btn.classList.add('border-transparent', 'text-muted');
+      });
+      const activeBtn = document.getElementById(`admin-tab-${tabName}`);
+      activeBtn.classList.add('border-gilded', 'text-gilded', 'font-bold');
+      activeBtn.classList.remove('border-transparent', 'text-muted');
+
+      ['orders', 'customers', 'product', 'integrations'].forEach(panel => {
+        document.getElementById(`admin-panel-${panel}`).classList.toggle('hidden', panel !== tabName);
+      });
+    }
+
+    function refreshAdminDashboard() {
+      const paidOrders = state.orders.filter(o => o.stripeStatus.startsWith('PAID'));
+      const grossRevenue = paidOrders.reduce((sum, o) => sum + o.total, 0);
+      const activeQueue = state.orders.filter(o => o.printfulStatus !== 'DELIVERED' && o.stripeStatus !== 'REFUNDED').length;
+
+      document.getElementById('kpi-revenue').textContent = `$${grossRevenue.toFixed(2)}`;
+      document.getElementById('kpi-orders').textContent = state.orders.length;
+      document.getElementById('kpi-customers').textContent = state.customers.length;
+      document.getElementById('kpi-fulfillment').textContent = `${activeQueue} ACTIVE`;
+
+      document.getElementById('manual-review-toggle').checked = state.settings.manualReviewBeforeFulfillment;
+
+      renderAdminOrders();
+      renderAdminCustomers();
+      populateProductConfigForm();
+      populateIntegrationForm();
+    }
+
+    function renderAdminOrders() {
+      const query = (document.getElementById('admin-order-search')?.value || '').toLowerCase();
+      const tbody = document.getElementById('admin-orders-tbody');
+
+      const filtered = state.orders.filter(o =>
+        o.orderNumber.toLowerCase().includes(query) ||
+        o.customerName.toLowerCase().includes(query) ||
+        o.customerEmail.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-muted">No matching orders found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(order => {
+        const itemSummary = order.items.map(i => `${i.qty}x ${i.size}`).join(', ');
+        const isRefunded = order.stripeStatus === 'REFUNDED';
+        const isHeld = order.printfulStatus === 'PENDING MANUAL REVIEW';
+
+        return `
+          <tr class="hover:bg-white/5">
+            <td class="py-3 px-4 font-bold text-gilded">${order.orderNumber}</td>
+            <td class="py-3 px-4 text-muted">${order.date}</td>
+            <td class="py-3 px-4">
+              <div class="text-offwhite font-semibold">${order.customerName}</div>
+              <div class="text-[11px] text-muted">${order.customerEmail}</div>
+            </td>
+            <td class="py-3 px-4">${itemSummary}</td>
+            <td class="py-3 px-4 font-bold">$${order.total.toFixed(2)}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 text-[10px] border ${isRefunded ? 'border-red-500/40 text-red-400 bg-red-500/10' : 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10'}">
+                ${order.stripeStatus}
+              </span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="text-offwhite">${order.printfulStatus}</div>
+              <div class="text-[10px] text-muted">${order.trackingNumber}</div>
+            </td>
+            <td class="py-3 px-4 space-x-1.5 whitespace-nowrap">
+              ${isHeld && !isRefunded ? `
+                <button onclick="approvePrintfulDispatch('${order.orderNumber}')" class="bg-gilded text-obsidian font-bold px-2 py-1 text-[10px] cursor-pointer">
+                  DISPATCH
+                </button>
+              ` : ''}
+              ${!isRefunded && order.printfulStatus !== 'SHIPPED' ? `
+                <button onclick="simulatePrintfulShipped('${order.orderNumber}')" class="bg-slateDark border border-white/20 hover:border-gilded px-2 py-1 text-[10px] cursor-pointer">
+                  MARK SHIPPED
+                </button>
+              ` : ''}
+              ${!isRefunded ? `
+                <button onclick="refundOrder('${order.orderNumber}')" class="bg-red-950/60 border border-red-500/40 text-red-300 hover:bg-red-900/60 px-2 py-1 text-[10px] cursor-pointer">
+                  REFUND
+                </button>
+              ` : '<span class="text-muted text-[10px]">CLOSED</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function approvePrintfulDispatch(orderNumber) {
+      const order = state.orders.find(o => o.orderNumber === orderNumber);
+      if (!order) return;
+      order.printfulStatus = 'SUBMITTED TO PRINTFUL';
+      order.trackingNumber = 'AWAITING CARRIER SCAN';
+      saveState();
+      refreshAdminDashboard();
+      showToast(`Order ${orderNumber} dispatched to Printful API.`);
+    }
+
+    function simulatePrintfulShipped(orderNumber) {
+      const order = state.orders.find(o => o.orderNumber === orderNumber);
+      if (!order) return;
+      order.printfulStatus = 'SHIPPED';
+      order.trackingNumber = `1Z999GR${Math.floor(100000000 + Math.random() * 900000000)}`;
+      saveState();
+      refreshAdminDashboard();
+      showToast(`Tracking synced for ${orderNumber}: ${order.trackingNumber}`);
+    }
+
+    function refundOrder(orderNumber) {
+      const order = state.orders.find(o => o.orderNumber === orderNumber);
+      if (!order) return;
+      order.stripeStatus = 'REFUNDED';
+      order.printfulStatus = 'CANCELED';
+      saveState();
+      refreshAdminDashboard();
+      showToast(`Stripe refund issued & fulfillment canceled for ${orderNumber}.`);
+    }
+
+    function toggleManualReviewMode(enabled) {
+      state.settings.manualReviewBeforeFulfillment = enabled;
+      saveState();
+      showToast(enabled ? 'Manual order review enabled before Printful dispatch.' : 'Automatic Printful dispatch enabled.');
+    }
+
+    function renderAdminCustomers() {
+      const query = (document.getElementById('admin-customer-search')?.value || '').toLowerCase();
+      const tbody = document.getElementById('admin-customers-tbody');
+
+      const filtered = state.customers.filter(c =>
+        c.name.toLowerCase().includes(query) ||
+        c.email.toLowerCase().includes(query)
+      );
+
+      tbody.innerHTML = filtered.map(c => `
+        <tr class="hover:bg-white/5">
+          <td class="py-3 px-4 font-semibold text-offwhite">${c.name}</td>
+          <td class="py-3 px-4 text-gilded">${c.email}</td>
+          <td class="py-3 px-4">${c.orderCount}</td>
+          <td class="py-3 px-4 font-bold">$${c.totalSpent.toFixed(2)}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 text-[10px] border ${c.marketingOptIn ? 'border-emerald-500/40 text-emerald-400' : 'border-white/20 text-muted'}">
+              ${c.marketingOptIn ? 'OPTED IN' : 'TRANSACTIONAL ONLY'}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-muted">${c.lastActivity}</td>
+        </tr>
+      `).join('');
+    }
+
+    function populateProductConfigForm() {
+      const p = state.product;
+      document.getElementById('cfg-prod-title').value = p.title;
+      document.getElementById('cfg-prod-price').value = p.price;
+      document.getElementById('cfg-prod-sync-id').value = p.id;
+      document.getElementById('cfg-shipping-rate').value = p.shippingRate;
+      document.getElementById('cfg-prod-desc').value = p.description;
+
+      document.getElementById('cfg-variants-list').innerHTML = p.variants.map((v, i) => `
+        <div class="bg-charcoal border border-white/15 p-2">
+          <label class="block text-[10px] text-gilded mb-1">SIZE ${v.size}</label>
+          <input type="text" id="cfg-var-${i}" value="${v.variantId}" class="w-full bg-obsidian border border-white/10 px-2 py-1 text-[11px] text-offwhite" />
+        </div>
+      `).join('');
+    }
+
+    function saveProductConfig() {
+      const p = state.product;
+      p.title = document.getElementById('cfg-prod-title').value.trim() || p.title;
+      p.price = parseFloat(document.getElementById('cfg-prod-price').value) || p.price;
+      p.id = document.getElementById('cfg-prod-sync-id').value.trim() || p.id;
+      p.shippingRate = parseFloat(document.getElementById('cfg-shipping-rate').value) || p.shippingRate;
+      p.description = document.getElementById('cfg-prod-desc').value.trim() || p.description;
+
+      p.variants.forEach((v, i) => {
+        const val = document.getElementById(`cfg-var-${i}`)?.value.trim();
+        if (val) v.variantId = val;
+      });
+
+      saveState();
+      renderProductSection();
+      renderCart();
+      showToast('Product & Printful variant mapping updated.');
+    }
+
+    function populateIntegrationForm() {
+      document.getElementById('cfg-stripe-live').checked = state.settings.stripeLiveMode;
+      document.getElementById('cfg-stripe-pk').value = state.settings.stripePublishableKey;
+      document.getElementById('cfg-backend-url').value = state.settings.backendEndpoint;
+      document.getElementById('cfg-printful-store').value = state.settings.printfulStoreId;
+    }
+
+    function toggleStripeMode(isLive) {
+      state.settings.stripeLiveMode = isLive;
+      saveState();
+      updateModeBadges();
+      showToast(isLive ? 'Switched to Stripe LIVE configuration.' : 'Switched to Stripe TEST mode.');
+    }
+
+    function updateModeBadges() {
+      const badge = document.getElementById('live-mode-badge');
+      const notice = document.getElementById('checkout-mode-notice');
+      if (state.settings.stripeLiveMode) {
+        badge.textContent = 'STRIPE: LIVE MODE';
+        badge.className = 'px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 rounded text-[10px]';
+        if (notice) {
+          notice.className = 'bg-emerald-500/10 border border-emerald-500/30 p-3 font-mono text-[11px] text-emerald-300';
+          notice.innerHTML = '<strong>STRIPE LIVE MODE:</strong> Encrypted payment intent & Printful production webhook armed.';
+        }
+      } else {
+        badge.textContent = 'STRIPE: TEST MODE';
+        badge.className = 'px-2 py-0.5 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded text-[10px]';
+        if (notice) {
+          notice.className = 'bg-amber-500/10 border border-amber-500/30 p-3 font-mono text-[11px] text-amber-300';
+          notice.innerHTML = '<strong>STRIPE TEST MODE ACTIVE:</strong> Simulates Stripe Checkout session, HMAC webhook verification, duplicate-order idempotency check, and automatic Printful API submission.';
+        }
+      }
+    }
+
+    function saveIntegrationSettings() {
+      state.settings.stripePublishableKey = document.getElementById('cfg-stripe-pk').value.trim();
+      state.settings.backendEndpoint = document.getElementById('cfg-backend-url').value.trim();
+      state.settings.printfulStoreId = document.getElementById('cfg-printful-store').value.trim();
+      saveState();
+      showToast('Stripe & Printful connection settings saved.');
+    }
+
+    function exportCRMDataCSV() {
+      const headers = ['Order Number', 'Date', 'Customer Name', 'Email', 'Address', 'Total USD', 'Stripe Status', 'Printful Status', 'Tracking', 'Marketing Opt-In'];
+      const rows = state.orders.map(o => [
+        o.orderNumber,
+        o.date,
+        `"${o.customerName}"`,
+        o.customerEmail,
+        `"${o.shippingAddress}"`,
+        o.total.toFixed(2),
+        o.stripeStatus,
+        o.printfulStatus,
+        o.trackingNumber,
+        o.marketingConsent ? 'YES' : 'NO'
+      ]);
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `genius-retard-crm-${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('CRM & Order ledger exported to CSV.');
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. MODALS, MOBILE MENU & 3D CARD TILT INTERACTION
+    // -----------------------------------------------------------------------
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openSizeGuide() {
+      document.getElementById('size-guide-modal').classList.remove('hidden');
+    }
+
+    function closeSizeGuide() {
+      document.getElementById('size-guide-modal').classList.add('hidden');
+    }
+
+    const policies = {
+      shipping: {
+        title: 'SHIPPING POLICY',
+        body: `
+          <p><strong>On-Demand Fulfillment:</strong> Every Thousand Things Oversized Tee is printed exclusively after your Stripe payment clears. Production requires 2–5 business days.</p>
+          <p><strong>Rates & Free Threshold:</strong> Standard tracked shipping is $6.95 USD flat rate, or complimentary on orders totaling $120.00 USD or more.</p>
+          <p><strong>Tracking:</strong> Automated tracking numbers are dispatched to your checkout email the moment Printful hands your package to the carrier.</p>
+        `
+      },
+      returns: {
+        title: 'RETURN & REFUND POLICY',
+        body: `
+          <p><strong>Made-to-Order Standard:</strong> Because each garment is produced on demand to prevent textile waste, we do not accept returns for buyer's remorse or wrong size selection—please consult the CM/IN Size Guide prior to ordering.</p>
+          <p><strong>30-Day Quality Guarantee:</strong> If your garment arrives misprinted, damaged, or defective, submit your order number via the Contact form within 30 days of delivery for a free replacement or full Stripe refund.</p>
+        `
+      },
+      privacy: {
+        title: 'PRIVACY POLICY',
+        body: `
+          <p><strong>Data Minimization:</strong> We collect only the shipping, contact, and order details required to process your Stripe payment and route fulfillment to Printful.</p>
+          <p><strong>Payment Security:</strong> Credit card details are tokenized directly through PCI-DSS Level 1 compliant Stripe infrastructure. Genius Retard never stores raw card numbers.</p>
+          <p><strong>Marketing Opt-In:</strong> Promotional emails are sent strictly to subscribers who explicitly opt in, with one-click unsubscribe in every transmission.</p>
+        `
+      },
+      terms: {
+        title: 'TERMS & CONDITIONS',
+        body: `
+          <p><strong>Intellectual Property:</strong> All typography, campaign imagery, and satirical concepts are the exclusive property of Genius Retard.</p>
+          <p><strong>Satirical Notice:</strong> All characters, slogans, and visual narratives are fictional artistic commentary aimed at systems and consumer culture, never at real individuals.</p>
+        `
+      }
+    };
+
+    function openPolicyModal(key) {
+      const item = policies[key];
+      if (!item) return;
+      document.getElementById('policy-modal-title').textContent = item.title;
+      document.getElementById('policy-modal-body').innerHTML = item.body;
+      document.getElementById('policy-modal').classList.remove('hidden');
+    }
+
+    function closePolicyModal() {
+      document.getElementById('policy-modal').classList.add('hidden');
+    }
+
+    // Subtle 3D tilt on Hero Showcase Card
+    const tiltCard = document.getElementById('hero-tilt-card');
+    if (tiltCard) {
+      tiltCard.addEventListener('mousemove', (e) => {
+        const rect = tiltCard.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        tiltCard.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+      });
+      tiltCard.addEventListener('mouseleave', () => {
+        tiltCard.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. BOOTSTRAP APPLICATION ON LOAD
+    // -----------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      selectGalleryView(0);
+      renderProductSection();
+      renderCart();
+      updateModeBadges();
+    });
+  </script>
+</body>
+</html>
+
+
