@@ -43,12 +43,12 @@ The storefront separates the model mockup from the front/back print files and le
 1. Provision a PostgreSQL database for each environment. Use a separate database for Preview/test and Production/live; do not point both at the same customer/order data.
 2. Add each database connection string as `DATABASE_URL` in the matching Vercel environment. Set `DATABASE_SSL=true` only when the provider requires verified TLS. The application creates its customer/order tables and indexes on first use; Vercel deployments require the hosted database (the local JSON fallback is disabled there).
 3. Set a unique random `ADMIN_API_TOKEN` in the same environment. Open `/admin.html` only for trusted operators; the token is not stored in the repository.
-4. Newsletter capture stores addresses only after explicit consent. To send announcements, configure `EMAIL_API_URL`, `EMAIL_API_KEY`, and `EMAIL_FROM` for an HTTPS email gateway that follows the contract below, plus a random `UNSUBSCRIBE_SECRET`. Keep the gateway’s recipient delivery private and verify unsubscribe links before sending. Email sending is optional; do not configure it until the provider is ready.
+4. Newsletter and checkout opt-ins use double opt-in: the address is not subscribed until its owner opens a signed, one-time confirmation link. Configure `EMAIL_API_URL`, `EMAIL_API_KEY`, `EMAIL_FROM`, and a separate random `CONSENT_VERIFICATION_SECRET` (at least 32 characters) for the HTTPS email gateway in each environment where email verification is desired. Without these settings, checkout still works but marketing consent is not recorded, and newsletter signup clearly reports that verification is unavailable. Announcement campaigns additionally require a separate `UNSUBSCRIBE_SECRET`.
 
 ### 5. Deploy a test environment to Vercel
 
 1. Import the repository into Vercel and set the project root to this app.
-2. In Vercel Project Settings → Environment Variables, create **Preview** variables with `COMMERCE_MODE=test`, `sk_test_...`, the Stripe test webhook signing secret, a test database URL, and `APP_BASE_URL` set to the canonical HTTPS Preview domain. Add the actual variant map. Do not add a production Printful token to Preview.
+2. In Vercel Project Settings → Environment Variables, create **Preview** variables with `COMMERCE_MODE=test`, `sk_test_...`, the Stripe test webhook signing secret, a test database URL, and `APP_BASE_URL` set to the canonical HTTPS Preview domain. Add the actual variant map. Configure the email gateway and `CONSENT_VERIFICATION_SECRET` only if Preview should send verification emails. Do not add a production Printful token to Preview.
 3. Create a Stripe **test-mode** webhook for the Preview URL `https://YOUR_PREVIEW_DOMAIN/api/webhooks/stripe`. Subscribe to `checkout.session.completed` and `checkout.session.async_payment_succeeded`; store its `whsec_...` as the Preview `STRIPE_WEBHOOK_SECRET`.
 4. Deploy a Preview build and repeat the local test checkout. Check `/api/config` reports test mode and that test orders are recorded without a Printful order.
 
@@ -56,7 +56,7 @@ The storefront separates the model mockup from the front/back print files and le
 
 1. Confirm the product artwork, Printful garment/size map, prices, shipping, and contact/consent flows. The editable defaults are `$48` per tee, `$6.95` US shipping, and free US shipping at `$120`; set the approved amounts in Vercel if they differ.
 2. Create a separate Stripe **live-mode** webhook for `https://YOUR_PRODUCTION_DOMAIN/api/webhooks/stripe` with the two events above. Copy its live signing secret to Production `STRIPE_WEBHOOK_SECRET`.
-3. In Vercel **Production** only, set `COMMERCE_MODE=live`, a Stripe live secret key (`sk_live_...`), the live webhook secret, the production `DATABASE_URL`, HTTPS `APP_BASE_URL`, real Printful token/store ID/variant map, and a separate admin token. Add email settings only if the gateway is configured.
+3. In Vercel **Production** only, set `COMMERCE_MODE=live`, a Stripe live secret key (`sk_live_...`), the live webhook secret, the production `DATABASE_URL`, HTTPS `APP_BASE_URL`, real Printful token/store ID/variant map, and a separate admin token. Add email gateway settings and `CONSENT_VERIFICATION_SECRET` to enable double opt-in; add `UNSUBSCRIBE_SECRET` separately if announcements will be sent.
 4. Review Vercel’s Production and Preview variable scopes, redeploy, and check `/api/config` reports live checkout ready with `checkoutMode: "live"` and `fulfillmentEnabled: true`. Make a controlled live transaction only after the account, fulfillment, address, price, and refund processes are approved. Do not test fulfillment with a live charge without intending to fulfill the order.
 
 ### Environment variables
@@ -85,7 +85,8 @@ Deploy this repository as a Vercel project using the included `api/` functions. 
 | `EMAIL_API_URL` | Optional | HTTPS endpoint for a provider-compatible outbound email gateway. |
 | `EMAIL_API_KEY` | Optional | Bearer key for the outbound email gateway; server-side only. |
 | `EMAIL_FROM` | Optional | Verified sender address/name passed to the email gateway. |
-| `UNSUBSCRIBE_SECRET` | Required to send announcements | Random secret used to sign individual unsubscribe links. |
+| `CONSENT_VERIFICATION_SECRET` | Required for marketing opt-ins | Separate random secret (at least 32 characters) used to sign one-time, 24-hour email confirmation links. |
+| `UNSUBSCRIBE_SECRET` | Required to send announcements | Separate random secret used to sign individual unsubscribe links. |
 
 `PRINTFUL_VARIANTS_JSON` must contain the actual size-to-sync-variant IDs from your Printful product. The example `{}` is intentionally empty. Test checkout requires the size map and Stripe test credentials; live checkout additionally requires live Stripe, Printful, database, and URL configuration. Never use product IDs or invented/example IDs in this mapping.
 
@@ -110,7 +111,28 @@ Link the correct Printful store, create/sync the black tee variants, and copy ea
 
 Open `/admin.html` and enter `ADMIN_API_TOKEN` when prompted. The token stays in the current browser tab only; the API compares it server-side. The CRM lists customer name, email, phone, shipping address, consent state, paid order totals, and fulfillment status. Admin access is bearer-token protected; use a strong unique token and restrict it to trusted operators.
 
-Newsletter signups are saved only after explicit consent. Checkout marketing consent is optional and separate from receipts/order updates. Announcements are sent only to opted-in email addresses and require a configured provider-compatible email gateway. The gateway receives one request with this JSON shape:
+Newsletter and checkout marketing opt-ins are optional and separate from receipts/order updates. A checked box only requests a verification email; it does not subscribe the address. The owner must use the explicit confirmation button at `/verify.html` within 24 hours. Links are HMAC-signed and single-use; an unsubscribe invalidates outstanding confirmation links. Paid Stripe webhook replays never set marketing consent. When the email gateway or its confirmation secret is missing, no subscription is recorded and the UI/API reports the setup requirement.
+
+On startup, the CRM also revokes existing consent rows whose source is the old direct-opt-in flow (`newsletter_signup` or `stripe_checkout`). Newly confirmed rows use distinct `*_verified` consent sources and are retained.
+
+The gateway must accept the following single-recipient verification message and include its `verificationUrl` as a clickable link. This request is distinct from announcement campaigns:
+
+```json
+{
+  "from": "Genius Retard <drops@example.com>",
+  "recipients": [
+    {
+      "email": "subscriber@example.com",
+      "name": "Optional name",
+      "verificationUrl": "https://shop.example.com/verify.html?token=..."
+    }
+  ],
+  "subject": "Confirm your Genius Retard drop list subscription",
+  "text": "Confirm your email address to receive Genius Retard drop announcements..."
+}
+```
+
+Only after the confirmation endpoint consumes the valid token is the address included in announcement recipients. Configure `CONSENT_VERIFICATION_SECRET` independently from `UNSUBSCRIBE_SECRET`; neither value is sent to the email gateway. The gateway also supports announcement email requests with this shape:
 
 ```json
 {

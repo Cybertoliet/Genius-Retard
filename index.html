@@ -1212,8 +1212,9 @@
         <div>
           <label class="flex items-start gap-2 text-xs leading-relaxed text-stone-400">
             <input id="checkout-marketing-consent" type="checkbox" class="mt-0.5 accent-amber-400" />
-            <span>Send me future drop announcements by email. This is optional and separate from order updates.</span>
+            <span>I want future drop announcements by email. This is optional; subscription starts only after I confirm a verification email.</span>
           </label>
+          <p id="checkout-consent-note" class="mt-2 text-[11px] leading-relaxed text-stone-500">Email verification setup is checked when the store loads.</p>
         </div>
 
         <p id="checkout-error" class="hidden rounded-lg border border-red-400/40 bg-red-950/40 p-3 font-mono text-xs text-red-200" role="alert"></p>
@@ -1248,6 +1249,7 @@
       checkoutReady: false,
       checkoutMode: 'test',
       fulfillmentEnabled: false,
+      consentVerificationReady: false,
       selectedColor: 'Black (Primary)',
       selectedSize: 'L',
       quantity: 1,
@@ -1385,6 +1387,13 @@
         state.availableSizes = config.availableSizes;
         state.checkoutMode = config.checkoutMode;
         state.fulfillmentEnabled = config.fulfillmentEnabled;
+        state.consentVerificationReady = config.consentVerificationReady;
+        const consentNote = document.getElementById('checkout-consent-note');
+        if (consentNote) {
+          consentNote.textContent = state.consentVerificationReady
+            ? 'A one-time link will be emailed. You are subscribed only after confirming that link.'
+            : 'Email verification is not configured; checkout still works, but this request will not subscribe you.';
+        }
         state.checkoutReady = config.checkoutReady && state.availableSizes.length > 0;
         if (modeNote) {
           modeNote.textContent = state.checkoutMode === 'test'
@@ -1403,6 +1412,9 @@
         }
       } catch (error) {
         state.checkoutReady = false;
+        state.consentVerificationReady = false;
+        const consentNote = document.getElementById('checkout-consent-note');
+        if (consentNote) consentNote.textContent = 'Email verification status is unavailable; this request will not subscribe you unless you confirm a verification email.';
         if (modeNote) modeNote.textContent = 'Checkout is disabled until the server has valid mode-matched Stripe settings and product variants.';
         if (pill) {
           pill.textContent = 'STORE STATUS UNAVAILABLE';
@@ -1828,6 +1840,12 @@
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'Checkout could not be started.');
+        if (document.getElementById('checkout-marketing-consent').checked) {
+          const notice = result.consentVerification === 'sent'
+            ? 'A confirmation email was sent. You are not subscribed until you confirm it.'
+            : 'Your order can proceed, but no announcement subscription was created because email verification could not be completed.';
+          try { sessionStorage.setItem('checkout-consent-notice', notice); } catch { /* Storage may be disabled by the browser. */ }
+        }
         const checkoutUrl = new URL(result.url);
         if (checkoutUrl.protocol !== 'https:' || checkoutUrl.hostname !== 'checkout.stripe.com') {
           throw new Error('Stripe returned an unexpected checkout destination.');
@@ -1950,7 +1968,7 @@
       button.disabled = true;
       button.textContent = 'REGISTERING…';
       conf.classList.remove('hidden');
-      conf.textContent = 'Saving your opt-in…';
+      conf.textContent = 'Sending a confirmation link…';
       try {
         const response = await fetch('/api/newsletter', {
           method: 'POST',
@@ -1959,7 +1977,7 @@
         });
         const result = await response.json();
         if (!response.ok) throw new Error(result.error || 'Signup could not be saved.');
-        conf.textContent = 'REGISTERED // You are on the Genius Retard drop dispatch list.';
+        conf.textContent = 'EMAIL SENT // You are not subscribed until you confirm the link in your inbox.';
         form.reset();
       } catch (error) {
         conf.textContent = error.message || 'Signup could not be saved. Please try again.';

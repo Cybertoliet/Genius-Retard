@@ -98,6 +98,7 @@ test('a verified paid order is recorded before one Printful handoff', async () =
   assert.equal(store.orders.get('cs_live_abc123').orderStatus, 'paid');
   assert.equal(store.orders.get('cs_live_abc123').fulfillmentStatus, 'submitted');
   assert.equal(store.orders.get('cs_live_abc123').printfulOrderId, 'pf_987');
+  assert.equal(store.orders.get('cs_live_abc123').marketingConsent, false);
   assert.equal(sentOrders.length, 1);
   assert.equal(sentOrders[0].shippingAddress.country, 'US');
 });
