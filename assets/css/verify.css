@@ -1,0 +1,7 @@
+/* verify.html */
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 20%,#2b2414 0,#08080a 58%);color:#f3f0e8;font:16px/1.6 Inter,system-ui,sans-serif}
+    main{width:min(100%,520px);padding:32px;border:1px solid #d4af3755;border-radius:18px;background:#111115}
+    .eyebrow{color:#d4af37;font:700 11px ui-monospace,monospace;letter-spacing:.2em}
+    h1{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif}p{color:#aaa69b}
+    button,a{display:inline-block;margin-top:12px;padding:12px 16px;border:0;border-radius:9px;background:#d4af37;color:#08080a;font:700 12px ui-monospace,monospace;letter-spacing:.1em;text-decoration:none;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}.status{min-height:24px;color:#ebd075}

@@ -153,3 +153,18 @@ The gateway must deliver privately to each recipient (do not expose the recipien
 ## Artwork source files
 
 The PNG print files and customer-facing mockup are included under `assets/`. The gallery shows the mockup separately from the print-source files, and front/back controls preview each print file. The mockup is not an uploadable print design. Confirm Printful’s product-specific image/placement requirements before publishing; the included artwork dimensions do not by themselves guarantee a correct print result.
+
+## Brand story and launch review
+
+The slogan is a prompt to choose what deserves limited attention—not a statistic, diagnosis, or demand for more screen time. The tee represents pausing the feed long enough to ask who wrote a rule, who benefits, who bears its costs, and what evidence supports changing it. The campaign is nonpartisan and nonviolent: encourage source-checking and lawful civic participation, never threats, harassment, or harm. Do not frame an unverified allegation as corruption.
+
+The supplied back artwork contains firearm imagery and a portrait-like figure. Treat rights and platform review as a **launch gate**: verify the source and written rights for the illustration, any likeness, and any recognizable visual references before selling or promoting it. If any clearance is uncertain, replace it with original nonviolent art (for example, an ornate open rulebook, a broken gilded frame, or a question-mark motif). Do not imply affiliation with a game, public figure, organization, or political cause. The brand name itself contains an ableist slur; consider its accessibility, reputation, and advertising-platform risks before a paid campaign. This storefront retains the supplied brand name and does not resolve that risk.
+
+For an evidence-led, timely content example, official Federal Register records show that the FTC published a February 12, 2026 final rule revising the Negative Option Rule after federal court decisions, then published a March 13, 2026 request for comment on possible amendments. The published comment deadline was April 13, 2026; the comment window is closed. This is a case study in tracking a rule's status, not legal advice or a claim that the 2024 amendments remain in force. Recheck the latest Federal Register and eCFR text before publishing any current legal claim:
+
+- [FTC rule revision, February 12, 2026](https://www.federalregister.gov/documents/2026/02/12/2026-02866/revision-of-the-negative-option-rule-withdrawal-of-the-cars-rule-removal-of-the-non-compete-rule-to)
+- [FTC request for comment and deadline, March 13, 2026](https://www.federalregister.gov/documents/2026/03/13/2026-04952/rule-concerning-the-use-of-prenotification-negative-option-plans)
+
+## Static assets and security headers
+
+The storefront no longer loads Tailwind or fonts from a runtime CDN. Tailwind is pinned as a build-time development dependency; regenerate the committed static stylesheet with `npm run build:css` after changing templates or utility classes. Each deployed page loads that same-origin stylesheet plus its page-specific CSS and external JavaScript. `vercel.json` sets a same-origin Content Security Policy and additional browser security headers. The ignored legacy HTML reference file is excluded by `.vercelignore` and is not part of the deployed storefront.
