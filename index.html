@@ -1,120 +1,13 @@
 <!DOCTYPE html>
 <html lang="en" class="dark scroll-smooth">
 <head>
+  <link rel="stylesheet" href="/assets/css/storefront.css">
+  <link rel="stylesheet" href="/assets/css/index.css">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GENIUS RETARD // THOUSAND THINGS OVERSIZED TEE</title>
-  <meta name="description" content="Heavy streetwear for minds that never clock out. Discover the Thousand Things oversized black tee by Genius Retard." />
+  <meta name="description" content="A black-and-gold streetwear reminder to choose what deserves your attention, question rules with evidence, and act constructively." />
   <meta name="theme-color" content="#070709" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            obsidian: '#070709',
-            charcoal: '#0e0e12',
-            surface: '#14141a',
-            surfaceHover: '#1b1b24',
-            gold: '#d4af37',
-            goldLight: '#ebd075',
-            champagne: '#e5d3a3',
-            crimson: '#8b1e24',
-            hudLine: 'rgba(212, 175, 55, 0.22)'
-          },
-          fontFamily: {
-            display: ['Cinzel', 'Georgia', 'serif'],
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace']
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    /* Custom editorial styling, subtle grain, and interactive loupe polish */
-    body {
-      background-color: #070709;
-      color: #f4f3ef;
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-
-    .bg-noise {
-      background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0);
-      background-size: 26px 26px;
-    }
-
-    .gold-gradient-text {
-      background: linear-gradient(125deg, #f3e2aa 0%, #d4af37 45%, #a8821d 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .gold-border-glow {
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.28), 0 18px 45px -15px rgba(0, 0, 0, 0.85);
-    }
-
-    .hud-bracket {
-      position: relative;
-    }
-    .hud-bracket::before,
-    .hud-bracket::after {
-      content: '';
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-color: rgba(212, 175, 55, 0.65);
-      pointer-events: none;
-    }
-    .hud-bracket::before {
-      top: -1px;
-      left: -1px;
-      border-top-width: 2px;
-      border-left-width: 2px;
-    }
-    .hud-bracket::after {
-      bottom: -1px;
-      right: -1px;
-      border-bottom-width: 2px;
-      border-right-width: 2px;
-    }
-
-    /* Magnifier lens styling */
-    #loupe-lens {
-      pointer-events: none;
-      position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 9999px;
-      border: 2px solid #d4af37;
-      box-shadow: 0 0 0 2px rgba(7, 7, 9, 0.85), 0 14px 35px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(212, 175, 55, 0.2);
-      background-repeat: no-repeat;
-      transform: translate(-50%, -50%);
-      z-index: 30;
-      display: none;
-    }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #070709;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #24242f;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #d4af37;
-    }
-  </style>
 </head>
 <body class="bg-obsidian text-stone-100 antialiased selection:bg-gold/30 selection:text-goldLight">
 
@@ -154,7 +47,7 @@
       <div class="flex items-center gap-2.5 sm:gap-3">
         <button
           type="button"
-          onclick="scrollToPurchase()"
+          data-action="scroll-to-purchase"
           class="hidden rounded-lg border border-gold/50 bg-gold/10 px-3.5 py-2 font-mono text-xs font-semibold tracking-wider text-goldLight transition hover:border-gold hover:bg-gold hover:text-obsidian sm:inline-flex"
         >
           ACQUIRE THE TEE
@@ -163,7 +56,7 @@
         <button
           type="button"
           id="open-cart-btn"
-          onclick="toggleCartDrawer(true)"
+          data-action="open-cart"
           aria-label="Open Cart Drawer"
           class="relative inline-flex items-center gap-2 rounded-lg border border-white/15 bg-surface px-3.5 py-2 font-mono text-xs font-medium text-white transition hover:border-gold/60 hover:bg-surfaceHover"
         >
@@ -228,7 +121,7 @@
             <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
               <button
                 type="button"
-                onclick="scrollToPurchase()"
+                data-action="scroll-to-purchase"
                 class="hud-bracket inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 px-6 py-4 font-mono text-xs font-bold tracking-[0.18em] text-obsidian shadow-lg shadow-gold/15 transition hover:brightness-110 active:scale-[0.99]"
               >
                 <span>ACQUIRE THE TEE</span>
@@ -278,7 +171,7 @@
                   <button
                     type="button"
                     data-hero-mode="dual"
-                    onclick="setHeroViewMode('dual')"
+                    data-action="hero-view" data-view="dual"
                     class="hero-mode-btn rounded-md bg-gold px-2.5 py-1 font-semibold text-obsidian transition"
                   >
                     DUAL
@@ -286,7 +179,7 @@
                   <button
                     type="button"
                     data-hero-mode="front"
-                    onclick="setHeroViewMode('front')"
+                    data-action="hero-view" data-view="front"
                     class="hero-mode-btn rounded-md px-2.5 py-1 text-stone-300 transition hover:text-white"
                   >
                     FRONT ART
@@ -294,7 +187,7 @@
                   <button
                     type="button"
                     data-hero-mode="back"
-                    onclick="setHeroViewMode('back')"
+                    data-action="hero-view" data-view="back"
                     class="hero-mode-btn rounded-md px-2.5 py-1 text-stone-300 transition hover:text-white"
                   >
                     BACK ART
@@ -311,7 +204,7 @@
                     alt="Black oversized T-shirt mockup on models, showing the slogan on the front and dramatic baroque portrait on the back"
                     class="h-[370px] w-full object-contain sm:h-[460px]"
                     fetchpriority="high"
-                    onerror="renderDualFallback(this)"
+                    data-image-fallback="dual"
                   />
                   <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-surface/95 px-4 py-2.5 font-mono text-[10px] tracking-[0.14em] text-stone-300 sm:text-[11px]">
                     <span>FIT: OVERSIZED</span>
@@ -329,7 +222,7 @@
                       class="max-h-full w-auto object-contain rounded-lg"
                       loading="lazy"
                       decoding="async"
-                      onerror="renderFrontFallback(this)"
+                      data-image-fallback="front"
                     />
                   </div>
                   <div class="flex items-center justify-between border-t border-white/10 bg-surface/95 px-4 py-2.5 font-mono text-[11px] text-champagne">
@@ -343,11 +236,11 @@
                   <div class="flex h-[370px] flex-col items-center justify-center bg-black p-6 text-center sm:h-[460px]">
                     <img
                       src="assets/shirt_back_print_ready.png"
-                      alt="Print-ready full-back artwork depicting a figure in ornate gold brocade holding a rifle before classical frescoes"
+                      alt="Print-ready full-back artwork with an ornate portrait-like figure and firearm imagery before classical frescoes"
                       class="max-h-full w-auto object-contain rounded-lg"
                       loading="lazy"
                       decoding="async"
-                      onerror="renderBackFallback(this)"
+                      data-image-fallback="back"
                     />
                   </div>
                   <div class="flex items-center justify-between border-t border-white/10 bg-surface/95 px-4 py-2.5 font-mono text-[11px] text-champagne">
@@ -364,7 +257,7 @@
                 </p>
                 <button
                   type="button"
-                  onclick="scrollToPurchase()"
+                  data-action="scroll-to-purchase"
                   class="font-mono text-xs font-semibold tracking-wider text-gold underline decoration-gold/50 underline-offset-4 transition hover:text-goldLight"
                 >
                   SELECT SIZE &amp; ACQUIRE →
@@ -385,19 +278,28 @@
           <!-- Narrative Column -->
           <div class="space-y-6 lg:col-span-6">
             <div class="font-mono text-xs tracking-[0.22em] text-gold">
-              01 // THE UNDERGROUND MANIFESTO
+              01 // THE ATTENTION MANIFESTO
             </div>
             <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              NOT ANOTHER SHIRT. YOUR FIRST GENIUS RETARD ACQUISITION.
+              A QUESTION TO WEAR. A QUESTION TO CARRY.
             </h2>
             <p class="text-base leading-relaxed text-stone-300">
-              The <strong class="text-white">THOUSAND THINGS OVERSIZED TEE</strong> is the singular flagship release from the Genius Retard underground. No seasonal catalog sprawl, no distractions—just one high-voltage statement built for minds that run ten tabs open at 3:00 AM.
+              The <strong class="text-white">THOUSAND THINGS OVERSIZED TEE</strong> begins with a familiar feeling: too many tabs open in your head, while the feed keeps asking for one more. “A thousand things” is a feeling, not a statistic. The slogan is a reminder that attention is limited—and choosing what deserves it is an act of agency.
             </p>
             <p class="text-base leading-relaxed text-stone-300">
-              It pairs raw, unapologetic street swagger with classical baroque weight: commanding gold typography across the chest that calls out the noise in your head, and a dramatic full-back composition featuring a sovereign figure in gold brocade holding a rifle before classical frescoes and stone.
+              The shirt turns that reminder into something you can wear: gold type up front, a baroque frame on the back, and a question that travels with you—who wrote this rule, who benefits, who carries its cost, and what evidence would change your mind?
+            </p>
+            <div class="hud-bracket rounded-xl border border-gold/30 bg-obsidian p-5">
+              <h3 class="font-display text-lg font-bold text-goldLight">ATTENTION IS A STARTING POINT, NOT A WEAPON.</h3>
+              <p class="mt-2 text-sm leading-relaxed text-stone-300">
+                This is a nonpartisan, nonviolent invitation to look closer—not an accusation against a named person, party, or group. Check primary sources, compare claims before sharing, submit a public comment while a docket is open, contact elected representatives, vote, report consumer fraud, or work with neighbors. Challenge decisions with evidence and lawful civic action; do not threaten, harass, or harm people.
+              </p>
+            </div>
+            <p class="text-xs leading-relaxed text-stone-400">
+              ARTWORK REVIEW: the current back illustration includes a firearm and a portrait-like figure. Before any sale or paid promotion, confirm written rights for the artwork, likeness, and any recognizable visual references, plus platform suitability. If clearance is uncertain, replace it with an original nonviolent design—an ornate open rulebook, broken gilded frame, or question-mark motif. The garment and campaign are not affiliated with any game, public figure, organization, or political cause.
             </p>
 
-            <!-- Gaming-Inspired "MIND STREAM" Selector Tabs -->
+            <!-- "MIND STREAM" Selector Tabs -->
             <div class="space-y-3 pt-2">
               <div class="font-mono text-[11px] tracking-[0.18em] text-stone-400">
                 MIND STREAM // SELECT A SIGNAL LAYER
@@ -406,8 +308,7 @@
               <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <button
                   type="button"
-                  data-stream="chest"
-                  onclick="setMindStream('chest')"
+                  data-action="mind-stream" data-stream="chest"
                   class="mind-stream-btn rounded-xl border border-gold bg-gold/15 p-3 text-left transition"
                 >
                   <div class="font-mono text-[10px] font-bold text-gold">01 // CHEST</div>
@@ -416,8 +317,7 @@
 
                 <button
                   type="button"
-                  data-stream="back"
-                  onclick="setMindStream('back')"
+                  data-action="mind-stream" data-stream="back"
                   class="mind-stream-btn rounded-xl border border-white/10 bg-surface p-3 text-left transition hover:border-gold/40"
                 >
                   <div class="font-mono text-[10px] font-bold text-stone-400">02 // BACK</div>
@@ -426,8 +326,7 @@
 
                 <button
                   type="button"
-                  data-stream="fit"
-                  onclick="setMindStream('fit')"
+                  data-action="mind-stream" data-stream="fit"
                   class="mind-stream-btn rounded-xl border border-white/10 bg-surface p-3 text-left transition hover:border-gold/40"
                 >
                   <div class="font-mono text-[10px] font-bold text-stone-400">03 // FORM</div>
@@ -461,7 +360,7 @@
                   class="h-64 w-full object-contain sm:h-72"
                   loading="lazy"
                   decoding="async"
-                  onerror="renderDualFallback(this)"
+                  data-image-fallback="dual"
                 />
               </div>
               <div class="mt-3 flex items-center justify-between px-1 font-mono text-[11px] text-stone-400">
@@ -478,7 +377,7 @@
                   class="max-h-full w-auto object-contain"
                   loading="lazy"
                   decoding="async"
-                  onerror="renderFrontFallback(this)"
+                  data-image-fallback="front"
                 />
               </div>
               <div class="mt-2.5 px-1">
@@ -495,7 +394,7 @@
                   class="max-h-full w-auto object-contain"
                   loading="lazy"
                   decoding="async"
-                  onerror="renderBackFallback(this)"
+                  data-image-fallback="back"
                 />
               </div>
               <div class="mt-2.5 px-1">
@@ -537,7 +436,7 @@
                   <button
                     type="button"
                     id="inspect-btn-back"
-                    onclick="setInspectArtwork('back')"
+                    data-action="inspect-artwork" data-artwork="back"
                     class="rounded-lg border border-gold bg-gold/15 px-3 py-1.5 font-semibold text-goldLight transition"
                   >
                     BACK PRINT
@@ -545,7 +444,7 @@
                   <button
                     type="button"
                     id="inspect-btn-front"
-                    onclick="setInspectArtwork('front')"
+                    data-action="inspect-artwork" data-artwork="front"
                     class="rounded-lg border border-white/15 bg-surface px-3 py-1.5 text-stone-300 transition hover:border-gold/50 hover:text-white"
                   >
                     FRONT PRINT
@@ -553,7 +452,7 @@
                   <button
                     type="button"
                     id="inspect-btn-mockup"
-                    onclick="setInspectArtwork('mockup')"
+                    data-action="inspect-artwork" data-artwork="mockup"
                     class="rounded-lg border border-white/15 bg-surface px-3 py-1.5 text-stone-300 transition hover:border-gold/50 hover:text-white"
                   >
                     FULL TEE MOCKUP
@@ -563,7 +462,7 @@
                 <button
                   type="button"
                   id="loupe-toggle-btn"
-                  onclick="toggleLoupe()"
+                  data-action="toggle-loupe"
                   aria-pressed="true"
                   class="inline-flex items-center gap-2 rounded-lg border border-gold/40 bg-surface px-3 py-1.5 font-mono text-xs font-semibold text-gold transition hover:bg-gold/10"
                 >
@@ -576,12 +475,6 @@
               <div
                 id="loupe-container"
                 class="relative flex h-[360px] cursor-crosshair items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black select-none sm:h-[430px]"
-                onmousemove="handleLoupeMove(event)"
-                onmouseenter="handleLoupeEnter()"
-                onmouseleave="handleLoupeLeave()"
-                ontouchmove="handleLoupeTouch(event)"
-                ontouchstart="handleLoupeTouch(event)"
-                ontouchend="handleLoupeLeave()"
               >
                 <img
                   id="inspect-image"
@@ -590,7 +483,7 @@
                   class="max-h-full max-w-full object-contain transition-opacity duration-200"
                   loading="lazy"
                   decoding="async"
-                  onerror="handleInspectImageError(this)"
+                  data-image-fallback="inspect"
                 />
                 <div id="loupe-lens" aria-hidden="true"></div>
               </div>
@@ -638,7 +531,7 @@
                 </div>
                 <button
                   type="button"
-                  onclick="scrollToPurchase()"
+                  data-action="scroll-to-purchase"
                   class="font-mono text-[11px] text-gold underline underline-offset-2 hover:text-goldLight"
                 >
                   SHOP THE DROP →
@@ -679,7 +572,7 @@
                   class="h-full w-full object-contain"
                   loading="lazy"
                   decoding="async"
-                  onerror="renderDualFallback(this)"
+                  data-image-fallback="dual"
                 />
               </div>
 
@@ -728,7 +621,7 @@
                   data-color="Black (Primary)"
                   data-swatch="#121215"
                   data-variant-note="Primary Printful Variant"
-                  onclick="selectColor(this)"
+                  data-action="select-color"
                   class="color-btn flex items-center gap-3 rounded-xl border-2 border-gold bg-surface px-4 py-3 text-left transition"
                 >
                   <span class="h-5 w-5 rounded-full border border-white/30 bg-[#121215]"></span>
@@ -752,11 +645,11 @@
               </div>
 
               <div class="mt-2.5 grid grid-cols-5 gap-2" id="size-options" role="radiogroup" aria-label="Select Shirt Size">
-                <button type="button" data-size="S" onclick="selectSize('S')" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">S</button>
-                <button type="button" data-size="M" onclick="selectSize('M')" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">M</button>
-                <button type="button" data-size="L" onclick="selectSize('L')" class="size-btn rounded-xl border-2 border-gold bg-gold/15 py-3 font-mono text-xs font-bold text-goldLight transition">L</button>
-                <button type="button" data-size="XL" onclick="selectSize('XL')" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">XL</button>
-                <button type="button" data-size="2XL" onclick="selectSize('2XL')" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">2XL</button>
+                <button type="button" data-size="S" data-action="select-size" data-size="S" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">S</button>
+                <button type="button" data-size="M" data-action="select-size" data-size="M" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">M</button>
+                <button type="button" data-size="L" data-action="select-size" data-size="L" class="size-btn rounded-xl border-2 border-gold bg-gold/15 py-3 font-mono text-xs font-bold text-goldLight transition">L</button>
+                <button type="button" data-size="XL" data-action="select-size" data-size="XL" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">XL</button>
+                <button type="button" data-size="2XL" data-action="select-size" data-size="2XL" class="size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60">2XL</button>
               </div>
             </div>
 
@@ -772,7 +665,7 @@
               <div class="inline-flex items-center rounded-xl border border-white/15 bg-obsidian p-1">
                 <button
                   type="button"
-                  onclick="adjustQuantity(-1)"
+                  data-action="adjust-quantity" data-delta="-1"
                   aria-label="Decrease quantity"
                   class="flex h-9 w-9 items-center justify-center rounded-lg font-mono text-base font-bold text-white transition hover:bg-surfaceHover hover:text-gold"
                 >
@@ -781,7 +674,7 @@
                 <span id="quantity-value" class="min-w-[44px] text-center font-mono text-sm font-bold text-goldLight">1</span>
                 <button
                   type="button"
-                  onclick="adjustQuantity(1)"
+                  data-action="adjust-quantity" data-delta="1"
                   aria-label="Increase quantity"
                   class="flex h-9 w-9 items-center justify-center rounded-lg font-mono text-base font-bold text-white transition hover:bg-surfaceHover hover:text-gold"
                 >
@@ -797,7 +690,7 @@
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button
                 type="button"
-                onclick="addCurrentSelectionToCart(false)"
+                data-action="add-selection" data-open-checkout="false"
                 class="inline-flex items-center justify-center gap-2 rounded-xl border border-gold/60 bg-surface px-6 py-4 font-mono text-xs font-bold tracking-[0.16em] text-goldLight transition hover:border-gold hover:bg-gold/15"
               >
                 <span>ADD TO CART</span>
@@ -805,7 +698,7 @@
 
               <button
                 type="button"
-                onclick="addCurrentSelectionToCart(true)"
+                data-action="add-selection" data-open-checkout="true"
                 class="hud-bracket inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 px-6 py-4 font-mono text-xs font-bold tracking-[0.18em] text-obsidian shadow-lg shadow-gold/15 transition hover:brightness-110"
               >
                 <span>BUY NOW // STRIPE</span>
@@ -857,7 +750,7 @@
             <button
               type="button"
               id="unit-btn-in"
-              onclick="setMeasurementUnit('in')"
+              data-action="measurement-unit" data-unit="in"
               class="rounded-lg bg-gold px-4 py-2 font-bold text-obsidian transition"
             >
               INCHES (IN)
@@ -865,7 +758,7 @@
             <button
               type="button"
               id="unit-btn-cm"
-              onclick="setMeasurementUnit('cm')"
+              data-action="measurement-unit" data-unit="cm"
               class="rounded-lg px-4 py-2 font-semibold text-stone-300 transition hover:text-white"
             >
               CENTIMETERS (CM)
@@ -908,7 +801,7 @@
               <label for="fit-height-select" class="block font-mono text-[11px] text-stone-400">YOUR BUILD / HEIGHT RANGE</label>
               <select
                 id="fit-height-select"
-                onchange="updateFitRecommendation()"
+                data-change-action="fit-recommendation"
                 class="w-full rounded-xl border border-white/15 bg-obsidian px-3.5 py-2.5 font-mono text-xs text-white focus:border-gold focus:outline-none"
               >
                 <option value="compact">5'4" – 5'7" (162–170 cm)</option>
@@ -921,7 +814,7 @@
               <button
                 type="button"
                 id="fit-style-standard"
-                onclick="setFitStyle('standard')"
+                data-action="fit-style" data-style="standard"
                 class="rounded-xl border border-gold bg-gold/15 px-3 py-2.5 font-semibold text-goldLight transition"
               >
                 STANDARD OVERSIZED
@@ -929,7 +822,7 @@
               <button
                 type="button"
                 id="fit-style-boxy"
-                onclick="setFitStyle('boxy')"
+                data-action="fit-style" data-style="boxy"
                 class="rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-stone-300 transition hover:border-gold/50"
               >
                 BOXY DROP
@@ -944,7 +837,7 @@
               </p>
               <button
                 type="button"
-                onclick="applySuggestedSize()"
+                data-action="suggested-size"
                 class="mt-3 w-full rounded-lg border border-gold/50 bg-gold/10 py-2 font-mono text-[11px] font-semibold text-goldLight transition hover:bg-gold hover:text-obsidian"
               >
                 SELECT THIS SIZE IN PURCHASE
@@ -986,7 +879,7 @@
           <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onclick="scrollToPurchase()"
+              data-action="scroll-to-purchase"
               class="rounded-xl bg-gold px-5 py-3 font-mono text-xs font-bold tracking-wider text-obsidian transition hover:bg-goldLight"
             >
               BE AN EARLY ACQUIRER
@@ -1019,7 +912,7 @@
             Right now, Genius Retard is 100% locked onto the <strong class="text-white">THOUSAND THINGS OVERSIZED TEE</strong>. Drop your email below to receive direct alerts when future releases or restock waves go live.
           </p>
 
-          <form id="drop-list-form" onsubmit="handleDropSignup(event)" class="mx-auto mt-6 flex max-w-lg flex-col gap-3">
+          <form id="drop-list-form"  class="mx-auto mt-6 flex max-w-lg flex-col gap-3">
             <label for="drop-name" class="sr-only">Name (optional)</label>
             <input id="drop-name" type="text" maxlength="120" autocomplete="name" placeholder="Name (optional)" class="w-full rounded-xl border border-white/15 bg-obsidian px-4 py-3.5 font-mono text-xs text-white placeholder-stone-500 focus:border-gold focus:outline-none sm:text-sm" />
             <label for="drop-email" class="sr-only">Email address</label>
@@ -1077,14 +970,14 @@
       <div class="flex items-center gap-2">
         <button
           type="button"
-          onclick="addCurrentSelectionToCart(false)"
+          data-action="add-selection" data-open-checkout="false"
           class="rounded-lg border border-gold/50 bg-surface px-3 py-2 font-mono text-[11px] font-bold text-goldLight"
         >
           + BAG
         </button>
         <button
           type="button"
-          onclick="addCurrentSelectionToCart(true)"
+          data-action="add-selection" data-open-checkout="true"
           class="rounded-lg bg-gold px-3.5 py-2 font-mono text-[11px] font-bold text-obsidian"
         >
           BUY NOW
@@ -1096,7 +989,7 @@
   <!-- =====================================================================
        SLIDE-OVER CART DRAWER
        ===================================================================== -->
-  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm" onclick="toggleCartDrawer(false)"></div>
+  <div id="cart-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm" data-action="close-cart"></div>
   <aside
     id="cart-drawer"
     aria-label="Shopping Bag Drawer"
@@ -1109,7 +1002,7 @@
       </div>
       <button
         type="button"
-        onclick="toggleCartDrawer(false)"
+        data-action="close-cart"
         aria-label="Close bag"
         class="rounded-lg border border-white/15 bg-surface px-2.5 py-1.5 font-mono text-xs text-stone-300 hover:text-white"
       >
@@ -1143,7 +1036,7 @@
 
       <button
         type="button"
-        onclick="openStripeCheckoutModal()"
+        data-action="open-checkout"
         id="cart-checkout-button"
         class="w-full rounded-xl bg-gradient-to-r from-goldLight via-gold to-amber-600 py-3.5 font-mono text-xs font-bold tracking-[0.18em] text-obsidian transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
       >
@@ -1168,7 +1061,7 @@
         </div>
         <button
           type="button"
-          onclick="closeStripeCheckoutModal()"
+          data-action="close-checkout"
           aria-label="Close checkout modal"
           class="rounded-lg border border-white/15 bg-surface px-2.5 py-1 font-mono text-xs text-stone-300 hover:text-white"
         >
@@ -1176,7 +1069,7 @@
         </button>
       </div>
 
-      <form id="stripe-checkout-form" onsubmit="handleStripeCheckout(event)" class="mt-5 space-y-4">
+      <form id="stripe-checkout-form"  class="mt-5 space-y-4">
         <div class="rounded-xl border border-white/10 bg-obsidian p-3.5 font-mono text-xs">
           <div class="flex justify-between text-stone-300">
             <span>ORDER ITEMS</span>
@@ -1233,792 +1126,6 @@
   <!-- =====================================================================
        APPLICATION STATE & INTERACTIVE LOGIC
        ===================================================================== -->
-  <script>
-    /**
-     * Central Storefront State
-     * Strictly scoped to the sole flagship product: THOUSAND THINGS OVERSIZED TEE.
-     * Cart details stay local; all pricing and fulfillment identifiers are confirmed server-side.
-     */
-    const state = {
-      productName: 'THOUSAND THINGS OVERSIZED TEE',
-      brandName: 'GENIUS RETARD',
-      unitPrice: 48,
-      shippingCents: 695,
-      freeShippingThresholdCents: 12000,
-      availableSizes: ['S', 'M', 'L', 'XL', '2XL'],
-      checkoutReady: false,
-      checkoutMode: 'test',
-      fulfillmentEnabled: false,
-      consentVerificationReady: false,
-      selectedColor: 'Black (Primary)',
-      selectedSize: 'L',
-      quantity: 1,
-      cart: [],
-      measurementUnit: 'in',
-      fitStyle: 'standard',
-      inspectArtwork: 'back',
-      loupeEnabled: true,
-      checkoutInProgress: false
-    };
-    const CART_STORAGE_KEY = 'genius-retard-cart-v1';
-
-    // Oversized Tee measurement table (Inches base, converted to CM dynamically)
-    const SIZE_CHART_IN = [
-      { size: 'S',   chest: 22.0, length: 28.0, shoulder: 20.5 },
-      { size: 'M',   chest: 23.5, length: 29.5, shoulder: 21.8 },
-      { size: 'L',   chest: 25.0, length: 31.0, shoulder: 23.0 },
-      { size: 'XL',  chest: 26.8, length: 32.2, shoulder: 24.4 },
-      { size: '2XL', chest: 28.5, length: 33.5, shoulder: 25.8 }
-    ];
-
-    // Mind Stream signal copy for "THE STORY" section
-    const MIND_STREAMS = {
-      chest: {
-        code: 'SIGNAL 01 // CHEST PLACEMENT',
-        title: '"YOU THINK ABOUT A THOUSAND THINGS EVERYDAY / MAKE SURE THIS IS ONE OF \'EM"',
-        desc: 'Centered across the front chest in distressed antique-gold serif lettering anchored by an ornamental filigree divider. Direct, confrontational, and impossible to skim past.'
-      },
-      back: {
-        code: 'SIGNAL 02 // FULL BACK PLACEMENT',
-        title: 'BAROQUE FIGURE, GOLD BROCADE & CLASSICAL FRESCO',
-        desc: 'A high-impact full-back print depicting a sharp-jawed figure in a gold-patterned jacket holding a rifle against classical wall paintings and sculpture—built to command attention from behind.'
-      },
-      fit: {
-        code: 'SIGNAL 03 // GARMENT SILHOUETTE',
-        title: 'OVERSIZED STREETWEAR CUT ON BLACK',
-        desc: 'Designed with an oversized cut and DTG print placement across the front and full back so the artwork reads clearly whether worn solo or layered.'
-      }
-    };
-
-    // Inspection artwork metadata
-    const INSPECT_ASSETS = {
-      back: {
-        src: 'assets/shirt_back_print_ready.png',
-        alt: 'Print-ready 4500 by 5400 pixel full-back artwork of a gold-brocade figure before classical frescoes',
-        caption: 'BACK PRINT FILE // 4500 × 5400 PX PNG'
-      },
-      front: {
-        src: 'assets/shirt_front_print_ready.png',
-        alt: 'Print-ready 4500 by 5400 pixel front typography and filigree artwork',
-        caption: 'FRONT PRINT FILE // 4500 × 5400 PX PNG'
-      },
-      mockup: {
-        src: 'assets/black-oversized-tee-mockup.png',
-        alt: 'Black oversized tee mockup worn front and back, showing both print placements',
-        caption: 'APPAREL MOCKUP // FRONT + BACK'
-      }
-    };
-
-    /* -----------------------------------------------------------------------
-       Fallback SVG / Canvas Helpers (Prevent broken icons if local image fails)
-       ----------------------------------------------------------------------- */
-    function makeSvgDataUrl(title, subtitle, accent = '#d4af37') {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-        <rect width="800" height="800" fill="#09090c"/>
-        <rect x="36" y="36" width="728" height="728" rx="20" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2"/>
-        <text x="400" y="365" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="22" letter-spacing="5">${title}</text>
-        <text x="400" y="412" text-anchor="middle" fill="#e5e7eb" font-family="sans-serif" font-size="18">${subtitle}</text>
-        <text x="400" y="452" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="14">GENIUS RETARD // THOUSAND THINGS OVERSIZED TEE</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    function renderFrontFallback(img) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = '1';
-      img.src = makeSvgDataUrl('FRONT PRINT ARTWORK', 'YOU THINK ABOUT A THOUSAND THINGS EVERYDAY');
-    }
-
-    function renderBackFallback(img) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = '1';
-      img.src = makeSvgDataUrl('FULL BACK PRINT ARTWORK', 'BAROQUE FIGURE • BROCADE • RIFLE • FRESCO');
-    }
-
-    function renderDualFallback(img) {
-      if (img.dataset.fallbackApplied) return;
-      img.dataset.fallbackApplied = '1';
-      img.src = makeSvgDataUrl('BLACK OVERSIZED TEE', 'FIT: OVERSIZED • PRINT: DTG • FRONT & FULL BACK');
-    }
-
-    function handleInspectImageError(img) {
-      if (state.inspectArtwork === 'front') renderFrontFallback(img);
-      else if (state.inspectArtwork === 'mockup') renderDualFallback(img);
-      else renderBackFallback(img);
-      syncLoupeBackground();
-    }
-
-    /* -----------------------------------------------------------------------
-       Server-owned product configuration and price display
-       ----------------------------------------------------------------------- */
-    function formatUnitPrice() {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(state.unitPrice);
-    }
-
-    function formatShortPrice() {
-      return formatUnitPrice();
-    }
-
-    function formatMoney(cents) {
-      return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(cents / 100);
-    }
-
-    function syncSizeAvailability() {
-      document.querySelectorAll('.size-btn').forEach((btn) => {
-        const available = state.availableSizes.includes(btn.dataset.size);
-        btn.disabled = !available;
-        btn.setAttribute('aria-disabled', String(!available));
-        btn.title = available ? `Select size ${btn.dataset.size}` : 'This size is not configured for checkout yet.';
-        btn.classList.toggle('opacity-40', !available);
-        btn.classList.toggle('cursor-not-allowed', !available);
-      });
-    }
-
-    async function loadStoreConfig() {
-      const pill = document.getElementById('price-status-pill');
-      const modeNote = document.getElementById('checkout-mode-note');
-      try {
-        const response = await fetch('/api/config', { cache: 'no-store' });
-        const config = await response.json();
-        if (!response.ok) throw new Error(config.error || 'Store configuration is unavailable.');
-        state.unitPrice = config.priceCents / 100;
-        state.shippingCents = config.shippingCents;
-        state.freeShippingThresholdCents = config.freeShippingThresholdCents;
-        state.availableSizes = config.availableSizes;
-        state.checkoutMode = config.checkoutMode;
-        state.fulfillmentEnabled = config.fulfillmentEnabled;
-        state.consentVerificationReady = config.consentVerificationReady;
-        const consentNote = document.getElementById('checkout-consent-note');
-        if (consentNote) {
-          consentNote.textContent = state.consentVerificationReady
-            ? 'A one-time link will be emailed. You are subscribed only after confirming that link.'
-            : 'Email verification is not configured; checkout still works, but this request will not subscribe you.';
-        }
-        state.checkoutReady = config.checkoutReady && state.availableSizes.length > 0;
-        if (modeNote) {
-          modeNote.textContent = state.checkoutMode === 'test'
-            ? 'Stripe test checkout records test orders for CRM verification only; it never creates Printful orders.'
-            : state.fulfillmentEnabled
-              ? 'Live orders are sent to Printful only after a signed webhook confirms a paid live Stripe session.'
-              : 'Live checkout is disabled until Stripe, Printful, database, and product settings are complete.';
-        }
-        if (pill) {
-          pill.textContent = !state.checkoutReady
-            ? 'CHECKOUT SETUP REQUIRED'
-            : state.checkoutMode === 'test' ? 'STRIPE TEST MODE' : 'LIVE CHECKOUT READY';
-          pill.className = state.checkoutReady
-            ? 'rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300'
-            : 'rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300';
-        }
-      } catch (error) {
-        state.checkoutReady = false;
-        state.consentVerificationReady = false;
-        const consentNote = document.getElementById('checkout-consent-note');
-        if (consentNote) consentNote.textContent = 'Email verification status is unavailable; this request will not subscribe you unless you confirm a verification email.';
-        if (modeNote) modeNote.textContent = 'Checkout is disabled until the server has valid mode-matched Stripe settings and product variants.';
-        if (pill) {
-          pill.textContent = 'STORE STATUS UNAVAILABLE';
-          pill.className = 'rounded bg-red-500/15 px-2 py-0.5 font-mono text-[10px] text-red-300';
-        }
-      }
-      syncSizeAvailability();
-      if (state.availableSizes.length && !state.availableSizes.includes(state.selectedSize)) {
-        selectSize(state.availableSizes[0]);
-      }
-      renderSizeGuideTable();
-      syncPriceDisplays();
-    }
-
-    function syncPriceDisplays() {
-      const heroPrice = document.getElementById('hero-price-display');
-      const purchaseUnitPrice = document.getElementById('purchase-unit-price');
-      const mobilePrice = document.getElementById('mobile-bar-price');
-      const pill = document.getElementById('price-status-pill');
-
-      if (heroPrice) heroPrice.textContent = formatUnitPrice();
-      if (purchaseUnitPrice) purchaseUnitPrice.textContent = formatShortPrice();
-      if (mobilePrice) mobilePrice.textContent = formatShortPrice();
-
-      if (pill) {
-        pill.textContent = !state.checkoutReady
-          ? 'CHECKOUT SETUP REQUIRED'
-          : state.checkoutMode === 'test' ? 'STRIPE TEST MODE' : 'LIVE CHECKOUT READY';
-        pill.className = state.checkoutReady
-          ? 'rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300'
-          : 'rounded bg-amber-500/15 px-2 py-0.5 font-mono text-[10px] text-amber-300';
-      }
-      renderCartDrawer();
-    }
-
-    /* -----------------------------------------------------------------------
-       Hero View Switcher & Mind Stream Tabs
-       ----------------------------------------------------------------------- */
-    function setHeroViewMode(mode) {
-      const views = {
-        dual: document.getElementById('hero-view-dual'),
-        front: document.getElementById('hero-view-front'),
-        back: document.getElementById('hero-view-back')
-      };
-      const labels = {
-        dual: 'DUAL FRONT & BACK',
-        front: 'FRONT CHEST ARTWORK',
-        back: 'FULL BACK ARTWORK'
-      };
-
-      Object.keys(views).forEach((key) => {
-        if (views[key]) views[key].classList.toggle('hidden', key !== mode);
-      });
-
-      document.querySelectorAll('.hero-mode-btn').forEach((btn) => {
-        const active = btn.dataset.heroMode === mode;
-        btn.className = active
-          ? 'hero-mode-btn rounded-md bg-gold px-2.5 py-1 font-semibold text-obsidian transition'
-          : 'hero-mode-btn rounded-md px-2.5 py-1 text-stone-300 transition hover:text-white';
-      });
-
-      const labelEl = document.getElementById('hero-active-view-label');
-      if (labelEl) labelEl.textContent = labels[mode] || 'DUAL FRONT & BACK';
-    }
-
-    function setMindStream(streamKey) {
-      const data = MIND_STREAMS[streamKey];
-      if (!data) return;
-
-      document.querySelectorAll('.mind-stream-btn').forEach((btn) => {
-        const isSelected = btn.dataset.stream === streamKey;
-        btn.className = isSelected
-          ? 'mind-stream-btn rounded-xl border border-gold bg-gold/15 p-3 text-left transition'
-          : 'mind-stream-btn rounded-xl border border-white/10 bg-surface p-3 text-left transition hover:border-gold/40';
-      });
-
-      document.getElementById('stream-code').textContent = data.code;
-      document.getElementById('stream-title').textContent = data.title;
-      document.getElementById('stream-desc').textContent = data.desc;
-    }
-
-    /* -----------------------------------------------------------------------
-       Close-Up Magnifier Loupe
-       ----------------------------------------------------------------------- */
-    function setInspectArtwork(key) {
-      const asset = INSPECT_ASSETS[key];
-      if (!asset) return;
-      state.inspectArtwork = key;
-
-      const img = document.getElementById('inspect-image');
-      delete img.dataset.fallbackApplied;
-      img.src = asset.src;
-      img.alt = asset.alt;
-      document.getElementById('inspect-caption').textContent = asset.caption;
-
-      ['back', 'front', 'mockup'].forEach((k) => {
-        const btn = document.getElementById('inspect-btn-' + k);
-        if (!btn) return;
-        btn.className = k === key
-          ? 'rounded-lg border border-gold bg-gold/15 px-3 py-1.5 font-semibold text-goldLight transition'
-          : 'rounded-lg border border-white/15 bg-surface px-3 py-1.5 text-stone-300 transition hover:border-gold/50 hover:text-white';
-      });
-
-      syncLoupeBackground();
-    }
-
-    function toggleLoupe() {
-      state.loupeEnabled = !state.loupeEnabled;
-      const lens = document.getElementById('loupe-lens');
-      const statusText = document.getElementById('loupe-status-text');
-      const btn = document.getElementById('loupe-toggle-btn');
-
-      statusText.textContent = state.loupeEnabled ? 'ON' : 'OFF';
-      btn.setAttribute('aria-pressed', String(state.loupeEnabled));
-      if (!state.loupeEnabled) {
-        lens.style.display = 'none';
-      } else {
-        syncLoupeBackground();
-      }
-    }
-
-    function syncLoupeBackground() {
-      const img = document.getElementById('inspect-image');
-      const lens = document.getElementById('loupe-lens');
-      if (!img || !lens) return;
-      lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
-    }
-
-    function handleLoupeEnter() {
-      if (!state.loupeEnabled) return;
-      syncLoupeBackground();
-      document.getElementById('loupe-lens').style.display = 'block';
-    }
-
-    function handleLoupeLeave() {
-      document.getElementById('loupe-lens').style.display = 'none';
-    }
-
-    function updateLoupePosition(clientX, clientY) {
-      if (!state.loupeEnabled) return;
-      const container = document.getElementById('loupe-container');
-      const lens = document.getElementById('loupe-lens');
-      const rect = container.getBoundingClientRect();
-
-      const x = Math.max(0, Math.min(clientX - rect.left, rect.width));
-      const y = Math.max(0, Math.min(clientY - rect.top, rect.height));
-
-      const zoom = 2.2;
-      const bgW = rect.width * zoom;
-      const bgH = rect.height * zoom;
-      const bgX = -(x * zoom - lens.offsetWidth / 2);
-      const bgY = -(y * zoom - lens.offsetHeight / 2);
-
-      lens.style.display = 'block';
-      lens.style.left = x + 'px';
-      lens.style.top = y + 'px';
-      lens.style.backgroundSize = `${bgW}px ${bgH}px`;
-      lens.style.backgroundPosition = `${bgX}px ${bgY}px`;
-    }
-
-    function handleLoupeMove(e) {
-      updateLoupePosition(e.clientX, e.clientY);
-    }
-
-    function handleLoupeTouch(e) {
-      if (!state.loupeEnabled || !e.touches || !e.touches.length) return;
-      updateLoupePosition(e.touches[0].clientX, e.touches[0].clientY);
-    }
-
-    /* -----------------------------------------------------------------------
-       Purchase Selection, Persistent Cart & Stripe Checkout
-       ----------------------------------------------------------------------- */
-    function scrollToPurchase() {
-      const el = document.getElementById('purchase');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function selectColor(btn) {
-      state.selectedColor = btn.dataset.color;
-      document.getElementById('selected-color-label').textContent = state.selectedColor;
-
-      document.querySelectorAll('.color-btn').forEach((b) => {
-        const active = b === btn;
-        b.className = active
-          ? 'color-btn flex items-center gap-3 rounded-xl border-2 border-gold bg-surface px-4 py-3 text-left transition'
-          : 'color-btn flex items-center gap-3 rounded-xl border border-white/15 bg-surface/60 px-4 py-3 text-left transition hover:border-gold/50';
-      });
-      syncSelectionLabels();
-    }
-
-    function selectSize(size) {
-      if (!state.availableSizes.includes(size)) return;
-      state.selectedSize = size;
-      document.querySelectorAll('.size-btn').forEach((btn) => {
-        const active = btn.dataset.size === size;
-        btn.className = active
-          ? 'size-btn rounded-xl border-2 border-gold bg-gold/15 py-3 font-mono text-xs font-bold text-goldLight transition'
-          : 'size-btn rounded-xl border border-white/15 bg-surface py-3 font-mono text-xs font-semibold text-stone-200 transition hover:border-gold/60';
-      });
-      syncSelectionLabels();
-    }
-
-    function adjustQuantity(delta) {
-      state.quantity = Math.max(1, Math.min(10, state.quantity + delta));
-      document.getElementById('quantity-value').textContent = String(state.quantity);
-    }
-
-    function syncSelectionLabels() {
-      const shortColor = state.selectedColor.startsWith('Black') ? 'BLACK' : 'EXTRA VARIANT';
-      document.getElementById('active-variant-summary').textContent = `${shortColor} • SIZE ${state.selectedSize}`;
-      const mobileVar = document.getElementById('mobile-bar-variant');
-      if (mobileVar) mobileVar.textContent = `${shortColor} / ${state.selectedSize}`;
-    }
-
-    function showPurchaseFeedback(msg) {
-      const box = document.getElementById('purchase-feedback');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-    }
-
-    function persistCart() {
-      try {
-        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart.map(({ size, qty }) => ({ size, qty }))));
-      } catch {
-        showPurchaseFeedback('Your bag is available for this visit, but this browser cannot save it for later.');
-      }
-    }
-
-    function restoreCart() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || '[]');
-        if (!Array.isArray(saved)) throw new Error('Invalid saved bag.');
-        const quantities = new Map();
-        saved.forEach((item) => {
-          if (!item || !['S', 'M', 'L', 'XL', '2XL'].includes(item.size) || !Number.isInteger(item.qty) || item.qty < 1) return;
-          quantities.set(item.size, Math.min(10, (quantities.get(item.size) || 0) + item.qty));
-        });
-        state.cart = Array.from(quantities, ([size, qty]) => ({
-          id: size,
-          name: state.productName,
-          color: 'Black',
-          size,
-          qty
-        }));
-      } catch {
-        try { localStorage.removeItem(CART_STORAGE_KEY); } catch { /* Storage may be disabled by the browser. */ }
-        state.cart = [];
-      }
-    }
-
-    function addCurrentSelectionToCart(openCheckoutImmediately) {
-      const existingIndex = state.cart.findIndex((item) => item.size === state.selectedSize);
-      if (existingIndex > -1) {
-        if (state.cart[existingIndex].qty + state.quantity > 10) {
-          showPurchaseFeedback('Maximum quantity is 10 per size.');
-          return;
-        }
-        state.cart[existingIndex].qty += state.quantity;
-      } else {
-        if (state.cart.length >= 5) {
-          showPurchaseFeedback('Your bag already contains every available size.');
-          return;
-        }
-        state.cart.push({
-          id: state.selectedSize,
-          name: state.productName,
-          color: 'Black',
-          size: state.selectedSize,
-          qty: state.quantity
-        });
-      }
-
-      persistCart();
-      renderCartDrawer();
-      showPurchaseFeedback(`Added ${state.quantity} × ${state.productName} (Black, Size ${state.selectedSize}) to bag.`);
-
-      if (openCheckoutImmediately) openStripeCheckoutModal();
-      else toggleCartDrawer(true);
-    }
-
-    function updateCartItemQty(index, delta) {
-      if (!state.cart[index]) return;
-      const nextQty = state.cart[index].qty + delta;
-      if (nextQty <= 0) state.cart.splice(index, 1);
-      else state.cart[index].qty = Math.min(10, nextQty);
-      persistCart();
-      renderCartDrawer();
-    }
-
-    function cartSubtotalCents() {
-      return state.cart.reduce((sum, item) => sum + Math.round(state.unitPrice * 100) * item.qty, 0);
-    }
-
-    function cartShippingCents() {
-      const subtotal = cartSubtotalCents();
-      return subtotal > 0 && subtotal < state.freeShippingThresholdCents ? state.shippingCents : 0;
-    }
-
-    function renderCartDrawer() {
-      const container = document.getElementById('cart-items-container');
-      const badge = document.getElementById('cart-count-badge');
-      const subtotalEl = document.getElementById('cart-subtotal');
-      const shippingEl = document.getElementById('cart-shipping');
-      const totalEl = document.getElementById('cart-total');
-      const checkoutButton = document.getElementById('cart-checkout-button');
-      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      badge.textContent = String(totalCount);
-      checkoutButton.disabled = totalCount === 0;
-
-      if (state.cart.length === 0) {
-        container.innerHTML = `
-          <div class="rounded-xl border border-dashed border-white/15 bg-obsidian p-6 text-center">
-            <div class="font-mono text-xs text-stone-400">YOUR BAG IS EMPTY</div>
-            <p class="mt-1.5 text-xs text-stone-500">Choose a size to begin your acquisition.</p>
-          </div>
-        `;
-        subtotalEl.textContent = formatMoney(0);
-        shippingEl.textContent = formatMoney(0);
-        totalEl.textContent = formatMoney(0);
-        return;
-      }
-
-      container.innerHTML = state.cart.map((item, idx) => `
-        <div class="rounded-xl border border-white/10 bg-obsidian p-3.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-display text-xs font-bold text-white">${state.productName}</div>
-              <div class="mt-0.5 font-mono text-[11px] text-gold">BLACK • SIZE ${item.size}</div>
-            </div>
-            <div class="font-mono text-xs font-bold text-goldLight">${formatMoney(Math.round(state.unitPrice * 100) * item.qty)}</div>
-          </div>
-          <div class="mt-3 flex items-center justify-between">
-            <span class="font-mono text-[10px] text-stone-400">QUANTITY</span>
-            <div class="inline-flex items-center rounded-lg border border-white/15 bg-surface">
-              <button type="button" aria-label="Remove one ${item.size} tee" onclick="updateCartItemQty(${idx}, -1)" class="px-2.5 py-1 font-mono text-xs text-white hover:text-gold">−</button>
-              <span class="px-2 font-mono text-xs font-bold text-goldLight">${item.qty}</span>
-              <button type="button" aria-label="Add one ${item.size} tee" ${item.qty >= 10 ? 'disabled' : ''} onclick="updateCartItemQty(${idx}, 1)" class="px-2.5 py-1 font-mono text-xs text-white hover:text-gold disabled:cursor-not-allowed disabled:opacity-40">+</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-      subtotalEl.textContent = formatMoney(cartSubtotalCents());
-      const shipping = cartShippingCents();
-      shippingEl.textContent = shipping ? formatMoney(shipping) : 'FREE';
-      totalEl.textContent = formatMoney(cartSubtotalCents() + shipping);
-    }
-
-    function toggleCartDrawer(open) {
-      const drawer = document.getElementById('cart-drawer');
-      const backdrop = document.getElementById('cart-drawer-backdrop');
-      if (open) {
-        backdrop.classList.remove('hidden');
-        drawer.classList.remove('translate-x-full');
-      } else {
-        drawer.classList.add('translate-x-full');
-        backdrop.classList.add('hidden');
-      }
-    }
-
-    function openStripeCheckoutModal() {
-      // Include the selected tee when Buy Now is used from the product section.
-      if (state.cart.length === 0) {
-        state.cart.push({
-          id: state.selectedSize,
-          name: state.productName,
-          color: 'Black',
-          size: state.selectedSize,
-          qty: state.quantity
-        });
-        persistCart();
-        renderCartDrawer();
-      }
-
-      toggleCartDrawer(false);
-      const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('checkout-item-count').textContent = `${totalCount} × ${state.productName}`;
-      document.getElementById('checkout-total-display').textContent = formatMoney(cartSubtotalCents() + cartShippingCents());
-      document.getElementById('checkout-error').classList.add('hidden');
-      document.getElementById('stripe-checkout-form').classList.remove('hidden');
-      document.getElementById('stripe-checkout-form').reset();
-      const submit = document.querySelector('#stripe-checkout-form button[type="submit"]');
-      submit.disabled = false;
-      submit.textContent = state.checkoutMode === 'test'
-        ? 'CONTINUE TO STRIPE TEST CHECKOUT'
-        : 'CONTINUE TO SECURE STRIPE CHECKOUT';
-      const modal = document.getElementById('stripe-modal-backdrop');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeStripeCheckoutModal() {
-      const modal = document.getElementById('stripe-modal-backdrop');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function handleStripeCheckout(e) {
-      e.preventDefault();
-      if (state.checkoutInProgress) return;
-      const errorBox = document.getElementById('checkout-error');
-      const submit = document.querySelector('#stripe-checkout-form button[type="submit"]');
-      if (!state.checkoutReady) {
-        errorBox.textContent = 'Secure checkout is unavailable until the Stripe mode, webhook secret, product variant map, and server settings are configured.';
-        errorBox.classList.remove('hidden');
-        return;
-      }
-
-      state.checkoutInProgress = true;
-      submit.disabled = true;
-      submit.textContent = 'CONNECTING TO STRIPE…';
-      errorBox.classList.add('hidden');
-      try {
-        const response = await fetch('/api/checkout', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            items: state.cart.map((item) => ({ size: item.size, quantity: item.qty })),
-            name: document.getElementById('checkout-name').value.trim(),
-            email: document.getElementById('checkout-email').value.trim(),
-            phone: document.getElementById('checkout-phone').value.trim(),
-            marketingConsent: document.getElementById('checkout-marketing-consent').checked
-          })
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'Checkout could not be started.');
-        if (document.getElementById('checkout-marketing-consent').checked) {
-          const notice = result.consentVerification === 'sent'
-            ? 'A confirmation email was sent. You are not subscribed until you confirm it.'
-            : 'Your order can proceed, but no announcement subscription was created because email verification could not be completed.';
-          try { sessionStorage.setItem('checkout-consent-notice', notice); } catch { /* Storage may be disabled by the browser. */ }
-        }
-        const checkoutUrl = new URL(result.url);
-        if (checkoutUrl.protocol !== 'https:' || checkoutUrl.hostname !== 'checkout.stripe.com') {
-          throw new Error('Stripe returned an unexpected checkout destination.');
-        }
-        window.location.assign(checkoutUrl.href);
-      } catch (error) {
-        errorBox.textContent = error.message || 'Secure checkout could not be started. Please try again.';
-        errorBox.classList.remove('hidden');
-        state.checkoutInProgress = false;
-        submit.disabled = false;
-        submit.textContent = state.checkoutMode === 'test'
-          ? 'CONTINUE TO STRIPE TEST CHECKOUT'
-          : 'CONTINUE TO SECURE STRIPE CHECKOUT';
-      }
-    }
-
-    /* -----------------------------------------------------------------------
-       Size Guide & Fit Preference Helper
-       ----------------------------------------------------------------------- */
-    function setMeasurementUnit(unit) {
-      state.measurementUnit = unit;
-      const btnIn = document.getElementById('unit-btn-in');
-      const btnCm = document.getElementById('unit-btn-cm');
-
-      if (unit === 'in') {
-        btnIn.className = 'rounded-lg bg-gold px-4 py-2 font-bold text-obsidian transition';
-        btnCm.className = 'rounded-lg px-4 py-2 font-semibold text-stone-300 transition hover:text-white';
-      } else {
-        btnCm.className = 'rounded-lg bg-gold px-4 py-2 font-bold text-obsidian transition';
-        btnIn.className = 'rounded-lg px-4 py-2 font-semibold text-stone-300 transition hover:text-white';
-      }
-
-      document.querySelectorAll('.unit-label').forEach((el) => {
-        el.textContent = unit.toUpperCase();
-      });
-      renderSizeGuideTable();
-    }
-
-    function formatMeasure(valInInches) {
-      if (state.measurementUnit === 'cm') {
-        return (valInInches * 2.54).toFixed(1);
-      }
-      return valInInches.toFixed(1);
-    }
-
-    function renderSizeGuideTable() {
-      const tbody = document.getElementById('size-guide-tbody');
-      tbody.innerHTML = SIZE_CHART_IN.map((row) => `
-        <tr class="hover:bg-surface/60">
-          <td class="px-4 py-3 font-bold text-white">${row.size}</td>
-          <td class="px-4 py-3">${formatMeasure(row.chest)}</td>
-          <td class="px-4 py-3">${formatMeasure(row.length)}</td>
-          <td class="px-4 py-3">${formatMeasure(row.shoulder)}</td>
-          <td class="px-4 py-3">
-            <button
-              type="button"
-              ${state.availableSizes.includes(row.size) ? '' : 'disabled aria-disabled="true"'}
-              onclick="selectSize('${row.size}'); scrollToPurchase();"
-              class="rounded border border-gold/40 px-2.5 py-1 font-mono text-[11px] text-gold transition hover:bg-gold hover:text-obsidian disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              ${state.availableSizes.includes(row.size) ? `PICK ${row.size}` : 'UNAVAILABLE'}
-            </button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function setFitStyle(style) {
-      state.fitStyle = style;
-      const stdBtn = document.getElementById('fit-style-standard');
-      const boxyBtn = document.getElementById('fit-style-boxy');
-
-      if (style === 'standard') {
-        stdBtn.className = 'rounded-xl border border-gold bg-gold/15 px-3 py-2.5 font-semibold text-goldLight transition';
-        boxyBtn.className = 'rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-stone-300 transition hover:border-gold/50';
-      } else {
-        boxyBtn.className = 'rounded-xl border border-gold bg-gold/15 px-3 py-2.5 font-semibold text-goldLight transition';
-        stdBtn.className = 'rounded-xl border border-white/15 bg-obsidian px-3 py-2.5 text-stone-300 transition hover:border-gold/50';
-      }
-      updateFitRecommendation();
-    }
-
-    function getRecommendedSizeKey() {
-      const height = document.getElementById('fit-height-select').value;
-      const map = {
-        compact: { standard: 'M', boxy: 'L' },
-        mid: { standard: 'L', boxy: 'XL' },
-        tall: { standard: 'XL', boxy: '2XL' }
-      };
-      return (map[height] && map[height][state.fitStyle]) || 'L';
-    }
-
-    function updateFitRecommendation() {
-      const rec = getRecommendedSizeKey();
-      document.getElementById('fit-rec-size').textContent = `SIZE ${rec}`;
-      document.getElementById('fit-rec-note').textContent =
-        state.fitStyle === 'boxy'
-          ? 'Leans into a wider, extra-roomy boxy drop across the chest and shoulders.'
-          : 'Delivers a balanced oversized drape with clean room across the torso and sleeves.';
-    }
-
-    function applySuggestedSize() {
-      const rec = getRecommendedSizeKey();
-      selectSize(rec);
-      scrollToPurchase();
-    }
-
-    /* -----------------------------------------------------------------------
-       Drop List Signup Form
-       ----------------------------------------------------------------------- */
-    async function handleDropSignup(e) {
-      e.preventDefault();
-      const form = e.currentTarget;
-      const conf = document.getElementById('drop-list-confirmation');
-      const emailInput = document.getElementById('drop-email');
-      const nameInput = document.getElementById('drop-name');
-      const consent = document.getElementById('drop-consent');
-      const button = e.currentTarget.querySelector('button[type="submit"]');
-      if (!consent.checked) return;
-      button.disabled = true;
-      button.textContent = 'REGISTERING…';
-      conf.classList.remove('hidden');
-      conf.textContent = 'Sending a confirmation link…';
-      try {
-        const response = await fetch('/api/newsletter', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: emailInput.value.trim(), name: nameInput.value.trim(), consent: consent.checked })
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.error || 'Signup could not be saved.');
-        conf.textContent = 'EMAIL SENT // You are not subscribed until you confirm the link in your inbox.';
-        form.reset();
-      } catch (error) {
-        conf.textContent = error.message || 'Signup could not be saved. Please try again.';
-      } finally {
-        button.disabled = false;
-        button.textContent = 'JOIN LIST';
-      }
-    }
-
-    /* -----------------------------------------------------------------------
-       Scroll Telemetry & Escape Key Handler
-       ----------------------------------------------------------------------- */
-    window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      const bar = document.getElementById('scroll-progress');
-      if (bar) bar.style.width = progress + '%';
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        toggleCartDrawer(false);
-        closeStripeCheckoutModal();
-      }
-    });
-
-    // Initial Render
-    document.addEventListener('DOMContentLoaded', () => {
-      restoreCart();
-      syncPriceDisplays();
-      syncSelectionLabels();
-      renderSizeGuideTable();
-      updateFitRecommendation();
-      renderCartDrawer();
-      syncLoupeBackground();
-      loadStoreConfig();
-      if (new URLSearchParams(window.location.search).get('checkout') === 'cancelled') {
-        showPurchaseFeedback('CHECKOUT CANCELED // Your bag is still here if you want to try again.');
-        scrollToPurchase();
-      }
-    });
-  </script>
+  <script src="/assets/js/storefront.js" defer></script>
 </body>
 </html>

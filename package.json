@@ -8,10 +8,14 @@
   "scripts": {
     "dev": "npx vercel dev",
     "test": "node --test",
-    "start": "npx vercel dev"
+    "start": "npx vercel dev",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/css/input.css -o assets/css/storefront.css --minify"
   },
   "dependencies": {
     "pg": "^8.13.1",
     "stripe": "^17.5.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }
